@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "dense",
+    "n": 4,
+    "correct": 4,
+    "answerable": 4,
+    "hit": 3,
+    "refusals": 0,
+    "missing": 0,
+    "median_sec": 1.039,
+    "tokens": 3150
+  },
+  {
+    "mode": "bm25",
+    "n": 4,
+    "correct": 4,
+    "answerable": 4,
+    "hit": 4,
+    "refusals": 0,
+    "missing": 0,
+    "median_sec": 0.774,
+    "tokens": 3617
+  },
+  {
+    "mode": "full",
+    "n": 4,
+    "correct": 4,
+    "answerable": 4,
+    "hit": null,
+    "refusals": 0,
+    "missing": 0,
+    "median_sec": 1.161,
+    "tokens": 4625
+  }
+]

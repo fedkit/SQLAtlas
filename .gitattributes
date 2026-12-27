@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.db binary
+*.mp4 binary
+# Preserve the exact bytes recorded in eval/freeze.json.
+corpus/cards.md -text diff
