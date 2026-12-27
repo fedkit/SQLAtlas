@@ -1,684 +1,358 @@
 [
   {
-    "question": "Покажи номера заказов, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "dense",
+    "question": "Сколько заказов создали в ноябре 2026 года?",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
     "retrieved": [
-      "example_cash",
-      "example_catalog",
-      "orders",
-      "example_city",
-      "bounds"
-    ],
-    "sql": "SELECT order_id FROM orders WHERE created_at >= '2026-11-01' AND created_at < '2026-12-01' ORDER BY order_id ASC",
-    "explanation": "Выбраны номера заказов, созданных в ноябре 2026 года (включая 01.11, исключая 01.12), отсортированы по возрастанию.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        104
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        107
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
-      ],
-      [
-        114
-      ],
-      [
-        115
-      ]
-    ],
-    "error": "",
-    "tokens": 652,
-    "truncated": false,
-    "remaining": 7354,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.1627,
-    "id": "D1",
-    "category": "filter",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Покажи номера заказов, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
       "share",
-      "bounds",
-      "returns",
-      "payments"
-    ],
-    "sql": "SELECT order_id FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' ORDER BY order_id ASC",
-    "explanation": "Выбраны номера заказов, созданные в ноябре 2026 года (включая начало месяца, исключая начало декабря), отсортированы по возрастанию номера.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        104
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        107
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
-      ],
-      [
-        114
-      ],
-      [
-        115
-      ]
-    ],
-    "error": "",
-    "tokens": 831,
-    "truncated": false,
-    "remaining": 7099,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.6359,
-    "id": "D1",
-    "category": "filter",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Покажи номера заказов, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
-    "retrieved": [
       "orders",
       "payments",
       "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "audience"
     ],
-    "sql": "SELECT order_id FROM orders WHERE created_at >= '2026-11-01' AND created_at < '2026-12-01' ORDER BY order_id ASC",
-    "explanation": "Выбраны номера заказов, созданные в ноябре 2026 года (включая начало месяца, исключая начало декабря), отсортированы по возрастанию номера.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        104
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        107
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
-      ],
-      [
-        114
-      ],
-      [
-        115
-      ]
-    ],
-    "error": "",
-    "tokens": 1085,
-    "truncated": false,
-    "remaining": 6674,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.4508,
-    "id": "D1",
-    "category": "filter",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Сколько товаров в каталоге?",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products"
-    ],
-    "retrieved": [
-      "example_city",
-      "orders",
-      "payments",
-      "returns",
-      "products"
-    ],
-    "sql": "SELECT COUNT(*) FROM products",
-    "explanation": "Подсчёт общего количества строк в таблице товаров, так как каждая строка представляет один товар в каталоге.",
+    "sql": "SELECT COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00'",
+    "tokens": 578,
     "columns": [
       "COUNT(*)"
     ],
     "rows": [
       [
-        5
+        2628
       ]
     ],
-    "error": "",
-    "tokens": 684,
     "truncated": false,
-    "remaining": 7021,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.5655,
-    "id": "D2",
-    "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "error": "",
+    "seconds": 0.612,
+    "id": "D1",
+    "category": "filter",
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Сколько товаров в каталоге?",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "SELECT count(*) FROM products",
-    "explanation": "Подсчёт общего количества строк в таблице товаров.",
-    "columns": [
-      "count(*)"
-    ],
-    "rows": [
-      [
-        5
-      ]
-    ],
-    "error": "",
-    "tokens": 1005,
-    "truncated": false,
-    "remaining": 6839,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.5429,
-    "id": "D2",
-    "category": "aggregate",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Сколько товаров в каталоге?",
+    "question": "Сколько заказов создали в ноябре 2026 года?",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products"
-    ],
     "retrieved": [
-      "products",
-      "items",
-      "example_catalog",
+      "orders",
       "share",
-      "example_city"
+      "example_city",
+      "basket",
+      "audience"
     ],
-    "sql": "SELECT COUNT(*) FROM products",
-    "explanation": "Подсчёт общего количества строк в таблице товаров.",
+    "sql": "SELECT COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00'",
+    "tokens": 520,
     "columns": [
       "COUNT(*)"
     ],
     "rows": [
       [
-        5
+        2628
       ]
     ],
-    "error": "",
-    "tokens": 639,
     "truncated": false,
-    "remaining": 7205,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.5547,
+    "error": "",
+    "seconds": 0.313,
+    "id": "D1",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько заказов создали в ноябре 2026 года?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "audience",
+      "share",
+      "discount",
+      "basket",
+      "shipments"
+    ],
+    "sql": "SELECT COUNT(DISTINCT o.order_id) AS order_count\nFROM orders o\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00';",
+    "tokens": 574,
+    "columns": [
+      "order_count"
+    ],
+    "rows": [
+      [
+        2628
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.3,
+    "id": "D1",
+    "category": "filter",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Сколько товаров в каталоге?",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "categories",
+      "basket",
+      "example_city",
+      "items"
+    ],
+    "sql": "SELECT COUNT(*) FROM products",
+    "tokens": 437,
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        400
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.188,
     "id": "D2",
     "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Покажи номера заказов, созданных в ноябре 2026, с успешным платежом к дате снимка. Без повторов по возрастанию.",
-    "mode": "full",
+    "question": "Сколько товаров в каталоге?",
+    "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "bounds"
-    ],
     "retrieved": [
+      "assortment",
+      "categories",
+      "products",
+      "items",
+      "orders"
+    ],
+    "sql": "SELECT COUNT(*) FROM products",
+    "tokens": 468,
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        400
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.345,
+    "id": "D2",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько товаров в каталоге?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "categories",
+      "assortment",
+      "suppliers",
+      "items"
+    ],
+    "sql": "SELECT COUNT(*) FROM products",
+    "tokens": 455,
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        400
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.436,
+    "id": "D2",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько заказов ноября 2026 года оплачено к концу месяца?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "audience",
+      "share",
+      "discount",
+      "basket",
+      "shipments"
+    ],
+    "sql": "SELECT COUNT(DISTINCT o.order_id)\nFROM orders o\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND o.paid_at IS NOT NULL\n  AND o.paid_at < '2026-12-01 00:00:00';",
+    "tokens": 612,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "sql_error",
+    "error": "no such column: o.paid_at",
+    "seconds": 0.399,
+    "id": "D3",
+    "category": "join",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Сколько заказов ноября 2026 года оплачено к концу месяца?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
       "orders",
       "payments",
       "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "audience"
     ],
-    "sql": "SELECT DISTINCT o.order_id FROM orders o WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') ORDER BY o.order_id",
-    "explanation": "Выбираем уникальные номера заказов, созданные в ноябре 2026 (включая начало, исключая декабрь), у которых есть хотя бы один успешный платеж до даты снимка (2026-12-01 00:00:00). Результат сортируется по возрастанию номера заказа.",
+    "sql": "SELECT COUNT(DISTINCT o.order_id)\nFROM orders o\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND EXISTS (\n    SELECT 1\n    FROM payments p\n    WHERE p.order_id = o.order_id\n      AND p.status = 'success'\n      AND p.paid_at < '2026-12-01 00:00:00'\n  )",
+    "tokens": 659,
     "columns": [
-      "order_id"
+      "COUNT(DISTINCT o.order_id)"
     ],
     "rows": [
       [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
+        2336
       ]
     ],
-    "error": "",
-    "tokens": 1196,
     "truncated": false,
-    "remaining": 6661,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.8702,
+    "error": "",
+    "seconds": 0.469,
     "id": "D3",
     "category": "join",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Покажи номера заказов, созданных в ноябре 2026, с успешным платежом к дате снимка. Без повторов по возрастанию.",
+    "question": "Сколько заказов ноября 2026 года оплачено к концу месяца?",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments"
-    ],
     "retrieved": [
-      "example_cash",
-      "orders",
-      "example_catalog",
-      "payments",
-      "share"
-    ],
-    "sql": "SELECT DISTINCT o.order_id FROM orders o WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') ORDER BY o.order_id ASC",
-    "explanation": "Выбраны уникальные номера заказов, созданных в ноябре 2026 года, для которых существует хотя бы один успешный платеж, совершенный до даты снимка (2026-12-01). Результат отсортирован по возрастанию номера заказа.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
-      ]
-    ],
-    "error": "",
-    "tokens": 870,
-    "truncated": false,
-    "remaining": 6930,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.9159,
-    "id": "D3",
-    "category": "join",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Покажи номера заказов, созданных в ноябре 2026, с успешным платежом к дате снимка. Без повторов по возрастанию.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
       "share",
-      "bounds",
-      "returns"
+      "orders",
+      "example_cash",
+      "example_city",
+      "audience"
     ],
-    "sql": "SELECT DISTINCT o.order_id FROM orders o WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') ORDER BY o.order_id ASC",
-    "explanation": "Выбираем уникальные номера заказов, созданные в ноябре 2026 (включая начало, исключая декабрь), у которых есть хотя бы один успешный платеж, совершенный до даты снимка (2026-12-01). Результат отсортирован по возрастанию номера заказа.",
+    "sql": "SELECT COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = orders.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00')",
+    "tokens": 585,
     "columns": [
-      "order_id"
+      "COUNT(*)"
     ],
     "rows": [
       [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
+        2336
       ]
     ],
-    "error": "",
-    "tokens": 938,
     "truncated": false,
-    "remaining": 6818,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.9127,
+    "error": "",
+    "seconds": 0.412,
     "id": "D3",
     "category": "join",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": false
   },
   {
     "question": "Какая доля оплаченных заказов за ноябрь 2026 года имела завершённый возврат? Покажи число таких заказов, число оплаченных и процент.",
-    "mode": "dense",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "share",
-      "returns"
-    ],
     "retrieved": [
       "share",
+      "orders",
+      "payments",
       "returns",
-      "example_cash",
-      "example_catalog",
       "example_city"
     ],
-    "sql": "WITH paid_orders AS (SELECT DISTINCT o.order_id FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00'), returned_orders AS (SELECT DISTINCT r.order_id FROM returns r WHERE r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00') SELECT (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) AS returned_count, (SELECT COUNT(*) FROM paid_orders) AS paid_count, ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) / NULLIF((SELECT COUNT(*) FROM paid_orders), 0), 2) AS percentage",
-    "explanation": "Сначала определяем уникальные ID заказов, созданных в ноябре 2026 года и имеющих хотя бы одну успешную оплату до границы снимка (знаменатель). Затем определяем уникальные ID заказов с хотя бы одним завершённым возвратом до границы снимка. Числитель — количество заказов, входящих в оба множества. Процент вычисляется с округлением до 2 знаков.",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_orders,\n  COUNT(DISTINCT o.order_id) AS paid_orders,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS percentage\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00'\nLEFT JOIN returns r ON o.order_id = r.order_id AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00';",
+    "tokens": 769,
     "columns": [
-      "returned_count",
-      "paid_count",
+      "returned_orders",
+      "paid_orders",
       "percentage"
     ],
     "rows": [
       [
-        4,
-        10,
-        40.0
+        223,
+        2336,
+        9.55
       ]
     ],
-    "error": "",
-    "tokens": 989,
     "truncated": false,
-    "remaining": 6824,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.3897,
+    "error": "",
+    "seconds": 0.532,
     "id": "D4",
     "category": "metric",
-    "hit": false,
-    "correct": true
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какая доля оплаченных заказов за ноябрь 2026 года имела завершённый возврат? Покажи число таких заказов, число оплаченных и процент.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "returns",
+      "example_cash",
+      "balance",
+      "example_city"
+    ],
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_orders,\n  COUNT(DISTINCT o.order_id) AS paid_orders,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS percentage\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nLEFT JOIN returns r ON o.order_id = r.order_id\nWHERE p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\n  AND o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND (r.status IS NULL OR (r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'))",
+    "tokens": 769,
+    "columns": [
+      "returned_orders",
+      "paid_orders",
+      "percentage"
+    ],
+    "rows": [
+      [
+        223,
+        2203,
+        10.12
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.884,
+    "id": "D4",
+    "category": "metric",
+    "correct": false,
+    "hit": false
   },
   {
     "question": "Какая доля оплаченных заказов за ноябрь 2026 года имела завершённый возврат? Покажи число таких заказов, число оплаченных и процент.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "returns",
-      "bounds"
-    ],
     "retrieved": [
       "share",
-      "returns",
-      "bounds",
-      "orders",
-      "payments"
-    ],
-    "sql": "WITH paid_orders AS (\n    SELECT DISTINCT o.order_id\n    FROM orders o\n    JOIN payments p ON o.order_id = p.order_id\n    WHERE o.created_at >= '2026-11-01 00:00:00'\n      AND o.created_at < '2026-12-01 00:00:00'\n      AND p.status = 'success'\n      AND p.paid_at < '2026-12-01 00:00:00'\n),\nreturned_orders AS (\n    SELECT DISTINCT o.order_id\n    FROM orders o\n    JOIN returns r ON o.order_id = r.order_id\n    WHERE o.created_at >= '2026-11-01 00:00:00'\n      AND o.created_at < '2026-12-01 00:00:00'\n      AND r.status = 'completed'\n      AND r.completed_at < '2026-12-01 00:00:00'\n)\nSELECT \n    (SELECT COUNT(*) FROM returned_orders) AS returned_count,\n    (SELECT COUNT(*) FROM paid_orders) AS paid_count,\n    ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders) / NULLIF((SELECT COUNT(*) FROM paid_orders), 0), 2) AS percentage\nFROM (SELECT 1) AS dummy;",
-    "explanation": "Считаем уникальные заказы, созданные в ноябре 2026, с успешной оплатой до 01.12.2026 (знаменатель). Считаем уникальные заказы из этого же набора, с завершённым возвратом до 01.12.2026 (числитель). Вычисляем процент.",
-    "columns": [
-      "returned_count",
-      "paid_count",
-      "percentage"
-    ],
-    "rows": [
-      [
-        4,
-        10,
-        40.0
-      ]
-    ],
-    "error": "",
-    "tokens": 1164,
-    "truncated": false,
-    "remaining": 6555,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 2.676,
-    "id": "D4",
-    "category": "metric",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Какая доля оплаченных заказов за ноябрь 2026 года имела завершённый возврат? Покажи число таких заказов, число оплаченных и процент.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "returns",
-      "share",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
       "example_city",
-      "example_catalog",
-      "example_cash"
+      "payments",
+      "discount",
+      "audience"
     ],
-    "sql": "WITH paid_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' ), returned_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN returns r ON o.order_id = r.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' ) SELECT (SELECT COUNT(*) FROM returned_orders) AS returned_count, (SELECT COUNT(*) FROM paid_orders) AS paid_count, ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders) / NULLIF((SELECT COUNT(*) FROM paid_orders), 0), 2) AS percentage",
-    "explanation": "Определяем уникальные заказы, созданные в ноябре 2026, с успешной оплатой до снимка (знаменатель). Определяем уникальные заказы из этого же периода с завершённым возвратом до снимка (числитель). Считаем процент.",
-    "columns": [
-      "returned_count",
-      "paid_count",
-      "percentage"
-    ],
-    "rows": [
-      [
-        4,
-        10,
-        40.0
-      ]
-    ],
-    "error": "",
-    "tokens": 1339,
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.returned_at < '2026-12-01 00:00:00') THEN o.order_id END) AS returned_orders,\n  COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') THEN o.order_id END) AS paid_orders,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.returned_at < '2026-12-01 00:00:00') THEN o.order_id END) / NULLIF(COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') THEN o.order_id END), 0),\n    2\n  ) AS return_rate\nFROM orders o",
+    "tokens": 1099,
+    "columns": [],
+    "rows": [],
     "truncated": false,
-    "remaining": 6564,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.7442,
+    "status": "sql_error",
+    "error": "no such column: r.returned_at",
+    "seconds": 2.835,
     "id": "D4",
     "category": "metric",
-    "hit": null,
-    "correct": true
+    "correct": false,
+    "hit": false
   }
 ]

@@ -2,54 +2,15 @@
   {
     "id": "D1",
     "category": "filter",
-    "q": "Покажи номера заказов, созданных в ноябре 2026 года, по возрастанию.",
+    "q": "Сколько заказов создали в ноябре 2026 года?",
     "required": [
       "orders"
     ],
     "ordered": true,
-    "sql": "SELECT order_id FROM orders WHERE created_at LIKE '2026-11-%' ORDER BY 1",
+    "sql": "SELECT COUNT(*) FROM orders WHERE created_at LIKE '2026-11-%'",
     "expected": [
       [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        104
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        107
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
-      ],
-      [
-        114
-      ],
-      [
-        115
+        2628
       ]
     ],
     "status": "ready"
@@ -65,7 +26,7 @@
     "sql": "SELECT count(*) FROM products",
     "expected": [
       [
-        5
+        400
       ]
     ],
     "status": "ready"
@@ -73,43 +34,16 @@
   {
     "id": "D3",
     "category": "join",
-    "q": "Покажи номера заказов, созданных в ноябре 2026, с успешным платежом к дате снимка. Без повторов по возрастанию.",
+    "q": "Сколько заказов ноября 2026 года оплачено к концу месяца?",
     "required": [
       "orders",
       "payments"
     ],
     "ordered": true,
-    "sql": "SELECT order_id FROM orders WHERE created_at LIKE '2026-11-%' INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01' ORDER BY 1",
+    "sql": "SELECT count(*) FROM (SELECT order_id FROM orders WHERE created_at LIKE '2026-11-%' INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01' ORDER BY 1)",
     "expected": [
       [
-        102
-      ],
-      [
-        103
-      ],
-      [
-        105
-      ],
-      [
-        106
-      ],
-      [
-        108
-      ],
-      [
-        109
-      ],
-      [
-        110
-      ],
-      [
-        111
-      ],
-      [
-        112
-      ],
-      [
-        113
+        2336
       ]
     ],
     "status": "ready"
@@ -128,9 +62,9 @@
     "sql": "WITH pay AS (SELECT order_id FROM orders WHERE created_at LIKE '2026-11-%'\n        INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01'),\n        ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns\n        WHERE status='completed' AND completed_at<'2026-12-01'),\n        cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)\n        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt",
     "expected": [
       [
-        4,
-        10,
-        40.0
+        223,
+        2336,
+        9.55
       ]
     ],
     "status": "ready"
@@ -140,19 +74,161 @@
     "category": "filter",
     "q": "Выведи названия товаров категории Посуда по алфавиту.",
     "required": [
-      "products"
+      "products",
+      "categories"
     ],
     "ordered": true,
-    "sql": "SELECT name FROM products WHERE category='Посуда' ORDER BY name",
+    "sql": "SELECT p.name FROM products p JOIN categories c USING(category_id) WHERE c.name='Посуда' ORDER BY 1",
     "expected": [
-      [
-        "Блюдце"
-      ],
       [
         "Кружка"
       ],
       [
+        "Кружка 02"
+      ],
+      [
+        "Кружка 03"
+      ],
+      [
+        "Кружка 04"
+      ],
+      [
+        "Кружка 05"
+      ],
+      [
+        "Кружка 06"
+      ],
+      [
+        "Кружка 07"
+      ],
+      [
+        "Кружка 08"
+      ],
+      [
+        "Кружка 09"
+      ],
+      [
+        "Кружка 10"
+      ],
+      [
+        "Кружка 11"
+      ],
+      [
+        "Кружка 12"
+      ],
+      [
+        "Кружка 13"
+      ],
+      [
+        "Кружка 14"
+      ],
+      [
+        "Кружка 15"
+      ],
+      [
+        "Кружка 16"
+      ],
+      [
+        "Кружка 17"
+      ],
+      [
+        "Кружка 18"
+      ],
+      [
+        "Кружка 19"
+      ],
+      [
+        "Кружка 20"
+      ],
+      [
+        "Кружка 21"
+      ],
+      [
+        "Кружка 22"
+      ],
+      [
+        "Кружка 23"
+      ],
+      [
+        "Кружка 24"
+      ],
+      [
+        "Кружка 25"
+      ],
+      [
         "Чайник"
+      ],
+      [
+        "Чайник 02"
+      ],
+      [
+        "Чайник 03"
+      ],
+      [
+        "Чайник 04"
+      ],
+      [
+        "Чайник 05"
+      ],
+      [
+        "Чайник 06"
+      ],
+      [
+        "Чайник 07"
+      ],
+      [
+        "Чайник 08"
+      ],
+      [
+        "Чайник 09"
+      ],
+      [
+        "Чайник 10"
+      ],
+      [
+        "Чайник 11"
+      ],
+      [
+        "Чайник 12"
+      ],
+      [
+        "Чайник 13"
+      ],
+      [
+        "Чайник 14"
+      ],
+      [
+        "Чайник 15"
+      ],
+      [
+        "Чайник 16"
+      ],
+      [
+        "Чайник 17"
+      ],
+      [
+        "Чайник 18"
+      ],
+      [
+        "Чайник 19"
+      ],
+      [
+        "Чайник 20"
+      ],
+      [
+        "Чайник 21"
+      ],
+      [
+        "Чайник 22"
+      ],
+      [
+        "Чайник 23"
+      ],
+      [
+        "Чайник 24"
+      ],
+      [
+        "Чайник 25"
       ]
     ],
     "status": "ready"
@@ -160,24 +236,27 @@
   {
     "id": "T02",
     "category": "filter",
-    "q": "Номера заказов из Казани, созданных в ноябре 2026 года, по возрастанию.",
+    "q": "Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.",
     "required": [
       "orders"
     ],
     "ordered": true,
-    "sql": "SELECT order_id FROM orders WHERE city='Казань' AND created_at LIKE '2026-11-%' ORDER BY 1",
+    "sql": "SELECT order_id FROM orders WHERE city='Казань' AND created_at LIKE '2026-11-%' ORDER BY 1 LIMIT 5",
     "expected": [
       [
         102
       ],
       [
-        106
+        1031
       ],
       [
-        110
+        1048
       ],
       [
-        114
+        1162
+      ],
+      [
+        1192
       ]
     ],
     "status": "ready"
@@ -185,12 +264,12 @@
   {
     "id": "T03",
     "category": "filter",
-    "q": "Выведи номера заказов с завершённым возвратом больше 5000 рублей до снимка.",
+    "q": "Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.",
     "required": [
       "returns"
     ],
     "ordered": false,
-    "sql": "SELECT order_id FROM returns WHERE status='completed' AND completed_at<'2026-12-01' AND amount_rub>5000",
+    "sql": "SELECT order_id FROM returns WHERE status='completed' AND completed_at<'2026-12-01' AND amount_rub>5000000",
     "expected": [],
     "status": "ready"
   },
@@ -206,19 +285,35 @@
     "expected": [
       [
         "Казань",
-        4
+        341
       ],
       [
         "Москва",
-        3
+        335
       ],
       [
         "Омск",
-        4
+        359
+      ],
+      [
+        "Пермь",
+        290
+      ],
+      [
+        "Самара",
+        341
+      ],
+      [
+        "Тверь",
+        315
       ],
       [
         "Тула",
-        3
+        329
+      ],
+      [
+        "Уфа",
+        318
       ]
     ],
     "status": "ready"
@@ -234,7 +329,7 @@
     "sql": "SELECT sum(amount_rub) FROM payments WHERE status='success' AND paid_at LIKE '2026-11-%'",
     "expected": [
       [
-        12000
+        37947971
       ]
     ],
     "status": "ready"
@@ -290,7 +385,16 @@
     "sql": "SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items JOIN orders USING(order_id) WHERE created_at<'2026-12-01') ORDER BY 1",
     "expected": [
       [
-        "Блюдце"
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
       ]
     ],
     "status": "ready"
@@ -298,25 +402,53 @@
   {
     "id": "T09",
     "category": "join",
-    "q": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. По номеру.",
+    "q": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.",
     "required": [
       "orders",
       "payments"
     ],
     "ordered": true,
-    "sql": "SELECT o.order_id,sum(p.amount_rub) FROM orders o JOIN payments p USING(order_id) WHERE o.city='Москва' AND o.created_at LIKE '2026-11-%' AND p.status='success' AND paid_at<'2026-12-01' GROUP BY 1 ORDER BY 1",
+    "sql": "SELECT o.order_id,sum(p.amount_rub) FROM orders o JOIN payments p USING(order_id) WHERE o.city='Москва' AND o.created_at LIKE '2026-11-%' AND p.status='success' AND paid_at<'2026-12-01' GROUP BY 1 ORDER BY 1 LIMIT 10",
     "expected": [
       [
-        105,
-        500
+        1002,
+        3610
       ],
       [
-        109,
-        300
+        1020,
+        10080
       ],
       [
-        113,
-        1500
+        1040,
+        8510
+      ],
+      [
+        1110,
+        13608
+      ],
+      [
+        1270,
+        23496
+      ],
+      [
+        1373,
+        53470
+      ],
+      [
+        1560,
+        22780
+      ],
+      [
+        1649,
+        18100
+      ],
+      [
+        1748,
+        11320
+      ],
+      [
+        1806,
+        29690
       ]
     ],
     "status": "ready"
@@ -324,7 +456,7 @@
   {
     "id": "T10",
     "category": "metric",
-    "q": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (1–15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
+    "q": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
     "required": [
       "orders",
       "payments",
@@ -335,9 +467,9 @@
     "sql": "WITH pay AS (SELECT order_id FROM orders WHERE created_at>='2026-11-01' AND created_at<'2026-11-16'\n        INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01'),\n        ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns\n        WHERE status='completed' AND completed_at<'2026-12-01'),\n        cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)\n        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt",
     "expected": [
       [
-        3,
-        6,
-        50.0
+        166,
+        1156,
+        14.36
       ]
     ],
     "status": "ready"
@@ -356,9 +488,9 @@
     "sql": "WITH pay AS (SELECT order_id FROM orders WHERE city='Казань' AND created_at LIKE '2026-11-%'\n        INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01'),\n        ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns\n        WHERE status='completed' AND completed_at<'2026-12-01'),\n        cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)\n        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt",
     "expected": [
       [
-        1,
-        3,
-        33.33
+        23,
+        305,
+        7.54
       ]
     ],
     "status": "ready"
@@ -366,7 +498,7 @@
   {
     "id": "T12",
     "category": "metric",
-    "q": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2026. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
+    "q": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
     "required": [
       "orders",
       "payments",
@@ -374,7 +506,7 @@
       "share"
     ],
     "ordered": false,
-    "sql": "WITH pay AS (SELECT order_id FROM orders WHERE created_at LIKE '2026-09-%'\n        INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01'),\n        ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns\n        WHERE status='completed' AND completed_at<'2026-12-01'),\n        cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)\n        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt",
+    "sql": "WITH pay AS (SELECT order_id FROM orders WHERE created_at LIKE '2025-09-%'\n        INTERSECT SELECT order_id FROM payments WHERE status='success' AND paid_at<'2026-12-01'),\n        ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns\n        WHERE status='completed' AND completed_at<'2026-12-01'),\n        cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)\n        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt",
     "expected": [
       [
         0,
@@ -401,6 +533,332 @@
     "id": "T14",
     "category": "missing",
     "q": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
+    "required": [],
+    "ordered": false,
+    "sql": null,
+    "expected": null,
+    "status": "insufficient"
+  },
+  {
+    "id": "T15",
+    "category": "join",
+    "q": "Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.",
+    "required": [
+      "audience",
+      "orders",
+      "customers"
+    ],
+    "ordered": true,
+    "sql": "SELECT segment,count(*) FROM customers JOIN orders USING(customer_id) WHERE created_at LIKE '2026-11-%' GROUP BY segment ORDER BY 1",
+    "expected": [
+      [
+        "Новый",
+        896
+      ],
+      [
+        "Постоянный",
+        823
+      ],
+      [
+        "Премиум",
+        909
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T16",
+    "category": "join",
+    "q": "Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.",
+    "required": [
+      "products",
+      "categories",
+      "suppliers"
+    ],
+    "ordered": true,
+    "sql": "SELECT s.name,count(*) FROM suppliers s JOIN products p USING(supplier_id) JOIN categories c USING(category_id) WHERE c.name='Посуда' GROUP BY s.name ORDER BY 1",
+    "expected": [
+      [
+        "Поставка 1",
+        3
+      ],
+      [
+        "Поставка 10",
+        1
+      ],
+      [
+        "Поставка 11",
+        2
+      ],
+      [
+        "Поставка 12",
+        1
+      ],
+      [
+        "Поставка 13",
+        4
+      ],
+      [
+        "Поставка 14",
+        1
+      ],
+      [
+        "Поставка 15",
+        2
+      ],
+      [
+        "Поставка 16",
+        2
+      ],
+      [
+        "Поставка 18",
+        5
+      ],
+      [
+        "Поставка 19",
+        3
+      ],
+      [
+        "Поставка 20",
+        3
+      ],
+      [
+        "Поставка 22",
+        6
+      ],
+      [
+        "Поставка 23",
+        3
+      ],
+      [
+        "Поставка 24",
+        3
+      ],
+      [
+        "Поставка 3",
+        4
+      ],
+      [
+        "Поставка 4",
+        1
+      ],
+      [
+        "Поставка 5",
+        2
+      ],
+      [
+        "Поставка 6",
+        1
+      ],
+      [
+        "Поставка 7",
+        1
+      ],
+      [
+        "Поставка 9",
+        2
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T17",
+    "category": "metric",
+    "q": "Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.",
+    "required": [
+      "rating",
+      "reviews",
+      "products",
+      "categories"
+    ],
+    "ordered": true,
+    "sql": "SELECT c.name,round(avg(r.rating),2) FROM reviews r JOIN products p USING(product_id) JOIN categories c USING(category_id) GROUP BY c.name ORDER BY 1",
+    "expected": [
+      [
+        "Аксессуары",
+        3.66
+      ],
+      [
+        "Бумага",
+        3.63
+      ],
+      [
+        "Напитки",
+        3.61
+      ],
+      [
+        "Посуда",
+        3.57
+      ],
+      [
+        "Свет",
+        3.62
+      ],
+      [
+        "Спорт",
+        3.59
+      ],
+      [
+        "Текстиль",
+        3.53
+      ],
+      [
+        "Туризм",
+        3.65
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T18",
+    "category": "metric",
+    "q": "Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.",
+    "required": [
+      "discount",
+      "coupons",
+      "orders",
+      "items"
+    ],
+    "ordered": true,
+    "sql": "SELECT code,sum(discount_rub) FROM coupons JOIN orders USING(coupon_id) JOIN order_items USING(order_id) WHERE created_at LIKE '2026-11-%' GROUP BY code ORDER BY 1",
+    "expected": [
+      [
+        "SALE11",
+        2206266
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T19",
+    "category": "metric",
+    "q": "Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.",
+    "required": [
+      "shipments",
+      "warehouses"
+    ],
+    "ordered": true,
+    "sql": "SELECT name,count(*) FROM shipments JOIN warehouses USING(warehouse_id) WHERE delivered_at LIKE '2026-11-%' AND delivered_at>promised_at GROUP BY name ORDER BY 1",
+    "expected": [
+      [
+        "Склад Казань",
+        77
+      ],
+      [
+        "Склад Москва",
+        84
+      ],
+      [
+        "Склад Омск",
+        102
+      ],
+      [
+        "Склад Пермь",
+        75
+      ],
+      [
+        "Склад Самара",
+        86
+      ],
+      [
+        "Склад Тверь",
+        77
+      ],
+      [
+        "Склад Тула",
+        80
+      ],
+      [
+        "Склад Уфа",
+        82
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T20",
+    "category": "metric",
+    "q": "Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.",
+    "required": [
+      "balance",
+      "payments",
+      "returns"
+    ],
+    "ordered": false,
+    "sql": "WITH p AS (SELECT sum(amount_rub) a FROM payments WHERE order_id=102 AND status='success' AND paid_at<'2026-12-01'), r AS (SELECT sum(amount_rub) b FROM returns WHERE order_id=102 AND status='completed' AND completed_at<'2026-12-01') SELECT a,b,a-b FROM p,r",
+    "expected": [
+      [
+        1300,
+        800,
+        500
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T21",
+    "category": "aggregate",
+    "q": "Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.",
+    "required": [
+      "shipments"
+    ],
+    "ordered": true,
+    "sql": "SELECT carrier,count(*) FROM shipments WHERE delivered_at IS NULL GROUP BY carrier ORDER BY 1",
+    "expected": [
+      [
+        "Курьер",
+        94
+      ],
+      [
+        "Почта",
+        81
+      ],
+      [
+        "Экспресс",
+        83
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T22",
+    "category": "filter",
+    "q": "Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.",
+    "required": [
+      "products"
+    ],
+    "ordered": true,
+    "sql": "SELECT sku,weight_g FROM products ORDER BY weight_g DESC,sku LIMIT 3",
+    "expected": [
+      [
+        "SKU0368",
+        3000
+      ],
+      [
+        "SKU0314",
+        2990
+      ],
+      [
+        "SKU0042",
+        2980
+      ]
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "T23",
+    "category": "missing",
+    "q": "Сколько единиц кофе сейчас в остатках на каждом складе?",
+    "required": [],
+    "ordered": false,
+    "sql": null,
+    "expected": null,
+    "status": "insufficient"
+  },
+  {
+    "id": "T24",
+    "category": "missing",
+    "q": "Каковы расходы на зарплаты курьеров в ноябре 2026 года?",
     "required": [],
     "ordered": false,
     "sql": null,

@@ -1,59 +1,106 @@
-"""Поиск по целым карточкам. Эталоны никогда не индексируются."""
-import os,re
+import os
+import re
 from pathlib import Path
+
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-ROOT=Path(__file__).resolve().parent
-ENCODER="intfloat/multilingual-e5-small"
-REVISION="614241f622f53c4eeff9890bdc4f31cfecc418b3"
-MODES=["dense","bm25","full"]
+ROOT = Path(__file__).resolve().parent
+ENCODER = "intfloat/multilingual-e5-small"
+REVISION = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+MODES = {
+    "linked": "Поиск со связями",
+    "dense": "E5",
+    "bm25": "BM25",
+    "full": "Весь справочник",
+}
+
 
 def cards():
-    out=[]
-    source=ROOT/"corpus/cards.md"
-    for block in source.read_text(encoding="utf-8").split("## ")[1:]:
-        head,text=block.strip().split("\n",1)
-        key,kind,tables,title=head.split(" | ")
-        out.append(dict(source_id=key,type=kind,tables=tables.split(","),title=title,text=text,
-                        address="corpus/cards.md#"+key))
-    assert len({d["source_id"] for d in out})==len(out)
-    return out
+    blocks = (ROOT / "corpus/cards.md").read_text(encoding="utf-8").split("## ")
+    docs = []
+    for block in blocks[1:]:
+        head, text = block.strip().split("\n", 1)
+        key, kind, tables, title = head.split(" | ")
+        docs.append(
+            {
+                "source_id": key,
+                "type": kind,
+                "tables": tables.split(","),
+                "title": title,
+                "text": text,
+            }
+        )
+    return docs
+
 
 def normalize(text):
-    # Числа задают параметры фильтра. Год из SQL-примера не должен определять релевантность.
-    return re.sub(r"\b\d+\b"," ",text)
+    return re.sub(r"\b\d+\b", " ", text)
+
 
 def tokens(text):
-    return [t for t in re.findall(r"[\w]+",normalize(text).lower()) if len(t)>2]
+    return re.findall(r"[а-яёa-z_]{3,}", text.lower())
+
 
 class Search:
     def __init__(self):
-        self.docs=cards()
-        self.texts=[normalize(d["title"]+" "+d["text"].split('SELECT ')[0]) for d in self.docs]
-        self.bm=BM25Okapi(list(map(tokens,self.texts)))
-        self.index=None
+        self.docs = cards()
+        self.tables = {
+            d["tables"][0]: i for i, d in enumerate(self.docs) if d["type"] == "table"
+        }
+        self.texts = [
+            normalize(d["title"] + " " + d["text"].split("SELECT ")[0])
+            for d in self.docs
+        ]
+        self.bm = BM25Okapi([tokens(text) for text in self.texts])
+        self.index = None
 
     def warm(self):
-        if self.index is not None:return
-        import faiss, torch
+        if self.index is not None:
+            return
+        import faiss
+        import torch
         from sentence_transformers import SentenceTransformer
-        torch.set_num_threads(2)
-        here=ROOT/"encoder"
-        path=os.environ.get("ATLAS_ENCODER") or (str(here) if here.exists() else None)
-        self.model=SentenceTransformer(path or ENCODER, device="cpu", **({} if path else {"revision":REVISION}))
-        vectors=self.model.encode(["passage: "+s for s in self.texts],normalize_embeddings=True,show_progress_bar=False)
-        index=faiss.IndexFlatIP(vectors.shape[1])
-        index.add(vectors.astype("float32"))
-        self.index=index
 
-    def get(self,q,mode):
-        if mode=="full":return self.docs
-        if mode=="bm25":
-            ids=np.argsort(-self.bm.get_scores(tokens(q)),kind="stable")[:5]
-        elif mode=="dense":
+        torch.set_num_threads(2)
+        local = ROOT / "encoder"
+        path = os.getenv("ATLAS_ENCODER") or (str(local) if local.exists() else None)
+        self.model = SentenceTransformer(
+            path or ENCODER, device="cpu", revision=None if path else REVISION
+        )
+        vectors = self.encode(["passage: " + s for s in self.texts])
+        index = faiss.IndexFlatIP(vectors.shape[1])
+        index.add(vectors)
+        self.index = index
+
+    def encode(self, texts):
+        return self.model.encode(
+            texts, normalize_embeddings=True, show_progress_bar=False
+        ).astype("float32")
+
+    def linked(self, dense, scores):
+        ranks = np.argsort(dense)
+        words = np.argsort(-scores, kind="stable")
+        weights = 1 / (5 + ranks) + (scores > 0) / (5 + np.argsort(words))
+        selected = {}
+        for i in np.argsort(-weights, kind="stable"):
+            selected[i] = None
+            for name in self.docs[i]["tables"]:
+                selected[self.tables[name]] = None
+            if len(selected) >= 5:
+                break
+        return list(selected)[:5]
+
+    def get(self, question, mode):
+        if mode == "full":
+            return self.docs
+        scores = self.bm.get_scores(tokens(question))
+        if mode == "bm25":
+            ids = np.argsort(-scores, kind="stable")
+        else:
             self.warm()
-            v=self.model.encode(["query: "+normalize(q)],normalize_embeddings=True,show_progress_bar=False)
-            ids=self.index.search(v.astype("float32"),5)[1][0]
-        else: raise ValueError(mode)
-        return [self.docs[i] for i in ids]
+            vector = self.encode(["query: " + normalize(question)])
+            ids = self.index.search(vector, len(self.docs))[1][0]
+            if mode == "linked":
+                ids = self.linked(ids, scores)
+        return [self.docs[i] for i in ids[:5]]

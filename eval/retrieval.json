@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "T01",
+    "mode": "linked",
+    "retrieved": [
+      "categories",
+      "products",
+      "assortment",
+      "suppliers",
+      "items"
+    ],
+    "missing": [],
+    "chars": 785
+  },
+  {
+    "id": "T01",
+    "mode": "dense",
+    "retrieved": [
+      "categories",
+      "products",
+      "assortment",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 644
+  },
+  {
+    "id": "T01",
+    "mode": "bm25",
+    "retrieved": [
+      "categories",
+      "rating",
+      "items",
+      "assortment",
+      "products"
+    ],
+    "missing": [],
+    "chars": 800
+  },
+  {
+    "id": "T01",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T02",
+    "mode": "linked",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "audience"
+    ],
+    "missing": [],
+    "chars": 1098
+  },
+  {
+    "id": "T02",
+    "mode": "dense",
+    "retrieved": [
+      "example_city",
+      "example_cash",
+      "orders",
+      "items",
+      "reviews"
+    ],
+    "missing": [],
+    "chars": 786
+  },
+  {
+    "id": "T02",
+    "mode": "bm25",
+    "retrieved": [
+      "audience",
+      "share",
+      "discount",
+      "basket",
+      "shipments"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 985
+  },
+  {
+    "id": "T02",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T03",
+    "mode": "linked",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "balance"
+    ],
+    "missing": [],
+    "chars": 1142
+  },
+  {
+    "id": "T03",
+    "mode": "dense",
+    "retrieved": [
+      "example_cash",
+      "returns",
+      "balance",
+      "example_city",
+      "share"
+    ],
+    "missing": [],
+    "chars": 935
+  },
+  {
+    "id": "T03",
+    "mode": "bm25",
+    "retrieved": [
+      "share",
+      "balance",
+      "audience",
+      "discount",
+      "basket"
+    ],
+    "missing": [
+      "returns"
+    ],
+    "chars": 934
+  },
+  {
+    "id": "T03",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T04",
+    "mode": "linked",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "suppliers",
+      "warehouses",
+      "customers"
+    ],
+    "missing": [],
+    "chars": 694
+  },
+  {
+    "id": "T04",
+    "mode": "dense",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "suppliers",
+      "warehouses",
+      "customers"
+    ],
+    "missing": [],
+    "chars": 694
+  },
+  {
+    "id": "T04",
+    "mode": "bm25",
+    "retrieved": [
+      "example_city",
+      "suppliers",
+      "warehouses",
+      "customers",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 694
+  },
+  {
+    "id": "T04",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T05",
+    "mode": "linked",
+    "retrieved": [
+      "payments",
+      "example_cash",
+      "late",
+      "shipments",
+      "warehouses"
+    ],
+    "missing": [],
+    "chars": 910
+  },
+  {
+    "id": "T05",
+    "mode": "dense",
+    "retrieved": [
+      "payments",
+      "example_cash",
+      "share",
+      "balance",
+      "discount"
+    ],
+    "missing": [],
+    "chars": 1010
+  },
+  {
+    "id": "T05",
+    "mode": "bm25",
+    "retrieved": [
+      "example_cash",
+      "payments",
+      "late",
+      "basket",
+      "returns"
+    ],
+    "missing": [],
+    "chars": 871
+  },
+  {
+    "id": "T05",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T06",
+    "mode": "linked",
+    "retrieved": [
+      "items",
+      "basket",
+      "orders",
+      "products",
+      "categories"
+    ],
+    "missing": [],
+    "chars": 855
+  },
+  {
+    "id": "T06",
+    "mode": "dense",
+    "retrieved": [
+      "basket",
+      "items",
+      "example_city",
+      "products",
+      "categories"
+    ],
+    "missing": [],
+    "chars": 742
+  },
+  {
+    "id": "T06",
+    "mode": "bm25",
+    "retrieved": [
+      "items",
+      "basket",
+      "assortment",
+      "categories",
+      "coupons"
+    ],
+    "missing": [],
+    "chars": 753
+  },
+  {
+    "id": "T06",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T07",
+    "mode": "linked",
+    "retrieved": [
+      "basket",
+      "orders",
+      "items",
+      "products",
+      "categories"
+    ],
+    "missing": [],
+    "chars": 855
+  },
+  {
+    "id": "T07",
+    "mode": "dense",
+    "retrieved": [
+      "products",
+      "basket",
+      "assortment",
+      "items",
+      "categories"
+    ],
+    "missing": [],
+    "chars": 792
+  },
+  {
+    "id": "T07",
+    "mode": "bm25",
+    "retrieved": [
+      "basket",
+      "items",
+      "products",
+      "reviews",
+      "categories"
+    ],
+    "missing": [],
+    "chars": 846
+  },
+  {
+    "id": "T07",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T08",
+    "mode": "linked",
+    "retrieved": [
+      "products",
+      "items",
+      "categories",
+      "assortment",
+      "suppliers"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 785
+  },
+  {
+    "id": "T08",
+    "mode": "dense",
+    "retrieved": [
+      "products",
+      "categories",
+      "assortment",
+      "orders",
+      "items"
+    ],
+    "missing": [],
+    "chars": 838
+  },
+  {
+    "id": "T08",
+    "mode": "bm25",
+    "retrieved": [
+      "items",
+      "assortment",
+      "categories",
+      "products",
+      "audience"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 814
+  },
+  {
+    "id": "T08",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T09",
+    "mode": "linked",
+    "retrieved": [
+      "orders",
+      "audience",
+      "customers",
+      "payments",
+      "share"
+    ],
+    "missing": [],
+    "chars": 1061
+  },
+  {
+    "id": "T09",
+    "mode": "dense",
+    "retrieved": [
+      "orders",
+      "payments",
+      "example_cash",
+      "basket",
+      "audience"
+    ],
+    "missing": [],
+    "chars": 851
+  },
+  {
+    "id": "T09",
+    "mode": "bm25",
+    "retrieved": [
+      "audience",
+      "orders",
+      "share",
+      "reviews",
+      "balance"
+    ],
+    "missing": [
+      "payments"
+    ],
+    "chars": 1029
+  },
+  {
+    "id": "T09",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T10",
+    "mode": "linked",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "balance"
+    ],
+    "missing": [],
+    "chars": 1142
+  },
+  {
+    "id": "T10",
+    "mode": "dense",
+    "retrieved": [
+      "share",
+      "returns",
+      "example_cash",
+      "audience",
+      "balance"
+    ],
+    "missing": [
+      "orders",
+      "payments"
+    ],
+    "chars": 1024
+  },
+  {
+    "id": "T10",
+    "mode": "bm25",
+    "retrieved": [
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "payments"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 1020
+  },
+  {
+    "id": "T10",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T11",
+    "mode": "linked",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "basket"
+    ],
+    "missing": [],
+    "chars": 1076
+  },
+  {
+    "id": "T11",
+    "mode": "dense",
+    "retrieved": [
+      "share",
+      "returns",
+      "example_city",
+      "basket",
+      "example_cash"
+    ],
+    "missing": [
+      "orders",
+      "payments"
+    ],
+    "chars": 869
+  },
+  {
+    "id": "T11",
+    "mode": "bm25",
+    "retrieved": [
+      "share",
+      "basket",
+      "payments",
+      "discount",
+      "audience"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 964
+  },
+  {
+    "id": "T11",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T12",
+    "mode": "linked",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "coupons"
+    ],
+    "missing": [],
+    "chars": 1086
+  },
+  {
+    "id": "T12",
+    "mode": "dense",
+    "retrieved": [
+      "share",
+      "returns",
+      "coupons",
+      "example_cash",
+      "balance"
+    ],
+    "missing": [
+      "orders",
+      "payments"
+    ],
+    "chars": 1012
+  },
+  {
+    "id": "T12",
+    "mode": "bm25",
+    "retrieved": [
+      "share",
+      "example_city",
+      "shipments",
+      "payments",
+      "coupons"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 1014
+  },
+  {
+    "id": "T12",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T15",
+    "mode": "linked",
+    "retrieved": [
+      "audience",
+      "customers",
+      "orders",
+      "example_city",
+      "reviews"
+    ],
+    "missing": [],
+    "chars": 762
+  },
+  {
+    "id": "T15",
+    "mode": "dense",
+    "retrieved": [
+      "audience",
+      "example_city",
+      "assortment",
+      "customers",
+      "products"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 711
+  },
+  {
+    "id": "T15",
+    "mode": "bm25",
+    "retrieved": [
+      "audience",
+      "example_city",
+      "reviews",
+      "customers",
+      "discount"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 704
+  },
+  {
+    "id": "T15",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T16",
+    "mode": "linked",
+    "retrieved": [
+      "categories",
+      "assortment",
+      "products",
+      "suppliers",
+      "example_city"
+    ],
+    "missing": [],
+    "chars": 635
+  },
+  {
+    "id": "T16",
+    "mode": "dense",
+    "retrieved": [
+      "assortment",
+      "categories",
+      "products",
+      "suppliers",
+      "basket"
+    ],
+    "missing": [],
+    "chars": 702
+  },
+  {
+    "id": "T16",
+    "mode": "bm25",
+    "retrieved": [
+      "categories",
+      "suppliers",
+      "assortment",
+      "example_city",
+      "rating"
+    ],
+    "missing": [
+      "products"
+    ],
+    "chars": 594
+  },
+  {
+    "id": "T16",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T17",
+    "mode": "linked",
+    "retrieved": [
+      "rating",
+      "reviews",
+      "products",
+      "categories",
+      "items"
+    ],
+    "missing": [],
+    "chars": 854
+  },
+  {
+    "id": "T17",
+    "mode": "dense",
+    "retrieved": [
+      "rating",
+      "reviews",
+      "items",
+      "categories",
+      "basket"
+    ],
+    "missing": [
+      "products"
+    ],
+    "chars": 805
+  },
+  {
+    "id": "T17",
+    "mode": "bm25",
+    "retrieved": [
+      "rating",
+      "categories",
+      "reviews",
+      "discount",
+      "products"
+    ],
+    "missing": [],
+    "chars": 759
+  },
+  {
+    "id": "T17",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T18",
+    "mode": "linked",
+    "retrieved": [
+      "discount",
+      "orders",
+      "items",
+      "coupons",
+      "balance"
+    ],
+    "missing": [],
+    "chars": 878
+  },
+  {
+    "id": "T18",
+    "mode": "dense",
+    "retrieved": [
+      "discount",
+      "coupons",
+      "items",
+      "example_cash",
+      "example_city"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 701
+  },
+  {
+    "id": "T18",
+    "mode": "bm25",
+    "retrieved": [
+      "discount",
+      "coupons",
+      "balance",
+      "items",
+      "audience"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 854
+  },
+  {
+    "id": "T18",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T19",
+    "mode": "linked",
+    "retrieved": [
+      "warehouses",
+      "late",
+      "shipments",
+      "products",
+      "basket"
+    ],
+    "missing": [],
+    "chars": 861
+  },
+  {
+    "id": "T19",
+    "mode": "dense",
+    "retrieved": [
+      "warehouses",
+      "products",
+      "example_city",
+      "late",
+      "suppliers"
+    ],
+    "missing": [
+      "shipments"
+    ],
+    "chars": 670
+  },
+  {
+    "id": "T19",
+    "mode": "bm25",
+    "retrieved": [
+      "late",
+      "warehouses",
+      "basket",
+      "shipments",
+      "items"
+    ],
+    "missing": [],
+    "chars": 895
+  },
+  {
+    "id": "T19",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T20",
+    "mode": "linked",
+    "retrieved": [
+      "balance",
+      "payments",
+      "returns",
+      "share",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 1142
+  },
+  {
+    "id": "T20",
+    "mode": "dense",
+    "retrieved": [
+      "balance",
+      "share",
+      "payments",
+      "returns",
+      "late"
+    ],
+    "missing": [],
+    "chars": 1108
+  },
+  {
+    "id": "T20",
+    "mode": "bm25",
+    "retrieved": [
+      "balance",
+      "share",
+      "items",
+      "late",
+      "returns"
+    ],
+    "missing": [
+      "payments"
+    ],
+    "chars": 1095
+  },
+  {
+    "id": "T20",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T21",
+    "mode": "linked",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "late",
+      "shipments",
+      "warehouses"
+    ],
+    "missing": [],
+    "chars": 791
+  },
+  {
+    "id": "T21",
+    "mode": "dense",
+    "retrieved": [
+      "example_city",
+      "example_cash",
+      "shipments",
+      "assortment",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 766
+  },
+  {
+    "id": "T21",
+    "mode": "bm25",
+    "retrieved": [
+      "late",
+      "example_city",
+      "orders",
+      "customers",
+      "products"
+    ],
+    "missing": [
+      "shipments"
+    ],
+    "chars": 764
+  },
+  {
+    "id": "T21",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  },
+  {
+    "id": "T22",
+    "mode": "linked",
+    "retrieved": [
+      "products",
+      "reviews",
+      "shipments",
+      "share",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 1107
+  },
+  {
+    "id": "T22",
+    "mode": "dense",
+    "retrieved": [
+      "products",
+      "categories",
+      "assortment",
+      "example_city",
+      "items"
+    ],
+    "missing": [],
+    "chars": 725
+  },
+  {
+    "id": "T22",
+    "mode": "bm25",
+    "retrieved": [
+      "products",
+      "reviews",
+      "shipments",
+      "share",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 1107
+  },
+  {
+    "id": "T22",
+    "mode": "full",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers",
+      "items",
+      "coupons",
+      "payments",
+      "returns",
+      "warehouses",
+      "shipments",
+      "reviews",
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "assortment",
+      "rating",
+      "audience",
+      "basket",
+      "example_city",
+      "example_cash"
+    ],
+    "missing": [],
+    "chars": 3737
+  }
+]

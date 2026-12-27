@@ -1,35 +1,35 @@
 [
   {
+    "mode": "linked",
+    "n": 24,
+    "correct": 18,
+    "answerable": 20,
+    "hit": 19,
+    "refusals": 4,
+    "missing": 4,
+    "median_sec": 0.353,
+    "tokens": 14119
+  },
+  {
     "mode": "dense",
-    "n": 14,
-    "correct": 9,
-    "answerable": 12,
-    "hit": 8,
-    "refusals": 2,
-    "missing": 2,
-    "median_sec": 0.93,
-    "tokens": 9198
+    "n": 24,
+    "correct": 17,
+    "answerable": 20,
+    "hit": 13,
+    "refusals": 3,
+    "missing": 4,
+    "median_sec": 0.366,
+    "tokens": 13582
   },
   {
     "mode": "bm25",
-    "n": 14,
-    "correct": 9,
-    "answerable": 12,
-    "hit": 7,
-    "refusals": 2,
-    "missing": 2,
-    "median_sec": 0.848,
-    "tokens": 11034
-  },
-  {
-    "mode": "full",
-    "n": 14,
-    "correct": 11,
-    "answerable": 12,
-    "hit": null,
-    "refusals": 2,
-    "missing": 2,
-    "median_sec": 1.052,
-    "tokens": 15007
+    "n": 24,
+    "correct": 12,
+    "answerable": 20,
+    "hit": 8,
+    "refusals": 4,
+    "missing": 4,
+    "median_sec": 0.345,
+    "tokens": 14033
   }
 ]

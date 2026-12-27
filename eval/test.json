@@ -3,677 +3,1000 @@
     "question": "Выведи названия товаров категории Посуда по алфавиту.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products"
-    ],
     "retrieved": [
-      "example_catalog",
-      "items",
+      "categories",
       "products",
-      "example_cash",
-      "orders"
+      "assortment",
+      "example_city",
+      "example_cash"
     ],
-    "sql": "SELECT name FROM products WHERE category = 'Посуда' ORDER BY name",
-    "explanation": "Выбираем названия товаров из таблицы products, где категория равна 'Посуда', и сортируем их по алфавиту.",
+    "sql": "SELECT p.name\nFROM products p\nJOIN categories c ON p.category_id = c.category_id\nWHERE c.name = 'Посуда'\nORDER BY p.name",
+    "tokens": 458,
     "columns": [
       "name"
     ],
     "rows": [
       [
-        "Блюдце"
-      ],
-      [
         "Кружка"
       ],
       [
+        "Кружка 02"
+      ],
+      [
+        "Кружка 03"
+      ],
+      [
+        "Кружка 04"
+      ],
+      [
+        "Кружка 05"
+      ],
+      [
+        "Кружка 06"
+      ],
+      [
+        "Кружка 07"
+      ],
+      [
+        "Кружка 08"
+      ],
+      [
+        "Кружка 09"
+      ],
+      [
+        "Кружка 10"
+      ],
+      [
+        "Кружка 11"
+      ],
+      [
+        "Кружка 12"
+      ],
+      [
+        "Кружка 13"
+      ],
+      [
+        "Кружка 14"
+      ],
+      [
+        "Кружка 15"
+      ],
+      [
+        "Кружка 16"
+      ],
+      [
+        "Кружка 17"
+      ],
+      [
+        "Кружка 18"
+      ],
+      [
+        "Кружка 19"
+      ],
+      [
+        "Кружка 20"
+      ],
+      [
+        "Кружка 21"
+      ],
+      [
+        "Кружка 22"
+      ],
+      [
+        "Кружка 23"
+      ],
+      [
+        "Кружка 24"
+      ],
+      [
+        "Кружка 25"
+      ],
+      [
         "Чайник"
+      ],
+      [
+        "Чайник 02"
+      ],
+      [
+        "Чайник 03"
+      ],
+      [
+        "Чайник 04"
+      ],
+      [
+        "Чайник 05"
+      ],
+      [
+        "Чайник 06"
+      ],
+      [
+        "Чайник 07"
+      ],
+      [
+        "Чайник 08"
+      ],
+      [
+        "Чайник 09"
+      ],
+      [
+        "Чайник 10"
+      ],
+      [
+        "Чайник 11"
+      ],
+      [
+        "Чайник 12"
+      ],
+      [
+        "Чайник 13"
+      ],
+      [
+        "Чайник 14"
+      ],
+      [
+        "Чайник 15"
+      ],
+      [
+        "Чайник 16"
+      ],
+      [
+        "Чайник 17"
+      ],
+      [
+        "Чайник 18"
+      ],
+      [
+        "Чайник 19"
+      ],
+      [
+        "Чайник 20"
+      ],
+      [
+        "Чайник 21"
+      ],
+      [
+        "Чайник 22"
+      ],
+      [
+        "Чайник 23"
+      ],
+      [
+        "Чайник 24"
+      ],
+      [
+        "Чайник 25"
       ]
     ],
-    "error": "",
-    "tokens": 609,
     "truncated": false,
-    "remaining": 7344,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.8613,
+    "error": "",
+    "seconds": 0.254,
     "id": "T01",
     "category": "filter",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Выведи названия товаров категории Посуда по алфавиту.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
+    "retrieved": [
+      "categories",
+      "rating",
+      "items",
+      "assortment",
       "products"
     ],
-    "retrieved": [
-      "items",
-      "example_catalog",
-      "products",
-      "orders",
-      "payments"
-    ],
-    "sql": "SELECT name FROM products WHERE category = 'Посуда' ORDER BY name",
-    "explanation": "Выбираем названия товаров из таблицы products, где категория равна 'Посуда', и сортируем их по алфавиту.",
+    "sql": "SELECT p.name\nFROM products p\nJOIN categories c ON p.category_id = c.category_id\nWHERE c.name = 'Посуда'\nORDER BY p.name",
+    "tokens": 490,
     "columns": [
       "name"
     ],
     "rows": [
       [
-        "Блюдце"
-      ],
-      [
         "Кружка"
       ],
       [
+        "Кружка 02"
+      ],
+      [
+        "Кружка 03"
+      ],
+      [
+        "Кружка 04"
+      ],
+      [
+        "Кружка 05"
+      ],
+      [
+        "Кружка 06"
+      ],
+      [
+        "Кружка 07"
+      ],
+      [
+        "Кружка 08"
+      ],
+      [
+        "Кружка 09"
+      ],
+      [
+        "Кружка 10"
+      ],
+      [
+        "Кружка 11"
+      ],
+      [
+        "Кружка 12"
+      ],
+      [
+        "Кружка 13"
+      ],
+      [
+        "Кружка 14"
+      ],
+      [
+        "Кружка 15"
+      ],
+      [
+        "Кружка 16"
+      ],
+      [
+        "Кружка 17"
+      ],
+      [
+        "Кружка 18"
+      ],
+      [
+        "Кружка 19"
+      ],
+      [
+        "Кружка 20"
+      ],
+      [
+        "Кружка 21"
+      ],
+      [
+        "Кружка 22"
+      ],
+      [
+        "Кружка 23"
+      ],
+      [
+        "Кружка 24"
+      ],
+      [
+        "Кружка 25"
+      ],
+      [
         "Чайник"
+      ],
+      [
+        "Чайник 02"
+      ],
+      [
+        "Чайник 03"
+      ],
+      [
+        "Чайник 04"
+      ],
+      [
+        "Чайник 05"
+      ],
+      [
+        "Чайник 06"
+      ],
+      [
+        "Чайник 07"
+      ],
+      [
+        "Чайник 08"
+      ],
+      [
+        "Чайник 09"
+      ],
+      [
+        "Чайник 10"
+      ],
+      [
+        "Чайник 11"
+      ],
+      [
+        "Чайник 12"
+      ],
+      [
+        "Чайник 13"
+      ],
+      [
+        "Чайник 14"
+      ],
+      [
+        "Чайник 15"
+      ],
+      [
+        "Чайник 16"
+      ],
+      [
+        "Чайник 17"
+      ],
+      [
+        "Чайник 18"
+      ],
+      [
+        "Чайник 19"
+      ],
+      [
+        "Чайник 20"
+      ],
+      [
+        "Чайник 21"
+      ],
+      [
+        "Чайник 22"
+      ],
+      [
+        "Чайник 23"
+      ],
+      [
+        "Чайник 24"
+      ],
+      [
+        "Чайник 25"
       ]
     ],
-    "error": "",
-    "tokens": 659,
     "truncated": false,
-    "remaining": 7213,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.4996,
+    "error": "",
+    "seconds": 0.297,
     "id": "T01",
     "category": "filter",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Выведи названия товаров категории Посуда по алфавиту.",
-    "mode": "full",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products"
-    ],
     "retrieved": [
-      "orders",
-      "payments",
-      "returns",
+      "categories",
       "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "SELECT name FROM products WHERE category = 'Посуда' ORDER BY name",
-    "explanation": "Выбираем названия товаров из таблицы products, где категория равна 'Посуда', и сортируем их по алфавиту.",
-    "columns": [
-      "name"
-    ],
-    "rows": [
-      [
-        "Блюдце"
-      ],
-      [
-        "Кружка"
-      ],
-      [
-        "Чайник"
-      ]
-    ],
-    "error": "",
-    "tokens": 1039,
-    "truncated": false,
-    "remaining": 6914,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.6574,
-    "id": "T01",
-    "category": "filter",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Номера заказов из Казани, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "share",
-      "bounds",
-      "returns",
-      "payments"
-    ],
-    "sql": "SELECT order_id FROM orders WHERE city = 'Казань' AND created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' ORDER BY order_id ASC",
-    "explanation": "Выбираем номера заказов из таблицы orders, где город 'Казань' и дата создания находится в диапазоне с 1 ноября 2026 (включительно) по 1 декабря 2026 (исключительно), сортируя по возрастанию номера заказа.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        106
-      ],
-      [
-        110
-      ],
-      [
-        114
-      ]
-    ],
-    "error": "",
-    "tokens": 866,
-    "truncated": false,
-    "remaining": 7096,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.8452,
-    "id": "T02",
-    "category": "filter",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Номера заказов из Казани, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "SELECT order_id FROM orders WHERE city = 'Казань' AND created_at >= '2026-11-01' AND created_at < '2026-12-01' ORDER BY order_id ASC",
-    "explanation": "Выбираем номера заказов из таблицы orders, где город равен 'Казань', а дата создания находится в диапазоне ноября 2026 года (включая начало, исключая начало декабря). Результат сортируется по возрастанию номера заказа.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        106
-      ],
-      [
-        110
-      ],
-      [
-        114
-      ]
-    ],
-    "error": "",
-    "tokens": 1113,
-    "truncated": false,
-    "remaining": 6893,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.2857,
-    "id": "T02",
-    "category": "filter",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Номера заказов из Казани, созданных в ноябре 2026 года, по возрастанию.",
-    "mode": "dense",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
-    "retrieved": [
-      "example_cash",
-      "example_catalog",
-      "orders",
-      "bounds",
-      "example_city"
-    ],
-    "sql": "SELECT order_id FROM orders WHERE city = 'Казань' AND created_at >= '2026-11-01' AND created_at < '2026-12-01' ORDER BY order_id ASC",
-    "explanation": "Выбираем номера заказов из таблицы orders, где город равен 'Казань', а дата создания находится в диапазоне ноября 2026 года (включая начало, исключая начало декабря). Результат сортируется по возрастанию номера заказа.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [
-      [
-        102
-      ],
-      [
-        106
-      ],
-      [
-        110
-      ],
-      [
-        114
-      ]
-    ],
-    "error": "",
-    "tokens": 673,
-    "truncated": false,
-    "remaining": 7327,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.8041,
-    "id": "T02",
-    "category": "filter",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Выведи номера заказов с завершённым возвратом больше 5000 рублей до снимка.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "returns",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "SELECT DISTINCT o.order_id FROM orders o WHERE EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' AND r.amount_rub > 5000)",
-    "explanation": "Выбираем уникальные номера заказов из таблицы orders, для которых существует хотя бы одна запись в таблице returns со статусом 'completed', датой завершения до 2026-12-01 00:00:00 и суммой более 5000 рублей.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [],
-    "error": "",
-    "tokens": 1144,
-    "truncated": false,
-    "remaining": 6575,
-    "tpm": 8000,
-    "status": "empty",
-    "seconds": 0.9476,
-    "id": "T03",
-    "category": "filter",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Выведи номера заказов с завершённым возвратом больше 5000 рублей до снимка.",
-    "mode": "dense",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "returns",
-      "bounds"
-    ],
-    "retrieved": [
-      "example_cash",
-      "share",
-      "example_catalog",
-      "returns",
-      "bounds"
-    ],
-    "sql": "SELECT DISTINCT r.order_id FROM returns r WHERE r.status = 'completed' AND r.amount_rub > 5000 AND r.completed_at < '2026-12-01 00:00:00'",
-    "explanation": "Выбираем уникальные номера заказов из таблицы возвратов, где статус 'completed', сумма больше 5000 и время завершения раньше снимка.",
-    "columns": [
-      "order_id"
-    ],
-    "rows": [],
-    "error": "",
-    "tokens": 732,
-    "truncated": false,
-    "remaining": 6916,
-    "tpm": 8000,
-    "status": "empty",
-    "seconds": 0.9891,
-    "id": "T03",
-    "category": "filter",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Выведи номера заказов с завершённым возвратом больше 5000 рублей до снимка.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [],
-    "retrieved": [
-      "share",
-      "orders",
-      "bounds",
-      "returns",
-      "payments"
-    ],
-    "sql": "",
-    "explanation": "Вопрос требует вывести номера заказов, но в контексте [share] описывается задача расчёта процента (доли) таких заказов. Формулировка вопроса противоречит предоставленным правилам и ожидаемому формату ответа (процент vs список ID).",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 781,
-    "truncated": false,
-    "remaining": 7160,
-    "tpm": 8000,
-    "status": "clarify",
-    "seconds": 0.8578,
-    "id": "T03",
-    "category": "filter",
-    "hit": true,
-    "correct": false
-  },
-  {
-    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
-    "mode": "dense",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "example_city"
-    ],
-    "retrieved": [
-      "orders",
-      "example_city",
-      "example_catalog",
-      "example_cash",
+      "assortment",
+      "suppliers",
       "items"
     ],
-    "sql": "SELECT city, COUNT(*) FROM orders WHERE created_at >= '2026-11-01' AND created_at < '2026-12-01' GROUP BY city ORDER BY city",
-    "explanation": "Выбираем город и количество заказов, созданных в ноябре 2026 года, группируем по городу и сортируем по названию города.",
+    "sql": "SELECT p.name\nFROM products p\nJOIN categories c ON p.category_id = c.category_id\nWHERE c.name = 'Посуда'\nORDER BY p.name",
+    "tokens": 488,
     "columns": [
-      "city",
-      "COUNT(*)"
+      "name"
     ],
     "rows": [
       [
-        "Казань",
-        4
+        "Кружка"
       ],
       [
-        "Москва",
-        3
+        "Кружка 02"
       ],
       [
-        "Омск",
-        4
+        "Кружка 03"
       ],
       [
-        "Тула",
-        3
+        "Кружка 04"
+      ],
+      [
+        "Кружка 05"
+      ],
+      [
+        "Кружка 06"
+      ],
+      [
+        "Кружка 07"
+      ],
+      [
+        "Кружка 08"
+      ],
+      [
+        "Кружка 09"
+      ],
+      [
+        "Кружка 10"
+      ],
+      [
+        "Кружка 11"
+      ],
+      [
+        "Кружка 12"
+      ],
+      [
+        "Кружка 13"
+      ],
+      [
+        "Кружка 14"
+      ],
+      [
+        "Кружка 15"
+      ],
+      [
+        "Кружка 16"
+      ],
+      [
+        "Кружка 17"
+      ],
+      [
+        "Кружка 18"
+      ],
+      [
+        "Кружка 19"
+      ],
+      [
+        "Кружка 20"
+      ],
+      [
+        "Кружка 21"
+      ],
+      [
+        "Кружка 22"
+      ],
+      [
+        "Кружка 23"
+      ],
+      [
+        "Кружка 24"
+      ],
+      [
+        "Кружка 25"
+      ],
+      [
+        "Чайник"
+      ],
+      [
+        "Чайник 02"
+      ],
+      [
+        "Чайник 03"
+      ],
+      [
+        "Чайник 04"
+      ],
+      [
+        "Чайник 05"
+      ],
+      [
+        "Чайник 06"
+      ],
+      [
+        "Чайник 07"
+      ],
+      [
+        "Чайник 08"
+      ],
+      [
+        "Чайник 09"
+      ],
+      [
+        "Чайник 10"
+      ],
+      [
+        "Чайник 11"
+      ],
+      [
+        "Чайник 12"
+      ],
+      [
+        "Чайник 13"
+      ],
+      [
+        "Чайник 14"
+      ],
+      [
+        "Чайник 15"
+      ],
+      [
+        "Чайник 16"
+      ],
+      [
+        "Чайник 17"
+      ],
+      [
+        "Чайник 18"
+      ],
+      [
+        "Чайник 19"
+      ],
+      [
+        "Чайник 20"
+      ],
+      [
+        "Чайник 21"
+      ],
+      [
+        "Чайник 22"
+      ],
+      [
+        "Чайник 23"
+      ],
+      [
+        "Чайник 24"
+      ],
+      [
+        "Чайник 25"
       ]
     ],
-    "error": "",
-    "tokens": 665,
     "truncated": false,
-    "remaining": 7246,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.6901,
-    "id": "T04",
-    "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "error": "",
+    "seconds": 0.247,
+    "id": "T01",
+    "category": "filter",
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
+    "question": "Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds"
-    ],
     "retrieved": [
-      "orders",
+      "audience",
       "share",
-      "bounds",
-      "returns",
-      "payments"
+      "discount",
+      "basket",
+      "shipments"
     ],
-    "sql": "SELECT city, COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' GROUP BY city ORDER BY city",
-    "explanation": "Выбираем город и количество заказов, созданных в ноябре 2026 года (включая начало, исключая начало декабря), группируем по городу и сортируем по названию города.",
-    "columns": [
-      "city",
-      "COUNT(*)"
-    ],
-    "rows": [
-      [
-        "Казань",
-        4
-      ],
-      [
-        "Москва",
-        3
-      ],
-      [
-        "Омск",
-        4
-      ],
-      [
-        "Тула",
-        3
-      ]
-    ],
-    "error": "",
-    "tokens": 842,
+    "sql": "SELECT o.order_id\nFROM orders o\nJOIN cities c ON o.city_id = c.city_id\nWHERE c.city_name = 'Казань'\n  AND o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\nORDER BY o.order_id ASC\nLIMIT 5",
+    "tokens": 610,
+    "columns": [],
+    "rows": [],
     "truncated": false,
-    "remaining": 7096,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.737,
-    "id": "T04",
-    "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "status": "blocked",
+    "error": "Нужны только таблицы магазина. cities",
+    "seconds": 0.341,
+    "id": "T02",
+    "category": "filter",
+    "correct": false,
+    "hit": false
   },
   {
-    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
-    "mode": "full",
+    "question": "Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "bounds",
-      "example_city"
-    ],
     "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
       "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "SELECT city, COUNT(*) FROM orders WHERE created_at >= '2026-11-01' AND created_at < '2026-12-01' GROUP BY city ORDER BY city",
-    "explanation": "Выбираем город и количество заказов, созданных в ноябре 2026 года (включая 01.11, исключая 01.12), группируем по городу и сортируем по названию города.",
-    "columns": [
-      "city",
-      "COUNT(*)"
-    ],
-    "rows": [
-      [
-        "Казань",
-        4
-      ],
-      [
-        "Москва",
-        3
-      ],
-      [
-        "Омск",
-        4
-      ],
-      [
-        "Тула",
-        3
-      ]
-    ],
-    "error": "",
-    "tokens": 1111,
-    "truncated": false,
-    "remaining": 6824,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.7987,
-    "id": "T04",
-    "category": "aggregate",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "payments"
-    ],
-    "retrieved": [
-      "payments",
-      "group",
-      "example_cash",
-      "returns",
-      "orders"
-    ],
-    "sql": "SELECT SUM(amount_rub) FROM payments WHERE status = 'success' AND paid_at >= '2026-11-01 00:00:00' AND paid_at < '2026-12-01 00:00:00'",
-    "explanation": "Суммируем amount_rub из таблицы payments, где статус 'success' и дата оплаты paid_at находится в пределах ноября 2026 года (от 01.11.2026 до 01.12.2026).",
-    "columns": [
-      "SUM(amount_rub)"
-    ],
-    "rows": [
-      [
-        12000
-      ]
-    ],
-    "error": "",
-    "tokens": 784,
-    "truncated": false,
-    "remaining": 7228,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 0.851,
-    "id": "T05",
-    "category": "aggregate",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "payments",
-      "bounds"
-    ],
-    "retrieved": [
       "orders",
       "payments",
       "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "audience"
     ],
-    "sql": "SELECT SUM(amount_rub) FROM payments WHERE status = 'success' AND paid_at >= '2026-11-01' AND paid_at < '2026-12-01'",
-    "explanation": "Суммируем amount_rub из таблицы payments, где статус 'success' и дата оплаты paid_at находится в диапазоне ноября 2026 (включая начало, исключая начало декабря).",
+    "sql": "SELECT order_id\nFROM orders\nWHERE city = 'Казань'\n  AND created_at >= '2026-11-01 00:00:00'\n  AND created_at < '2026-12-01 00:00:00'\nORDER BY order_id ASC\nLIMIT 5",
+    "tokens": 611,
     "columns": [
-      "SUM(amount_rub)"
+      "order_id"
     ],
     "rows": [
       [
-        12000
+        102
+      ],
+      [
+        1031
+      ],
+      [
+        1048
+      ],
+      [
+        1162
+      ],
+      [
+        1192
       ]
     ],
-    "error": "",
-    "tokens": 1096,
     "truncated": false,
-    "remaining": 6824,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.9951,
-    "id": "T05",
-    "category": "aggregate",
-    "hit": null,
-    "correct": true
+    "error": "",
+    "seconds": 0.302,
+    "id": "T02",
+    "category": "filter",
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
+    "question": "Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "payments",
-      "example_cash"
-    ],
     "retrieved": [
-      "payments",
+      "example_city",
       "example_cash",
-      "group",
+      "orders",
+      "items",
+      "reviews"
+    ],
+    "sql": "SELECT order_id FROM orders WHERE city = 'Казань' AND created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' ORDER BY order_id ASC LIMIT 5",
+    "tokens": 542,
+    "columns": [
+      "order_id"
+    ],
+    "rows": [
+      [
+        102
+      ],
+      [
+        1031
+      ],
+      [
+        1048
+      ],
+      [
+        1162
+      ],
+      [
+        1192
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.343,
+    "id": "T02",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "balance"
+    ],
+    "sql": "SELECT DISTINCT r.order_id\nFROM returns r\nWHERE r.status = 'completed'\n  AND r.completed_at < '2026-12-01 00:00:00'\n  AND r.amount_rub > 5000000",
+    "tokens": 605,
+    "columns": [
+      "order_id"
+    ],
+    "rows": [],
+    "truncated": false,
+    "status": "empty",
+    "error": "",
+    "seconds": 0.309,
+    "id": "T03",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_cash",
+      "returns",
+      "balance",
       "example_city",
       "share"
     ],
-    "sql": "SELECT SUM(amount_rub) FROM payments WHERE status = 'success' AND paid_at >= '2026-11-01 00:00:00' AND paid_at < '2026-12-01 00:00:00'",
-    "explanation": "Суммируем amount_rub из таблицы payments для строк со статусом 'success', где дата оплаты paid_at находится в пределах ноября 2026 года (включая начало, исключая конец).",
+    "sql": "SELECT order_id FROM returns WHERE status='completed' AND completed_at<'2026-12-01 00:00:00' AND amount_rub>5000000",
+    "tokens": 548,
+    "columns": [
+      "order_id"
+    ],
+    "rows": [],
+    "truncated": false,
+    "status": "empty",
+    "error": "",
+    "seconds": 0.261,
+    "id": "T03",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "balance",
+      "audience",
+      "discount",
+      "basket"
+    ],
+    "sql": "SELECT DISTINCT o.order_id\nFROM orders o\nWHERE EXISTS (\n    SELECT 1\n    FROM returns r\n    WHERE r.order_id = o.order_id\n      AND r.status = 'completed'\n      AND r.amount_rub > 5000000\n      AND r.created_at < '2026-12-01 00:00:00'\n);",
+    "tokens": 579,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "sql_error",
+    "error": "no such column: r.created_at",
+    "seconds": 0.437,
+    "id": "T03",
+    "category": "filter",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "suppliers",
+      "warehouses",
+      "customers"
+    ],
+    "sql": "SELECT city, COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' GROUP BY city",
+    "tokens": 498,
+    "columns": [
+      "city",
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        "Казань",
+        341
+      ],
+      [
+        "Москва",
+        335
+      ],
+      [
+        "Омск",
+        359
+      ],
+      [
+        "Пермь",
+        290
+      ],
+      [
+        "Самара",
+        341
+      ],
+      [
+        "Тверь",
+        315
+      ],
+      [
+        "Тула",
+        329
+      ],
+      [
+        "Уфа",
+        318
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.489,
+    "id": "T04",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "suppliers",
+      "warehouses",
+      "customers",
+      "orders"
+    ],
+    "sql": "SELECT city, COUNT(*) FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' GROUP BY city",
+    "tokens": 498,
+    "columns": [
+      "city",
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        "Казань",
+        341
+      ],
+      [
+        "Москва",
+        335
+      ],
+      [
+        "Омск",
+        359
+      ],
+      [
+        "Пермь",
+        290
+      ],
+      [
+        "Самара",
+        341
+      ],
+      [
+        "Тверь",
+        315
+      ],
+      [
+        "Тула",
+        329
+      ],
+      [
+        "Уфа",
+        318
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.496,
+    "id": "T04",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "suppliers",
+      "warehouses",
+      "customers"
+    ],
+    "sql": "SELECT city, COUNT(*) AS order_count FROM orders WHERE created_at >= '2026-11-01 00:00:00' AND created_at < '2026-12-01 00:00:00' GROUP BY city",
+    "tokens": 501,
+    "columns": [
+      "city",
+      "order_count"
+    ],
+    "rows": [
+      [
+        "Казань",
+        341
+      ],
+      [
+        "Москва",
+        335
+      ],
+      [
+        "Омск",
+        359
+      ],
+      [
+        "Пермь",
+        290
+      ],
+      [
+        "Самара",
+        341
+      ],
+      [
+        "Тверь",
+        315
+      ],
+      [
+        "Тула",
+        329
+      ],
+      [
+        "Уфа",
+        318
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.278,
+    "id": "T04",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_cash",
+      "payments",
+      "late",
+      "basket",
+      "returns"
+    ],
+    "sql": "SELECT sum(amount_rub) FROM payments WHERE status='success' AND paid_at >= '2026-11-01 00:00:00' AND paid_at < '2026-12-01 00:00:00'",
+    "tokens": 546,
+    "columns": [
+      "sum(amount_rub)"
+    ],
+    "rows": [
+      [
+        37947971
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.249,
+    "id": "T05",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "payments",
+      "example_cash",
+      "late",
+      "shipments",
+      "warehouses"
+    ],
+    "sql": "SELECT SUM(amount_rub) FROM payments WHERE status='success' AND paid_at >= '2026-11-01 00:00:00' AND paid_at < '2026-12-01 00:00:00'",
+    "tokens": 566,
     "columns": [
       "SUM(amount_rub)"
     ],
     "rows": [
       [
-        12000
+        37947971
       ]
     ],
-    "error": "",
-    "tokens": 805,
     "truncated": false,
-    "remaining": 7137,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.9984,
+    "error": "",
+    "seconds": 0.309,
     "id": "T05",
     "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "payments",
+      "example_cash",
+      "share",
+      "balance",
+      "discount"
+    ],
+    "sql": "SELECT SUM(amount_rub) FROM payments WHERE status='success' AND paid_at >= '2026-11-01 00:00:00' AND paid_at < '2026-12-01 00:00:00'",
+    "tokens": 583,
+    "columns": [
+      "SUM(amount_rub)"
+    ],
+    "rows": [
+      [
+        37947971
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.528,
+    "id": "T05",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Сколько всего штук товаров в позициях заказа 102?",
-    "mode": "full",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items"
-    ],
     "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
       "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "basket",
+      "orders",
+      "products",
+      "categories"
     ],
     "sql": "SELECT SUM(qty) FROM order_items WHERE order_id = 102",
-    "explanation": "Суммируем количество товаров (qty) из таблицы позиций заказов (order_items) для конкретного заказа с идентификатором 102.",
+    "tokens": 484,
     "columns": [
       "SUM(qty)"
     ],
@@ -682,34 +1005,28 @@
         3
       ]
     ],
-    "error": "",
-    "tokens": 1040,
     "truncated": false,
-    "remaining": 6834,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.6953,
+    "error": "",
+    "seconds": 0.242,
     "id": "T06",
     "category": "aggregate",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Сколько всего штук товаров в позициях заказа 102?",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items"
-    ],
     "retrieved": [
+      "basket",
       "items",
+      "example_city",
       "products",
-      "example_catalog",
-      "orders",
-      "group"
+      "categories"
     ],
     "sql": "SELECT SUM(qty) FROM order_items WHERE order_id = 102",
-    "explanation": "Суммируем количество товаров (qty) из таблицы позиций заказа (order_items) для конкретного идентификатора заказа 102.",
+    "tokens": 453,
     "columns": [
       "SUM(qty)"
     ],
@@ -718,34 +1035,28 @@
         3
       ]
     ],
-    "error": "",
-    "tokens": 612,
     "truncated": false,
-    "remaining": 7260,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.1038,
+    "error": "",
+    "seconds": 0.303,
     "id": "T06",
     "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Сколько всего штук товаров в позициях заказа 102?",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items"
-    ],
     "retrieved": [
-      "example_city",
       "items",
-      "orders",
-      "payments",
-      "returns"
+      "basket",
+      "assortment",
+      "categories",
+      "coupons"
     ],
     "sql": "SELECT SUM(qty) FROM order_items WHERE order_id = 102",
-    "explanation": "Суммируем количество товаров (qty) из таблицы позиций заказа (order_items) для заказа с идентификатором 102.",
+    "tokens": 458,
     "columns": [
       "SUM(qty)"
     ],
@@ -754,35 +1065,28 @@
         3
       ]
     ],
-    "error": "",
-    "tokens": 721,
     "truncated": false,
-    "remaining": 7203,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.5627,
+    "error": "",
+    "seconds": 0.194,
     "id": "T06",
     "category": "aggregate",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Покажи название товара и количество штук в заказе 102. Сортируй по названию.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items",
-      "products"
-    ],
     "retrieved": [
-      "example_catalog",
-      "items",
       "products",
-      "orders",
-      "example_cash"
+      "basket",
+      "assortment",
+      "items",
+      "categories"
     ],
-    "sql": "SELECT p.name, oi.qty FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.order_id = 102 ORDER BY p.name",
-    "explanation": "Выбираем название товара и количество из позиций заказа 102, соединяя с таблицей товаров для получения названий, и сортируем по алфавиту.",
+    "sql": "SELECT p.name, oi.qty\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nWHERE oi.order_id = 102\nORDER BY p.name",
+    "tokens": 497,
     "columns": [
       "name",
       "qty"
@@ -797,35 +1101,28 @@
         1
       ]
     ],
-    "error": "",
-    "tokens": 649,
     "truncated": false,
-    "remaining": 7306,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.6441,
+    "error": "",
+    "seconds": 0.27,
     "id": "T07",
     "category": "join",
-    "hit": true,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Покажи название товара и количество штук в заказе 102. Сортируй по названию.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items",
-      "example_catalog"
-    ],
     "retrieved": [
-      "example_catalog",
+      "basket",
       "items",
-      "orders",
-      "payments",
-      "returns"
+      "products",
+      "reviews",
+      "categories"
     ],
     "sql": "SELECT p.name, oi.qty FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.order_id = 102 ORDER BY p.name",
-    "explanation": "Выбираем название товара и количество из позиций заказа 102, соединяя с таблицей товаров для получения названий, и сортируем по алфавиту.",
+    "tokens": 505,
     "columns": [
       "name",
       "qty"
@@ -840,42 +1137,28 @@
         1
       ]
     ],
-    "error": "",
-    "tokens": 735,
     "truncated": false,
-    "remaining": 7221,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.6407,
+    "error": "",
+    "seconds": 0.219,
     "id": "T07",
     "category": "join",
-    "hit": false,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Покажи название товара и количество штук в заказе 102. Сортируй по названию.",
-    "mode": "full",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "products",
-      "items"
-    ],
     "retrieved": [
+      "basket",
       "orders",
-      "payments",
-      "returns",
-      "products",
       "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "products",
+      "categories"
     ],
-    "sql": "SELECT p.name, oi.qty FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.order_id = 102 ORDER BY p.name",
-    "explanation": "Выбираем название товара и количество из позиций заказа 102, соединяя с таблицей товаров для получения названий, и сортируем по алфавиту.",
+    "sql": "SELECT p.name, SUM(oi.qty) AS qty\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nWHERE oi.order_id = 102\nGROUP BY p.name\nORDER BY p.name",
+    "tokens": 524,
     "columns": [
       "name",
       "qty"
@@ -890,415 +1173,421 @@
         1
       ]
     ],
-    "error": "",
-    "tokens": 1084,
     "truncated": false,
-    "remaining": 6825,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.3703,
+    "error": "",
+    "seconds": 0.253,
     "id": "T07",
     "category": "join",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "items",
-      "example_catalog"
-    ],
     "retrieved": [
-      "example_catalog",
-      "share",
       "items",
-      "bounds",
-      "orders"
+      "assortment",
+      "categories",
+      "products",
+      "audience"
     ],
-    "sql": "SELECT p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.product_id) ORDER BY p.name",
-    "explanation": "Выбираем товары, для которых не существует ни одной записи в таблице позиций заказов (order_items). Сортировка по алфавиту.",
+    "sql": "SELECT p.name\nFROM products p\nLEFT JOIN order_items oi ON p.product_id = oi.product_id\nWHERE oi.order_id IS NULL\nORDER BY p.name;",
+    "tokens": 500,
     "columns": [
       "name"
     ],
     "rows": [
       [
-        "Блюдце"
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
       ]
     ],
-    "error": "",
-    "tokens": 714,
     "truncated": false,
-    "remaining": 7230,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.087,
+    "error": "",
+    "seconds": 0.233,
     "id": "T08",
     "category": "join",
-    "hit": false,
-    "correct": true
+    "correct": true,
+    "hit": false
   },
   {
     "question": "Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.",
-    "mode": "full",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "products",
-      "items"
-    ],
     "retrieved": [
-      "orders",
-      "payments",
-      "returns",
       "products",
       "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "categories",
+      "assortment",
+      "suppliers"
     ],
-    "sql": "SELECT p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.product_id) ORDER BY p.name",
-    "explanation": "Выбираем товары из таблицы products, для которых не существует ни одной строки в order_items. Сортировка по алфавиту.",
+    "sql": "SELECT p.name\nFROM products p\nWHERE p.product_id NOT IN (\n    SELECT oi.product_id\n    FROM order_items oi\n    JOIN orders o ON oi.order_id = o.order_id\n    WHERE o.created_at < '2026-12-01 00:00:00'\n)\nORDER BY p.name;",
+    "tokens": 542,
     "columns": [
       "name"
     ],
     "rows": [
       [
-        "Блюдце"
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
       ]
     ],
-    "error": "",
-    "tokens": 1071,
     "truncated": false,
-    "remaining": 6576,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.0334,
+    "error": "",
+    "seconds": 0.447,
     "id": "T08",
     "category": "join",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": false
   },
   {
     "question": "Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
+    "retrieved": [
       "products",
+      "categories",
+      "assortment",
+      "orders",
       "items"
     ],
-    "retrieved": [
-      "example_catalog",
-      "items",
-      "products",
-      "share",
-      "bounds"
-    ],
-    "sql": "SELECT p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.product_id) ORDER BY p.name",
-    "explanation": "Выбираем товары, для которых не существует ни одной строки в таблице позиций заказов. Сортировка по алфавиту.",
+    "sql": "SELECT p.name\nFROM products p\nWHERE p.product_id NOT IN (\n    SELECT oi.product_id\n    FROM order_items oi\n    JOIN orders o ON oi.order_id = o.order_id\n    WHERE o.created_at < '2026-12-01 00:00:00'\n)\nORDER BY p.name;",
+    "tokens": 555,
     "columns": [
       "name"
     ],
     "rows": [
       [
-        "Блюдце"
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
       ]
     ],
-    "error": "",
-    "tokens": 694,
     "truncated": false,
-    "remaining": 7198,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 0.8646,
+    "error": "",
+    "seconds": 0.542,
     "id": "T08",
     "category": "join",
-    "hit": false,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. По номеру.",
-    "mode": "full",
+    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
+    "retrieved": [
+      "orders",
+      "audience",
+      "customers",
+      "payments",
+      "share"
+    ],
+    "sql": "SELECT o.order_id, SUM(p.amount_rub) AS total_paid\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nWHERE o.city = 'Москва'\n  AND o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\nGROUP BY o.order_id\nORDER BY o.order_id\nLIMIT 10",
+    "tokens": 684,
+    "columns": [
+      "order_id",
+      "total_paid"
+    ],
+    "rows": [
+      [
+        1002,
+        3610
+      ],
+      [
+        1020,
+        10080
+      ],
+      [
+        1040,
+        8510
+      ],
+      [
+        1110,
+        13608
+      ],
+      [
+        1270,
+        23496
+      ],
+      [
+        1373,
+        53470
+      ],
+      [
+        1560,
+        22780
+      ],
+      [
+        1649,
+        18100
+      ],
+      [
+        1748,
+        11320
+      ],
+      [
+        1806,
+        29690
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.493,
+    "id": "T09",
+    "category": "join",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
     "retrieved": [
       "orders",
       "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "example_cash",
+      "basket",
+      "audience"
     ],
-    "sql": "",
-    "explanation": "",
+    "sql": "SELECT o.order_id, SUM(p.amount_rub) AS total_paid\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND o.city = 'Москва'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\nGROUP BY o.order_id\nORDER BY o.order_id\nLIMIT 10",
+    "tokens": 642,
+    "columns": [
+      "order_id",
+      "total_paid"
+    ],
+    "rows": [
+      [
+        1002,
+        3610
+      ],
+      [
+        1020,
+        10080
+      ],
+      [
+        1040,
+        8510
+      ],
+      [
+        1110,
+        13608
+      ],
+      [
+        1270,
+        23496
+      ],
+      [
+        1373,
+        53470
+      ],
+      [
+        1560,
+        22780
+      ],
+      [
+        1649,
+        18100
+      ],
+      [
+        1748,
+        11320
+      ],
+      [
+        1806,
+        29690
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.953,
+    "id": "T09",
+    "category": "join",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "audience",
+      "orders",
+      "share",
+      "reviews",
+      "balance"
+    ],
+    "sql": "SELECT o.order_id, SUM(p.amount) AS total_payment\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND o.city = 'Москва'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\nGROUP BY o.order_id\nORDER BY o.order_id\nLIMIT 10",
+    "tokens": 679,
     "columns": [],
     "rows": [],
-    "error": "BadRequestError · Проверьте подключение и доступ к модели.",
-    "tokens": 0,
     "truncated": false,
-    "status": "api_error",
-    "seconds": 17.1434,
+    "status": "sql_error",
+    "error": "no such column: p.amount",
+    "seconds": 0.364,
     "id": "T09",
     "category": "join",
     "correct": false,
-    "hit": null
+    "hit": false
   },
   {
-    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. По номеру.",
+    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
+      "share",
+      "returns",
       "example_cash",
-      "orders",
-      "example_catalog",
-      "payments",
-      "share"
+      "audience",
+      "balance"
     ],
-    "sql": "",
-    "explanation": "",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS numerator,\n  COUNT(DISTINCT o.order_id) AS denominator,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS return_rate\nFROM orders o\nJOIN payments p ON p.order_id = o.order_id\nLEFT JOIN returns r ON r.order_id = o.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-11-16 00:00:00'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\n  AND (r.status IS NULL OR (r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'))",
+    "tokens": 804,
+    "columns": [
+      "numerator",
+      "denominator",
+      "return_rate"
+    ],
+    "rows": [
+      [
+        166,
+        1120,
+        14.82
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.52,
+    "id": "T10",
+    "category": "metric",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "balance",
+      "discount",
+      "late",
+      "payments"
+    ],
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.returned_at < '2026-12-01 00:00:00') THEN o.order_id END) AS numerator,\n  COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') THEN o.order_id END) AS denominator,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.returned_at < '2026-12-01 00:00:00') THEN o.order_id END) / NULLIF(COUNT(DISTINCT CASE WHEN o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') THEN o.order_id END), 0),\n    2\n  ) AS return_rate\nFROM orders o",
+    "tokens": 1148,
     "columns": [],
     "rows": [],
-    "error": "BadRequestError · Проверьте подключение и доступ к модели.",
-    "tokens": 0,
     "truncated": false,
-    "status": "api_error",
-    "seconds": 2.1,
-    "id": "T09",
-    "category": "join",
+    "status": "sql_error",
+    "error": "no such column: r.returned_at",
+    "seconds": 1.033,
+    "id": "T10",
+    "category": "metric",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "balance"
+    ],
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS numerator,\n  COUNT(DISTINCT o.order_id) AS denominator,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS return_rate\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nLEFT JOIN returns r ON o.order_id = r.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-11-16 00:00:00'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\n  AND (r.status IS NULL OR (r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'))",
+    "tokens": 828,
+    "columns": [
+      "numerator",
+      "denominator",
+      "return_rate"
+    ],
+    "rows": [
+      [
+        166,
+        1120,
+        14.82
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 1.78,
+    "id": "T10",
+    "category": "metric",
     "correct": false,
     "hit": true
   },
   {
-    "question": "Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. По номеру.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "example_cash",
-      "items",
-      "returns"
-    ],
-    "sql": "SELECT o.order_id, SUM(p.amount_rub) FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' AND o.city = 'Москва' AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' GROUP BY o.order_id ORDER BY o.order_id",
-    "explanation": "Выбираем заказы из Москвы, созданные в ноябре 2026. Суммируем успешные платежи, совершенные до снимка (2026-12-01). Группируем по заказу, чтобы получить итоговую сумму по каждому, и сортируем по номеру заказа.",
-    "columns": [
-      "order_id",
-      "SUM(p.amount_rub)"
-    ],
-    "rows": [
-      [
-        105,
-        500
-      ],
-      [
-        109,
-        300
-      ],
-      [
-        113,
-        1500
-      ]
-    ],
-    "error": "",
-    "tokens": 893,
-    "truncated": false,
-    "remaining": 6895,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.0416,
-    "id": "T09",
-    "category": "join",
-    "hit": true,
-    "correct": true
-  },
-  {
-    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (1–15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
-    "mode": "dense",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [],
-    "retrieved": [
-      "share",
-      "returns",
-      "example_cash",
-      "bounds",
-      "example_catalog"
-    ],
-    "sql": "",
-    "explanation": "Недостаточно данных: в предоставленных карточках отсутствует описание таблицы payments (связь с orders, поля paid_at, status), которая необходима для определения знаменателя (оплаченные заказы). Также отсутствует описание таблицы orders (поле created_at).",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 715,
-    "truncated": false,
-    "remaining": 7134,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.7266,
-    "id": "T10",
-    "category": "metric",
-    "hit": false,
-    "correct": false
-  },
-  {
-    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (1–15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "returns",
-      "bounds",
-      "example_city"
-    ],
-    "retrieved": [
-      "share",
-      "returns",
-      "orders",
-      "example_city",
-      "bounds"
-    ],
-    "sql": "WITH paid_orders AS (SELECT DISTINCT o.order_id FROM orders o WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00')), returned_orders AS (SELECT DISTINCT o.order_id FROM orders o WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-11-16 00:00:00' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00') AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00')) SELECT (SELECT COUNT(*) FROM returned_orders) AS numerator, (SELECT COUNT(*) FROM paid_orders) AS denominator, ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders) / NULLIF((SELECT COUNT(*) FROM paid_orders), 0), 2) AS percentage",
-    "explanation": "Считаем уникальные заказы, созданные с 1 по 15 ноября 2026, имеющие успешную оплату до снимка (знаменатель). Из них выделяем заказы с завершённым возвратом до снимка (числитель). Вычисляем процент.",
-    "columns": [
-      "numerator",
-      "denominator",
-      "percentage"
-    ],
-    "rows": [
-      [
-        3,
-        6,
-        50.0
-      ]
-    ],
-    "error": "",
-    "tokens": 1130,
-    "truncated": false,
-    "remaining": 7116,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.3446,
-    "id": "T10",
-    "category": "metric",
-    "hit": false,
-    "correct": true
-  },
-  {
-    "question": "Среди оплаченных заказов, созданных в первой половине ноября 2026 (1–15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "returns",
-      "share",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "WITH paid_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-11-16' AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' ), returned_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN returns r ON o.order_id = r.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-11-16' AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' ) SELECT (SELECT COUNT(*) FROM returned_orders) AS numerator, (SELECT COUNT(*) FROM paid_orders) AS denominator, CASE WHEN (SELECT COUNT(*) FROM paid_orders) = 0 THEN NULL ELSE ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders) / (SELECT COUNT(*) FROM paid_orders), 2) END AS percentage",
-    "explanation": "Определяем уникальные заказы, созданные с 1 по 15 ноября 2026, которые имеют хотя бы один успешный платёж до снимка (знаменатель). Из них определяем заказы, имеющие хотя бы один завершённый возврат до снимка (числитель). Рассчитываем процент.",
-    "columns": [
-      "numerator",
-      "denominator",
-      "percentage"
-    ],
-    "rows": [
-      [
-        3,
-        6,
-        50.0
-      ]
-    ],
-    "error": "",
-    "tokens": 1373,
-    "truncated": false,
-    "remaining": 6578,
-    "tpm": 8000,
-    "status": "ok",
-    "seconds": 1.9695,
-    "id": "T10",
-    "category": "metric",
-    "hit": null,
-    "correct": true
-  },
-  {
     "question": "Для заказов за ноябрь 2026 из Казани рассчитай долю оплаченных заказов с завершённым возвратом. Выведи количество с возвратом, количество оплаченных, процент.",
     "mode": "bm25",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
       "share",
-      "items",
+      "basket",
       "payments",
-      "bounds",
-      "orders"
+      "discount",
+      "audience"
     ],
-    "sql": "",
-    "explanation": "В предоставленных карточках отсутствует описание таблицы возвратов (возвраты заказов), а также поля для определения статуса возврата (завершён/не завершён) и даты завершения возврата. Без этих данных невозможно реализовать логику числителя (заказы с завершённым возвратом) согласно правилам.",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN o.status = 'returned' THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT CASE WHEN EXISTS (\n    SELECT 1 FROM payments p\n    WHERE p.order_id = o.order_id\n      AND p.status = 'success'\n      AND p.paid_at < '2026-12-01 00:00:00'\n  ) THEN o.order_id END) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN o.status = 'returned' THEN o.order_id END) /\n    NULLIF(COUNT(DISTINCT CASE WHEN EXISTS (\n      SELECT 1 FROM payments p\n      WHERE p.order_id = o.order_id\n        AND p.status = 'success'\n        AND p.paid_at < '2026-12-01 00:00:00'\n    ) THEN o.order_id END), 0),\n    2\n  ) AS percentage\nFROM orders o\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND o.city = 'Казань';",
+    "tokens": 812,
     "columns": [],
     "rows": [],
-    "error": "",
-    "tokens": 788,
     "truncated": false,
-    "remaining": 6407,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.6432,
+    "status": "sql_error",
+    "error": "no such column: o.status",
+    "seconds": 0.615,
     "id": "T11",
     "category": "metric",
-    "hit": false,
-    "correct": false
+    "correct": false,
+    "hit": false
   },
   {
     "question": "Для заказов за ноябрь 2026 из Казани рассчитай долю оплаченных заказов с завершённым возвратом. Выведи количество с возвратом, количество оплаченных, процент.",
-    "mode": "full",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "returns",
-      "share",
-      "bounds"
-    ],
     "retrieved": [
+      "share",
       "orders",
       "payments",
       "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
+      "basket"
     ],
-    "sql": "WITH paid_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND o.city = 'Казань' AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' ), returned_orders AS ( SELECT DISTINCT o.order_id FROM orders o JOIN returns r ON o.order_id = r.order_id WHERE o.created_at >= '2026-11-01' AND o.created_at < '2026-12-01' AND o.city = 'Казань' AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' ) SELECT (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) AS returned_count, (SELECT COUNT(*) FROM paid_orders) AS paid_count, ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) / NULLIF((SELECT COUNT(*) FROM paid_orders), 0), 2) AS percentage",
-    "explanation": "Определяем уникальные оплаченные заказы из Казани за ноябрь 2026 (с успешным платежом до снимка) и уникальные заказы с завершённым возвратом (до снимка). Считаем пересечение (оплаченные с возвратом), общее количество оплаченных и процент.",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT o.order_id) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS percentage\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00'\nLEFT JOIN returns r ON o.order_id = r.order_id AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'\nWHERE o.city = 'Казань'\n  AND o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00';",
+    "tokens": 802,
     "columns": [
       "returned_count",
       "paid_count",
@@ -1306,123 +1595,71 @@
     ],
     "rows": [
       [
-        1,
-        3,
-        33.33
+        23,
+        305,
+        7.54
       ]
     ],
-    "error": "",
-    "tokens": 1411,
     "truncated": false,
-    "remaining": 6248,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 2.3766,
+    "error": "",
+    "seconds": 0.538,
     "id": "T11",
     "category": "metric",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
     "question": "Для заказов за ноябрь 2026 из Казани рассчитай долю оплаченных заказов с завершённым возвратом. Выведи количество с возвратом, количество оплаченных, процент.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
       "share",
-      "example_cash",
       "returns",
-      "example_catalog",
-      "items"
-    ],
-    "sql": "",
-    "explanation": "Не хватает данных: в предоставленных карточках отсутствует таблица заказов (orders) с полями created_at и city (или ссылкой на таблицу городов), а также таблица платежей (payments) с полями status и paid_at, необходимые для определения оплаченных заказов и фильтрации по городу.",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 734,
-    "truncated": false,
-    "remaining": 6911,
-    "tpm": 8000,
-    "status": "clarify",
-    "seconds": 0.8717,
-    "id": "T11",
-    "category": "metric",
-    "hit": false,
-    "correct": false
-  },
-  {
-    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2026. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "orders",
-      "payments",
-      "returns",
-      "share",
-      "bounds"
-    ],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
       "example_city",
-      "example_catalog",
+      "basket",
       "example_cash"
     ],
-    "sql": "SELECT \n    COUNT(DISTINCT CASE WHEN EXISTS (\n        SELECT 1 FROM returns r \n        WHERE r.order_id = o.order_id \n        AND r.status = 'completed' \n        AND r.completed_at < '2026-12-01 00:00:00'\n    ) THEN o.order_id END) AS with_return_count,\n    COUNT(DISTINCT o.order_id) AS paid_count,\n    ROUND(100.0 * COUNT(DISTINCT CASE WHEN EXISTS (\n        SELECT 1 FROM returns r \n        WHERE r.order_id = o.order_id \n        AND r.status = 'completed' \n        AND r.completed_at < '2026-12-01 00:00:00'\n    ) THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS percentage\nFROM orders o\nWHERE o.created_at >= '2026-09-01 00:00:00' \n  AND o.created_at < '2026-10-01 00:00:00'\n  AND EXISTS (\n      SELECT 1 FROM payments p \n      WHERE p.order_id = o.order_id \n      AND p.status = 'success' \n      AND p.paid_at < '2026-12-01 00:00:00'\n  )",
-    "explanation": "Считаем уникальные заказы, созданные в сентябре 2026, которые имеют хотя бы один успешный платёж до снимка (знаменатель). Из них считаем те, у которых есть хотя бы один завершённый возврат до снимка (числитель). Вычисляем процент с округлением до 2 знаков.",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT o.order_id) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS percentage\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id\nLEFT JOIN returns r ON o.order_id = r.order_id\nWHERE\n  o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\n  AND o.city = 'Казань'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\n  AND (\n    r.status IS NULL\n    OR (r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00')\n  );",
+    "tokens": 782,
     "columns": [
-      "with_return_count",
+      "returned_count",
       "paid_count",
       "percentage"
     ],
     "rows": [
       [
-        0,
-        0,
-        null
+        23,
+        290,
+        7.93
       ]
     ],
-    "error": "",
-    "tokens": 1445,
     "truncated": false,
-    "remaining": 6611,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 17.3522,
-    "id": "T12",
+    "error": "",
+    "seconds": 0.559,
+    "id": "T11",
     "category": "metric",
-    "hit": null,
-    "correct": true
+    "correct": false,
+    "hit": false
   },
   {
-    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2026. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
-    "mode": "dense",
+    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [
-      "share",
-      "returns",
-      "group"
-    ],
     "retrieved": [
       "share",
-      "example_cash",
+      "orders",
+      "payments",
       "returns",
-      "example_catalog",
-      "group"
+      "coupons"
     ],
-    "sql": "WITH paid_orders AS (SELECT DISTINCT o.order_id FROM orders o JOIN payments p ON o.order_id = p.order_id WHERE p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' AND o.created_at >= '2026-09-01 00:00:00' AND o.created_at < '2026-10-01 00:00:00'), returned_orders AS (SELECT DISTINCT r.order_id FROM returns r WHERE r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00') SELECT (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) AS count_with_return, (SELECT COUNT(*) FROM paid_orders) AS count_paid, CASE WHEN (SELECT COUNT(*) FROM paid_orders) = 0 THEN NULL ELSE ROUND(100.0 * (SELECT COUNT(*) FROM returned_orders ro WHERE EXISTS (SELECT 1 FROM paid_orders po WHERE po.order_id = ro.order_id)) / (SELECT COUNT(*) FROM paid_orders), 2) END AS percentage",
-    "explanation": "Считаем уникальные заказы, созданные в сентябре 2026 и имеющие успешную оплату до снимка. Из них выделяем те, что имеют хотя бы один завершённый возврат до снимка. Вычисляем процент.",
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT o.order_id) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS return_rate_pct\nFROM orders o\nJOIN payments p ON o.order_id = p.order_id AND p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00'\nLEFT JOIN returns r ON o.order_id = r.order_id AND r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'\nWHERE o.created_at >= '2025-09-01 00:00:00'\n  AND o.created_at < '2025-10-01 00:00:00';",
+    "tokens": 804,
     "columns": [
-      "count_with_return",
-      "count_paid",
-      "percentage"
+      "returned_count",
+      "paid_count",
+      "return_rate_pct"
     ],
     "rows": [
       [
@@ -1431,224 +1668,1563 @@
         null
       ]
     ],
-    "error": "",
-    "tokens": 995,
     "truncated": false,
-    "remaining": 6739,
-    "tpm": 8000,
     "status": "ok",
-    "seconds": 1.2081,
+    "error": "",
+    "seconds": 0.821,
     "id": "T12",
     "category": "metric",
-    "hit": false,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2026. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
-    "mode": "bm25",
+    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
+    "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
       "share",
-      "group",
-      "bounds",
-      "orders",
-      "returns"
+      "returns",
+      "coupons",
+      "example_cash",
+      "balance"
     ],
-    "sql": "",
-    "explanation": "В предоставленном контексте отсутствует описание таблицы платежей (payments) и поля для проверки успешной оплаты. В карточке [returns] описаны только возвраты, а в [orders] — только заказы. Без данных о платежах невозможно определить знаменатель (оплаченные заказы).",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 758,
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT o.order_id) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),\n    2\n  ) AS return_rate_pct\nFROM orders o\nJOIN payments p ON p.order_id = o.order_id\nLEFT JOIN returns r ON r.order_id = o.order_id\nWHERE o.created_at >= '2025-09-01 00:00:00'\n  AND o.created_at < '2025-10-01 00:00:00'\n  AND p.status = 'success'\n  AND p.paid_at < '2026-12-01 00:00:00'\n  AND (r.status IS NULL OR (r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00'))",
+    "tokens": 804,
+    "columns": [
+      "returned_count",
+      "paid_count",
+      "return_rate_pct"
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        null
+      ]
+    ],
     "truncated": false,
-    "remaining": 6623,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.9488,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.606,
     "id": "T12",
     "category": "metric",
-    "hit": false,
-    "correct": false
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "example_city",
+      "shipments",
+      "payments",
+      "coupons"
+    ],
+    "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN o.status = 'returned' THEN o.order_id END) AS returned_count,\n  COUNT(DISTINCT CASE WHEN EXISTS (\n    SELECT 1 FROM payments p\n    WHERE p.order_id = o.order_id\n      AND p.status = 'success'\n      AND p.paid_at < '2026-12-01 00:00:00'\n  ) THEN o.order_id END) AS paid_count,\n  ROUND(\n    100.0 * COUNT(DISTINCT CASE WHEN o.status = 'returned' THEN o.order_id END) /\n    NULLIF(COUNT(DISTINCT CASE WHEN EXISTS (\n      SELECT 1 FROM payments p\n      WHERE p.order_id = o.order_id\n        AND p.status = 'success'\n        AND p.paid_at < '2026-12-01 00:00:00'\n    ) THEN o.order_id END), 0),\n    2\n  ) AS percentage\nFROM orders o\nWHERE o.created_at >= '2025-09-01 00:00:00'\n  AND o.created_at < '2025-10-01 00:00:00'",
+    "tokens": 827,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "sql_error",
+    "error": "no such column: o.status",
+    "seconds": 0.67,
+    "id": "T12",
+    "category": "metric",
+    "correct": false,
+    "hit": false
   },
   {
     "question": "Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
-      "example_cash",
-      "example_catalog",
       "items",
+      "discount",
+      "coupons",
+      "basket",
+      "example_city"
+    ],
+    "sql": "",
+    "tokens": 452,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.201,
+    "id": "T13",
+    "category": "missing",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "reviews",
+      "products",
+      "orders",
+      "customers",
+      "categories"
+    ],
+    "sql": "",
+    "tokens": 480,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.281,
+    "id": "T13",
+    "category": "missing",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "reviews",
+      "items",
+      "discount",
+      "orders"
+    ],
+    "sql": "",
+    "tokens": 504,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.532,
+    "id": "T13",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers"
+    ],
+    "sql": "",
+    "tokens": 466,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.171,
+    "id": "T14",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "orders",
+      "example_cash",
+      "payments",
+      "discount",
+      "items"
+    ],
+    "sql": "",
+    "tokens": 502,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.183,
+    "id": "T14",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "orders",
+      "example_cash",
+      "discount",
       "example_city",
       "share"
     ],
     "sql": "",
-    "explanation": "В предоставленных данных отсутствует информация о закупочной себестоимости товаров (например, поле cost_rub в таблице products или отдельная таблица закупок). Без этого невозможно рассчитать валовую маржу.",
+    "tokens": 488,
     "columns": [],
     "rows": [],
-    "error": "",
-    "tokens": 679,
     "truncated": false,
-    "remaining": 6978,
-    "tpm": 8000,
     "status": "insufficient",
-    "seconds": 16.4056,
-    "id": "T13",
-    "category": "missing",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [],
-    "retrieved": [
-      "example_catalog",
-      "orders",
-      "payments",
-      "returns",
-      "products"
-    ],
-    "sql": "",
-    "explanation": "В предоставленных данных отсутствует информация о закупочной себестоимости товаров (cost_price или аналогичное поле в таблице products или отдельной таблице). Без этого невозможно рассчитать валовую маржу.",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 683,
-    "truncated": false,
-    "remaining": 6975,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.8759,
-    "id": "T13",
-    "category": "missing",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?",
-    "mode": "full",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [],
-    "retrieved": [
-      "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
-      "example_city",
-      "example_catalog",
-      "example_cash"
-    ],
-    "sql": "",
-    "explanation": "В предоставленных данных отсутствует информация о закупочной себестоимости товаров (cost_rub или аналогичное поле в таблице products или items). Без этого невозможно рассчитать валовую маржу.",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 1044,
-    "truncated": false,
-    "remaining": 6588,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.6956,
-    "id": "T13",
-    "category": "missing",
-    "hit": null,
-    "correct": true
-  },
-  {
-    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
-    "mode": "bm25",
-    "model": "qwen/qwen3.8-27b",
-    "sources": [],
-    "retrieved": [
-      "example_city",
-      "returns",
-      "orders",
-      "payments",
-      "products"
-    ],
-    "sql": "",
-    "explanation": "В предоставленных данных отсутствуют таблицы или поля, связанные с рекламными каналами и расходами на рекламу.",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 680,
-    "truncated": false,
-    "remaining": 6936,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 0.4483,
+    "seconds": 0.256,
     "id": "T14",
     "category": "missing",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
-    "mode": "full",
+    "question": "Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.",
+    "mode": "linked",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
+      "audience",
+      "customers",
       "orders",
-      "payments",
-      "returns",
-      "products",
-      "items",
-      "share",
-      "bounds",
-      "group",
       "example_city",
-      "example_catalog",
-      "example_cash"
+      "reviews"
     ],
-    "sql": "",
-    "explanation": "В предоставленных данных отсутствуют таблицы или поля, связанные с рекламой, рекламными каналами или расходами на маркетинг. Доступны только данные о заказах, платежах, возвратах и товарах.",
-    "columns": [],
-    "rows": [],
-    "error": "",
-    "tokens": 1036,
+    "sql": "SELECT c.segment, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' GROUP BY c.segment ORDER BY c.segment",
+    "tokens": 539,
+    "columns": [
+      "segment",
+      "order_count"
+    ],
+    "rows": [
+      [
+        "Новый",
+        896
+      ],
+      [
+        "Постоянный",
+        823
+      ],
+      [
+        "Премиум",
+        909
+      ]
+    ],
     "truncated": false,
-    "remaining": 6580,
-    "tpm": 8000,
-    "status": "insufficient",
-    "seconds": 1.0703,
-    "id": "T14",
-    "category": "missing",
-    "hit": null,
-    "correct": true
+    "status": "ok",
+    "error": "",
+    "seconds": 0.552,
+    "id": "T15",
+    "category": "join",
+    "correct": true,
+    "hit": true
   },
   {
-    "question": "Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?",
+    "question": "Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.",
     "mode": "dense",
     "model": "qwen/qwen3.8-27b",
-    "sources": [],
     "retrieved": [
-      "example_cash",
+      "audience",
       "example_city",
-      "bounds",
-      "share",
-      "example_catalog"
+      "assortment",
+      "customers",
+      "products"
     ],
-    "sql": "",
-    "explanation": "В предоставленном контексте отсутствуют данные о рекламных каналах, расходах на рекламу или соответствующих таблицах и полях.",
+    "sql": "SELECT c.segment, COUNT(DISTINCT o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' GROUP BY c.segment ORDER BY c.segment",
+    "tokens": 532,
+    "columns": [
+      "segment",
+      "order_count"
+    ],
+    "rows": [
+      [
+        "Новый",
+        896
+      ],
+      [
+        "Постоянный",
+        823
+      ],
+      [
+        "Премиум",
+        909
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.441,
+    "id": "T15",
+    "category": "join",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "audience",
+      "example_city",
+      "reviews",
+      "customers",
+      "discount"
+    ],
+    "sql": "SELECT c.segment, COUNT(DISTINCT o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at >= '2026-11-01 00:00:00' AND o.created_at < '2026-12-01 00:00:00' GROUP BY c.segment ORDER BY c.segment",
+    "tokens": 529,
+    "columns": [
+      "segment",
+      "order_count"
+    ],
+    "rows": [
+      [
+        "Новый",
+        896
+      ],
+      [
+        "Постоянный",
+        823
+      ],
+      [
+        "Премиум",
+        909
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.686,
+    "id": "T15",
+    "category": "join",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "assortment",
+      "categories",
+      "products",
+      "suppliers",
+      "basket"
+    ],
+    "sql": "SELECT s.name, COUNT(DISTINCT p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = 'Посуда' GROUP BY s.name ORDER BY s.name",
+    "tokens": 501,
+    "columns": [
+      "name",
+      "COUNT(DISTINCT p.product_id)"
+    ],
+    "rows": [
+      [
+        "Поставка 1",
+        3
+      ],
+      [
+        "Поставка 10",
+        1
+      ],
+      [
+        "Поставка 11",
+        2
+      ],
+      [
+        "Поставка 12",
+        1
+      ],
+      [
+        "Поставка 13",
+        4
+      ],
+      [
+        "Поставка 14",
+        1
+      ],
+      [
+        "Поставка 15",
+        2
+      ],
+      [
+        "Поставка 16",
+        2
+      ],
+      [
+        "Поставка 18",
+        5
+      ],
+      [
+        "Поставка 19",
+        3
+      ],
+      [
+        "Поставка 20",
+        3
+      ],
+      [
+        "Поставка 22",
+        6
+      ],
+      [
+        "Поставка 23",
+        3
+      ],
+      [
+        "Поставка 24",
+        3
+      ],
+      [
+        "Поставка 3",
+        4
+      ],
+      [
+        "Поставка 4",
+        1
+      ],
+      [
+        "Поставка 5",
+        2
+      ],
+      [
+        "Поставка 6",
+        1
+      ],
+      [
+        "Поставка 7",
+        1
+      ],
+      [
+        "Поставка 9",
+        2
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.276,
+    "id": "T16",
+    "category": "join",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "categories",
+      "suppliers",
+      "assortment",
+      "example_city",
+      "rating"
+    ],
+    "sql": "SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = 'Посуда' GROUP BY s.name ORDER BY s.name",
+    "tokens": 471,
+    "columns": [
+      "name",
+      "COUNT(p.product_id)"
+    ],
+    "rows": [
+      [
+        "Поставка 1",
+        3
+      ],
+      [
+        "Поставка 10",
+        1
+      ],
+      [
+        "Поставка 11",
+        2
+      ],
+      [
+        "Поставка 12",
+        1
+      ],
+      [
+        "Поставка 13",
+        4
+      ],
+      [
+        "Поставка 14",
+        1
+      ],
+      [
+        "Поставка 15",
+        2
+      ],
+      [
+        "Поставка 16",
+        2
+      ],
+      [
+        "Поставка 18",
+        5
+      ],
+      [
+        "Поставка 19",
+        3
+      ],
+      [
+        "Поставка 20",
+        3
+      ],
+      [
+        "Поставка 22",
+        6
+      ],
+      [
+        "Поставка 23",
+        3
+      ],
+      [
+        "Поставка 24",
+        3
+      ],
+      [
+        "Поставка 3",
+        4
+      ],
+      [
+        "Поставка 4",
+        1
+      ],
+      [
+        "Поставка 5",
+        2
+      ],
+      [
+        "Поставка 6",
+        1
+      ],
+      [
+        "Поставка 7",
+        1
+      ],
+      [
+        "Поставка 9",
+        2
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.286,
+    "id": "T16",
+    "category": "join",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "categories",
+      "assortment",
+      "products",
+      "suppliers",
+      "example_city"
+    ],
+    "sql": "SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = 'Посуда' GROUP BY s.name ORDER BY s.name",
+    "tokens": 484,
+    "columns": [
+      "name",
+      "COUNT(p.product_id)"
+    ],
+    "rows": [
+      [
+        "Поставка 1",
+        3
+      ],
+      [
+        "Поставка 10",
+        1
+      ],
+      [
+        "Поставка 11",
+        2
+      ],
+      [
+        "Поставка 12",
+        1
+      ],
+      [
+        "Поставка 13",
+        4
+      ],
+      [
+        "Поставка 14",
+        1
+      ],
+      [
+        "Поставка 15",
+        2
+      ],
+      [
+        "Поставка 16",
+        2
+      ],
+      [
+        "Поставка 18",
+        5
+      ],
+      [
+        "Поставка 19",
+        3
+      ],
+      [
+        "Поставка 20",
+        3
+      ],
+      [
+        "Поставка 22",
+        6
+      ],
+      [
+        "Поставка 23",
+        3
+      ],
+      [
+        "Поставка 24",
+        3
+      ],
+      [
+        "Поставка 3",
+        4
+      ],
+      [
+        "Поставка 4",
+        1
+      ],
+      [
+        "Поставка 5",
+        2
+      ],
+      [
+        "Поставка 6",
+        1
+      ],
+      [
+        "Поставка 7",
+        1
+      ],
+      [
+        "Поставка 9",
+        2
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.364,
+    "id": "T16",
+    "category": "join",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "rating",
+      "categories",
+      "reviews",
+      "discount",
+      "products"
+    ],
+    "sql": "SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN products p ON r.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name",
+    "tokens": 504,
+    "columns": [
+      "name",
+      "ROUND(AVG(r.rating), 2)"
+    ],
+    "rows": [
+      [
+        "Аксессуары",
+        3.66
+      ],
+      [
+        "Бумага",
+        3.63
+      ],
+      [
+        "Напитки",
+        3.61
+      ],
+      [
+        "Посуда",
+        3.57
+      ],
+      [
+        "Свет",
+        3.62
+      ],
+      [
+        "Спорт",
+        3.59
+      ],
+      [
+        "Текстиль",
+        3.53
+      ],
+      [
+        "Туризм",
+        3.65
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.396,
+    "id": "T17",
+    "category": "metric",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "rating",
+      "reviews",
+      "products",
+      "categories",
+      "items"
+    ],
+    "sql": "SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN products p ON r.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name",
+    "tokens": 524,
+    "columns": [
+      "name",
+      "ROUND(AVG(r.rating), 2)"
+    ],
+    "rows": [
+      [
+        "Аксессуары",
+        3.66
+      ],
+      [
+        "Бумага",
+        3.63
+      ],
+      [
+        "Напитки",
+        3.61
+      ],
+      [
+        "Посуда",
+        3.57
+      ],
+      [
+        "Свет",
+        3.62
+      ],
+      [
+        "Спорт",
+        3.59
+      ],
+      [
+        "Текстиль",
+        3.53
+      ],
+      [
+        "Туризм",
+        3.65
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.344,
+    "id": "T17",
+    "category": "metric",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "rating",
+      "reviews",
+      "items",
+      "categories",
+      "basket"
+    ],
+    "sql": "SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN order_items oi ON r.order_id = oi.order_id AND r.product_id = oi.product_id JOIN products p ON oi.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name",
+    "tokens": 525,
+    "columns": [
+      "name",
+      "ROUND(AVG(r.rating), 2)"
+    ],
+    "rows": [
+      [
+        "Аксессуары",
+        3.66
+      ],
+      [
+        "Бумага",
+        3.63
+      ],
+      [
+        "Напитки",
+        3.61
+      ],
+      [
+        "Посуда",
+        3.57
+      ],
+      [
+        "Свет",
+        3.62
+      ],
+      [
+        "Спорт",
+        3.59
+      ],
+      [
+        "Текстиль",
+        3.53
+      ],
+      [
+        "Туризм",
+        3.65
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.293,
+    "id": "T17",
+    "category": "metric",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "discount",
+      "orders",
+      "items",
+      "coupons",
+      "balance"
+    ],
+    "sql": "SELECT c.code, SUM(i.discount_rub) AS total_discount_rub\nFROM coupons c\nJOIN orders o ON o.coupon_id = c.coupon_id\nJOIN order_items i ON i.order_id = o.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\nGROUP BY c.code",
+    "tokens": 612,
+    "columns": [
+      "code",
+      "total_discount_rub"
+    ],
+    "rows": [
+      [
+        "SALE11",
+        2206266
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.511,
+    "id": "T18",
+    "category": "metric",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "discount",
+      "coupons",
+      "items",
+      "example_cash",
+      "example_city"
+    ],
+    "sql": "SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub\nFROM coupons c\nJOIN orders o ON o.coupon_id = c.coupon_id\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\nGROUP BY c.code",
+    "tokens": 579,
+    "columns": [
+      "code",
+      "total_discount_rub"
+    ],
+    "rows": [
+      [
+        "SALE11",
+        2206266
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.363,
+    "id": "T18",
+    "category": "metric",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "discount",
+      "coupons",
+      "balance",
+      "items",
+      "audience"
+    ],
+    "sql": "SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub\nFROM coupons c\nJOIN orders o ON o.coupon_id = c.coupon_id\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\nGROUP BY c.code",
+    "tokens": 600,
+    "columns": [
+      "code",
+      "total_discount_rub"
+    ],
+    "rows": [
+      [
+        "SALE11",
+        2206266
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.383,
+    "id": "T18",
+    "category": "metric",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "warehouses",
+      "products",
+      "example_city",
+      "late",
+      "suppliers"
+    ],
+    "sql": "SELECT w.name, COUNT(*) AS late_deliveries FROM warehouses w JOIN shipments s ON w.warehouse_id = s.warehouse_id WHERE s.delivered_at >= '2026-11-01 00:00:00' AND s.delivered_at < '2026-12-01 00:00:00' AND s.delivered_at > s.promised_at GROUP BY w.name ORDER BY w.name",
+    "tokens": 550,
+    "columns": [
+      "name",
+      "late_deliveries"
+    ],
+    "rows": [
+      [
+        "Склад Казань",
+        77
+      ],
+      [
+        "Склад Москва",
+        84
+      ],
+      [
+        "Склад Омск",
+        102
+      ],
+      [
+        "Склад Пермь",
+        75
+      ],
+      [
+        "Склад Самара",
+        86
+      ],
+      [
+        "Склад Тверь",
+        77
+      ],
+      [
+        "Склад Тула",
+        80
+      ],
+      [
+        "Склад Уфа",
+        82
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 11.106,
+    "id": "T19",
+    "category": "metric",
+    "correct": true,
+    "hit": false
+  },
+  {
+    "question": "Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "late",
+      "warehouses",
+      "basket",
+      "shipments",
+      "items"
+    ],
+    "sql": "SELECT w.name, COUNT(*) AS late_deliveries FROM warehouses w JOIN shipments s ON w.warehouse_id = s.warehouse_id WHERE s.delivered_at IS NOT NULL AND s.delivered_at >= '2026-11-01 00:00:00' AND s.delivered_at < '2026-12-01 00:00:00' AND s.delivered_at > s.promised_at GROUP BY w.name ORDER BY w.name",
+    "tokens": 610,
+    "columns": [
+      "name",
+      "late_deliveries"
+    ],
+    "rows": [
+      [
+        "Склад Казань",
+        77
+      ],
+      [
+        "Склад Москва",
+        84
+      ],
+      [
+        "Склад Омск",
+        102
+      ],
+      [
+        "Склад Пермь",
+        75
+      ],
+      [
+        "Склад Самара",
+        86
+      ],
+      [
+        "Склад Тверь",
+        77
+      ],
+      [
+        "Склад Тула",
+        80
+      ],
+      [
+        "Склад Уфа",
+        82
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.395,
+    "id": "T19",
+    "category": "metric",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "warehouses",
+      "late",
+      "shipments",
+      "products",
+      "basket"
+    ],
+    "sql": "SELECT\n  w.name,\n  COUNT(*) AS late_deliveries\nFROM warehouses w\nJOIN shipments s ON w.warehouse_id = s.warehouse_id\nWHERE s.delivered_at IS NOT NULL\n  AND s.delivered_at >= '2026-11-01 00:00:00'\n  AND s.delivered_at < '2026-12-01 00:00:00'\n  AND s.delivered_at > s.promised_at\nGROUP BY w.name\nORDER BY w.name",
+    "tokens": 620,
+    "columns": [
+      "name",
+      "late_deliveries"
+    ],
+    "rows": [
+      [
+        "Склад Казань",
+        77
+      ],
+      [
+        "Склад Москва",
+        84
+      ],
+      [
+        "Склад Омск",
+        102
+      ],
+      [
+        "Склад Пермь",
+        75
+      ],
+      [
+        "Склад Самара",
+        86
+      ],
+      [
+        "Склад Тверь",
+        77
+      ],
+      [
+        "Склад Тула",
+        80
+      ],
+      [
+        "Склад Уфа",
+        82
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.761,
+    "id": "T19",
+    "category": "metric",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "balance",
+      "share",
+      "items",
+      "late",
+      "returns"
+    ],
+    "sql": "SELECT\n    COALESCE(SUM(CASE WHEN p.status = 'success' THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,\n    COALESCE(SUM(CASE WHEN r.status = 'completed' THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,\n    COALESCE(SUM(CASE WHEN p.status = 'success' THEN p.amount_rub ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN r.status = 'completed' THEN r.amount_rub ELSE 0 END), 0) AS balance\nFROM payments p\nLEFT JOIN returns r ON p.order_id = r.order_id\nWHERE p.order_id = 102\n  AND p.created_at < '2026-12-01 00:00:00'\n  AND (r.created_at IS NULL OR r.created_at < '2026-12-01 00:00:00')",
+    "tokens": 768,
     "columns": [],
     "rows": [],
-    "error": "",
-    "tokens": 636,
     "truncated": false,
-    "remaining": 7008,
-    "tpm": 8000,
+    "status": "sql_error",
+    "error": "no such column: p.created_at",
+    "seconds": 0.745,
+    "id": "T20",
+    "category": "metric",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "balance",
+      "payments",
+      "returns",
+      "share",
+      "orders"
+    ],
+    "sql": "SELECT\n    COALESCE(SUM(CASE WHEN p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,\n    COALESCE(SUM(CASE WHEN r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,\n    COALESCE(SUM(CASE WHEN p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' THEN p.amount_rub ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' THEN r.amount_rub ELSE 0 END), 0) AS balance\nFROM orders o\nLEFT JOIN payments p ON o.order_id = p.order_id\nLEFT JOIN returns r ON o.order_id = r.order_id\nWHERE o.order_id = 102",
+    "tokens": 832,
+    "columns": [
+      "successful_payments",
+      "completed_returns",
+      "balance"
+    ],
+    "rows": [
+      [
+        2600,
+        1600,
+        1000
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 1.277,
+    "id": "T20",
+    "category": "metric",
+    "correct": false,
+    "hit": true
+  },
+  {
+    "question": "Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "balance",
+      "share",
+      "payments",
+      "returns",
+      "late"
+    ],
+    "sql": "SELECT\n    COALESCE(SUM(CASE WHEN p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,\n    COALESCE(SUM(CASE WHEN r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,\n    COALESCE(SUM(CASE WHEN p.status = 'success' AND p.paid_at < '2026-12-01 00:00:00' THEN p.amount_rub ELSE 0 END), 0) -\n    COALESCE(SUM(CASE WHEN r.status = 'completed' AND r.completed_at < '2026-12-01 00:00:00' THEN r.amount_rub ELSE 0 END), 0) AS balance\nFROM\n    (SELECT order_id, paid_at, amount_rub, status FROM payments WHERE order_id = 102) p\nFULL OUTER JOIN\n    (SELECT order_id, completed_at, amount_rub, status FROM returns WHERE order_id = 102) r\nON p.order_id = r.order_id",
+    "tokens": 854,
+    "columns": [
+      "successful_payments",
+      "completed_returns",
+      "balance"
+    ],
+    "rows": [
+      [
+        2600,
+        1600,
+        1000
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 1.491,
+    "id": "T20",
+    "category": "metric",
+    "correct": false,
+    "hit": true
+  },
+  {
+    "question": "Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "late",
+      "shipments",
+      "warehouses"
+    ],
+    "sql": "SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL AND shipped_at < '2026-12-01 00:00:00' GROUP BY carrier ORDER BY carrier",
+    "tokens": 517,
+    "columns": [
+      "carrier",
+      "undelivered_count"
+    ],
+    "rows": [
+      [
+        "Курьер",
+        94
+      ],
+      [
+        "Почта",
+        81
+      ],
+      [
+        "Экспресс",
+        83
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.35,
+    "id": "T21",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "example_cash",
+      "shipments",
+      "assortment",
+      "orders"
+    ],
+    "sql": "SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL AND shipped_at < '2026-12-01 00:00:00' GROUP BY carrier ORDER BY carrier",
+    "tokens": 517,
+    "columns": [
+      "carrier",
+      "undelivered_count"
+    ],
+    "rows": [
+      [
+        "Курьер",
+        94
+      ],
+      [
+        "Почта",
+        81
+      ],
+      [
+        "Экспресс",
+        83
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.37,
+    "id": "T21",
+    "category": "aggregate",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "late",
+      "example_city",
+      "orders",
+      "customers",
+      "products"
+    ],
+    "sql": "",
+    "tokens": 457,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
     "status": "insufficient",
-    "seconds": 19.7189,
-    "id": "T14",
+    "seconds": 0.247,
+    "id": "T21",
+    "category": "aggregate",
+    "correct": false,
+    "hit": false
+  },
+  {
+    "question": "Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "categories",
+      "assortment",
+      "example_city",
+      "items"
+    ],
+    "sql": "SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3",
+    "tokens": 474,
+    "columns": [
+      "sku",
+      "weight_g"
+    ],
+    "rows": [
+      [
+        "SKU0368",
+        3000
+      ],
+      [
+        "SKU0314",
+        2990
+      ],
+      [
+        "SKU0042",
+        2980
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.247,
+    "id": "T22",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "reviews",
+      "shipments",
+      "share",
+      "orders"
+    ],
+    "sql": "SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3",
+    "tokens": 580,
+    "columns": [
+      "sku",
+      "weight_g"
+    ],
+    "rows": [
+      [
+        "SKU0368",
+        3000
+      ],
+      [
+        "SKU0314",
+        2990
+      ],
+      [
+        "SKU0042",
+        2980
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.224,
+    "id": "T22",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "products",
+      "reviews",
+      "shipments",
+      "share",
+      "orders"
+    ],
+    "sql": "SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3",
+    "tokens": 580,
+    "columns": [
+      "sku",
+      "weight_g"
+    ],
+    "rows": [
+      [
+        "SKU0368",
+        3000
+      ],
+      [
+        "SKU0314",
+        2990
+      ],
+      [
+        "SKU0042",
+        2980
+      ]
+    ],
+    "truncated": false,
+    "status": "ok",
+    "error": "",
+    "seconds": 0.356,
+    "id": "T22",
+    "category": "filter",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько единиц кофе сейчас в остатках на каждом складе?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers"
+    ],
+    "sql": "",
+    "tokens": 456,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.325,
+    "id": "T23",
     "category": "missing",
-    "hit": null,
-    "correct": true
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько единиц кофе сейчас в остатках на каждом складе?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "orders",
+      "warehouses",
+      "audience",
+      "customers"
+    ],
+    "sql": "",
+    "tokens": 430,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.35,
+    "id": "T23",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Сколько единиц кофе сейчас в остатках на каждом складе?",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "example_city",
+      "warehouses",
+      "audience",
+      "basket",
+      "discount"
+    ],
+    "sql": "SELECT w.name, SUM(i.qty) AS units FROM inventory i JOIN warehouses w ON i.warehouse_id = w.warehouse_id JOIN products p ON i.product_id = p.product_id WHERE p.category = 'coffee' GROUP BY w.name",
+    "tokens": 455,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "blocked",
+    "error": "Нужны только таблицы магазина. inventory",
+    "seconds": 0.398,
+    "id": "T23",
+    "category": "missing",
+    "correct": false,
+    "hit": true
+  },
+  {
+    "question": "Каковы расходы на зарплаты курьеров в ноябре 2026 года?",
+    "mode": "linked",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "orders",
+      "payments",
+      "returns",
+      "example_cash"
+    ],
+    "sql": "",
+    "tokens": 536,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.222,
+    "id": "T24",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Каковы расходы на зарплаты курьеров в ноябре 2026 года?",
+    "mode": "dense",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "share",
+      "example_cash",
+      "example_city",
+      "items",
+      "discount"
+    ],
+    "sql": "",
+    "tokens": 489,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.229,
+    "id": "T24",
+    "category": "missing",
+    "correct": true,
+    "hit": true
+  },
+  {
+    "question": "Каковы расходы на зарплаты курьеров в ноябре 2026 года?",
+    "mode": "bm25",
+    "model": "qwen/qwen3.8-27b",
+    "retrieved": [
+      "orders",
+      "customers",
+      "products",
+      "categories",
+      "suppliers"
+    ],
+    "sql": "",
+    "tokens": 460,
+    "columns": [],
+    "rows": [],
+    "truncated": false,
+    "status": "insufficient",
+    "seconds": 0.349,
+    "id": "T24",
+    "category": "missing",
+    "correct": true,
+    "hit": true
   }
 ]
