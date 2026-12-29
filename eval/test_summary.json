@@ -2,34 +2,34 @@
   {
     "mode": "linked",
     "n": 24,
-    "correct": 18,
+    "correct": 20,
     "answerable": 20,
-    "hit": 19,
+    "complete": 19,
     "refusals": 4,
     "missing": 4,
-    "median_sec": 0.353,
-    "tokens": 14119
+    "median_sec": 0.465,
+    "tokens": 16362
   },
   {
     "mode": "dense",
     "n": 24,
-    "correct": 17,
+    "correct": 12,
     "answerable": 20,
-    "hit": 13,
+    "complete": 12,
     "refusals": 3,
     "missing": 4,
-    "median_sec": 0.366,
-    "tokens": 13582
+    "median_sec": 0.419,
+    "tokens": 16172
   },
   {
     "mode": "bm25",
     "n": 24,
-    "correct": 12,
+    "correct": 8,
     "answerable": 20,
-    "hit": 8,
+    "complete": 8,
     "refusals": 4,
     "missing": 4,
-    "median_sec": 0.345,
-    "tokens": 14033
+    "median_sec": 0.387,
+    "tokens": 14690
   }
 ]

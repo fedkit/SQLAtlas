@@ -10,7 +10,30 @@
       "items"
     ],
     "missing": [],
-    "chars": 785
+    "chars": 785,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T01",
+    "mode": "hybrid",
+    "retrieved": [
+      "categories",
+      "products",
+      "assortment",
+      "items",
+      "basket"
+    ],
+    "missing": [],
+    "chars": 889,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T01",
@@ -23,7 +46,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 644
+    "chars": 644,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T01",
@@ -36,7 +64,12 @@
       "products"
     ],
     "missing": [],
-    "chars": 800
+    "chars": 800,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T01",
@@ -66,48 +99,88 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.09090909090909091,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T02",
     "mode": "linked",
     "retrieved": [
-      "share",
+      "basket",
       "orders",
-      "payments",
-      "returns",
-      "audience"
+      "items",
+      "products",
+      "share"
     ],
     "missing": [],
-    "chars": 1098
+    "chars": 1229,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.5,
+    "complete": 1
+  },
+  {
+    "id": "T02",
+    "mode": "hybrid",
+    "retrieved": [
+      "basket",
+      "share",
+      "payments",
+      "audience",
+      "example_city"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 1102,
+    "hit": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "rr": 0,
+    "complete": 0
   },
   {
     "id": "T02",
     "mode": "dense",
     "retrieved": [
       "example_city",
+      "reviews",
       "example_cash",
-      "orders",
-      "items",
-      "reviews"
+      "basket",
+      "orders"
     ],
     "missing": [],
-    "chars": 786
+    "chars": 800,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.2,
+    "complete": 1
   },
   {
     "id": "T02",
     "mode": "bm25",
     "retrieved": [
       "audience",
-      "share",
       "discount",
+      "share",
       "basket",
       "shipments"
     ],
     "missing": [
       "orders"
     ],
-    "chars": 985
+    "chars": 1178,
+    "hit": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "rr": 0,
+    "complete": 0
   },
   {
     "id": "T02",
@@ -137,7 +210,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T03",
@@ -150,7 +228,32 @@
       "balance"
     ],
     "missing": [],
-    "chars": 1142
+    "chars": 1354,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.25,
+    "complete": 1
+  },
+  {
+    "id": "T03",
+    "mode": "hybrid",
+    "retrieved": [
+      "share",
+      "balance",
+      "discount",
+      "payments",
+      "example_cash"
+    ],
+    "missing": [
+      "returns"
+    ],
+    "chars": 1222,
+    "hit": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "rr": 0,
+    "complete": 0
   },
   {
     "id": "T03",
@@ -158,12 +261,17 @@
     "retrieved": [
       "example_cash",
       "returns",
-      "balance",
       "example_city",
-      "share"
+      "share",
+      "balance"
     ],
     "missing": [],
-    "chars": 935
+    "chars": 1147,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T03",
@@ -178,7 +286,12 @@
     "missing": [
       "returns"
     ],
-    "chars": 934
+    "chars": 1243,
+    "hit": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "rr": 0,
+    "complete": 0
   },
   {
     "id": "T03",
@@ -208,7 +321,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 0.1111111111111111,
+    "complete": 1
   },
   {
     "id": "T04",
@@ -221,7 +339,30 @@
       "customers"
     ],
     "missing": [],
-    "chars": 694
+    "chars": 694,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.5,
+    "complete": 1
+  },
+  {
+    "id": "T04",
+    "mode": "hybrid",
+    "retrieved": [
+      "example_city",
+      "suppliers",
+      "orders",
+      "warehouses",
+      "customers"
+    ],
+    "missing": [],
+    "chars": 694,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T04",
@@ -231,10 +372,15 @@
       "orders",
       "suppliers",
       "warehouses",
-      "customers"
+      "basket"
     ],
     "missing": [],
-    "chars": 694
+    "chars": 752,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T04",
@@ -247,7 +393,12 @@
       "orders"
     ],
     "missing": [],
-    "chars": 694
+    "chars": 694,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.2,
+    "complete": 1
   },
   {
     "id": "T04",
@@ -277,7 +428,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T05",
@@ -285,12 +441,35 @@
     "retrieved": [
       "payments",
       "example_cash",
-      "late",
-      "shipments",
-      "warehouses"
+      "balance",
+      "returns",
+      "late"
     ],
     "missing": [],
-    "chars": 910
+    "chars": 1053,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T05",
+    "mode": "hybrid",
+    "retrieved": [
+      "payments",
+      "example_cash",
+      "balance",
+      "late",
+      "returns"
+    ],
+    "missing": [],
+    "chars": 1053,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T05",
@@ -303,7 +482,12 @@
       "discount"
     ],
     "missing": [],
-    "chars": 1010
+    "chars": 1222,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T05",
@@ -312,11 +496,16 @@
       "example_cash",
       "payments",
       "late",
-      "basket",
+      "balance",
       "returns"
     ],
     "missing": [],
-    "chars": 871
+    "chars": 1053,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T05",
@@ -346,7 +535,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 0.125,
+    "complete": 1
   },
   {
     "id": "T06",
@@ -359,20 +553,48 @@
       "categories"
     ],
     "missing": [],
-    "chars": 855
+    "chars": 952,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T06",
+    "mode": "hybrid",
+    "retrieved": [
+      "items",
+      "basket",
+      "products",
+      "categories",
+      "orders"
+    ],
+    "missing": [],
+    "chars": 952,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T06",
     "mode": "dense",
     "retrieved": [
-      "basket",
       "items",
+      "basket",
       "example_city",
       "products",
       "categories"
     ],
     "missing": [],
-    "chars": 742
+    "chars": 839,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T06",
@@ -380,12 +602,17 @@
     "retrieved": [
       "items",
       "basket",
+      "coupons",
       "assortment",
-      "categories",
-      "coupons"
+      "orders"
     ],
     "missing": [],
-    "chars": 753
+    "chars": 904,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T06",
@@ -415,46 +642,84 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 0.16666666666666666,
+    "complete": 1
   },
   {
     "id": "T07",
     "mode": "linked",
     "retrieved": [
+      "products",
+      "items",
       "basket",
       "orders",
-      "items",
-      "products",
       "categories"
     ],
     "missing": [],
-    "chars": 855
+    "chars": 952,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T07",
+    "mode": "hybrid",
+    "retrieved": [
+      "products",
+      "items",
+      "basket",
+      "categories",
+      "reviews"
+    ],
+    "missing": [],
+    "chars": 943,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T07",
     "mode": "dense",
     "retrieved": [
       "products",
-      "basket",
       "assortment",
       "items",
+      "basket",
       "categories"
     ],
     "missing": [],
-    "chars": 792
+    "chars": 889,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T07",
     "mode": "bm25",
     "retrieved": [
-      "basket",
       "items",
       "products",
       "reviews",
+      "basket",
       "categories"
     ],
     "missing": [],
-    "chars": 846
+    "chars": 943,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T07",
@@ -484,50 +749,93 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.09090909090909091,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T08",
     "mode": "linked",
     "retrieved": [
-      "products",
       "items",
-      "categories",
       "assortment",
+      "products",
+      "categories",
       "suppliers"
     ],
     "missing": [
       "orders"
     ],
-    "chars": 785
+    "chars": 785,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T08",
-    "mode": "dense",
-    "retrieved": [
-      "products",
-      "categories",
-      "assortment",
-      "orders",
-      "items"
-    ],
-    "missing": [],
-    "chars": 838
-  },
-  {
-    "id": "T08",
-    "mode": "bm25",
+    "mode": "hybrid",
     "retrieved": [
       "items",
       "assortment",
-      "categories",
       "products",
-      "audience"
+      "categories",
+      "basket"
     ],
     "missing": [
       "orders"
     ],
-    "chars": 814
+    "chars": 889,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
+  },
+  {
+    "id": "T08",
+    "mode": "dense",
+    "retrieved": [
+      "products",
+      "categories",
+      "assortment",
+      "orders",
+      "basket"
+    ],
+    "missing": [
+      "items"
+    ],
+    "chars": 852,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
+  },
+  {
+    "id": "T08",
+    "mode": "bm25",
+    "retrieved": [
+      "items",
+      "share",
+      "returns",
+      "basket",
+      "assortment"
+    ],
+    "missing": [
+      "orders",
+      "products"
+    ],
+    "chars": 1193,
+    "hit": 1,
+    "recall": 0.3333333333333333,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T08",
@@ -557,7 +865,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.13636363636363635,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T09",
@@ -566,11 +879,36 @@
       "orders",
       "audience",
       "customers",
-      "payments",
-      "share"
+      "share",
+      "payments"
     ],
     "missing": [],
-    "chars": 1061
+    "chars": 1157,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T09",
+    "mode": "hybrid",
+    "retrieved": [
+      "orders",
+      "audience",
+      "share",
+      "items",
+      "reviews"
+    ],
+    "missing": [
+      "payments"
+    ],
+    "chars": 1142,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T09",
@@ -579,26 +917,36 @@
       "orders",
       "payments",
       "example_cash",
-      "basket",
-      "audience"
+      "audience",
+      "example_city"
     ],
     "missing": [],
-    "chars": 851
+    "chars": 784,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T09",
     "mode": "bm25",
     "retrieved": [
-      "audience",
       "orders",
+      "balance",
+      "audience",
       "share",
-      "reviews",
-      "balance"
+      "late"
     ],
     "missing": [
       "payments"
     ],
-    "chars": 1029
+    "chars": 1216,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T09",
@@ -628,7 +976,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.09090909090909091,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T10",
@@ -641,7 +994,33 @@
       "balance"
     ],
     "missing": [],
-    "chars": 1142
+    "chars": 1354,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T10",
+    "mode": "hybrid",
+    "retrieved": [
+      "share",
+      "balance",
+      "audience",
+      "payments",
+      "reviews"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 1291,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T10",
@@ -657,7 +1036,12 @@
       "orders",
       "payments"
     ],
-    "chars": 1024
+    "chars": 1236,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T10",
@@ -673,7 +1057,12 @@
       "orders",
       "returns"
     ],
-    "chars": 1020
+    "chars": 1232,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T10",
@@ -703,7 +1092,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.18181818181818182,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T11",
@@ -713,10 +1107,36 @@
       "orders",
       "payments",
       "returns",
-      "basket"
+      "items"
     ],
     "missing": [],
-    "chars": 1076
+    "chars": 1255,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T11",
+    "mode": "hybrid",
+    "retrieved": [
+      "share",
+      "payments",
+      "items",
+      "basket",
+      "audience"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 1252,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T11",
@@ -724,23 +1144,28 @@
     "retrieved": [
       "share",
       "returns",
+      "balance",
       "example_city",
-      "basket",
       "example_cash"
     ],
     "missing": [
       "orders",
       "payments"
     ],
-    "chars": 869
+    "chars": 1147,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T11",
     "mode": "bm25",
     "retrieved": [
       "share",
-      "basket",
       "payments",
+      "items",
       "discount",
       "audience"
     ],
@@ -748,7 +1173,12 @@
       "orders",
       "returns"
     ],
-    "chars": 964
+    "chars": 1143,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T11",
@@ -778,7 +1208,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.18181818181818182,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T12",
@@ -791,23 +1226,54 @@
       "coupons"
     ],
     "missing": [],
-    "chars": 1086
+    "chars": 1182,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T12",
+    "mode": "hybrid",
+    "retrieved": [
+      "share",
+      "coupons",
+      "payments",
+      "shipments",
+      "audience"
+    ],
+    "missing": [
+      "orders",
+      "returns"
+    ],
+    "chars": 1199,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T12",
     "mode": "dense",
     "retrieved": [
       "share",
+      "balance",
       "returns",
       "coupons",
-      "example_cash",
-      "balance"
+      "example_cash"
     ],
     "missing": [
       "orders",
       "payments"
     ],
-    "chars": 1012
+    "chars": 1224,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T12",
@@ -815,15 +1281,20 @@
     "retrieved": [
       "share",
       "example_city",
-      "shipments",
       "payments",
-      "coupons"
+      "coupons",
+      "discount"
     ],
     "missing": [
       "orders",
       "returns"
     ],
-    "chars": 1014
+    "chars": 981,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T12",
@@ -853,7 +1324,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.18181818181818182,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T15",
@@ -866,7 +1342,32 @@
       "reviews"
     ],
     "missing": [],
-    "chars": 762
+    "chars": 762,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T15",
+    "mode": "hybrid",
+    "retrieved": [
+      "audience",
+      "example_city",
+      "customers",
+      "reviews",
+      "basket"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 813,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T15",
@@ -875,20 +1376,25 @@
       "audience",
       "example_city",
       "assortment",
-      "customers",
-      "products"
+      "basket",
+      "customers"
     ],
     "missing": [
       "orders"
     ],
-    "chars": 711
+    "chars": 759,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T15",
     "mode": "bm25",
     "retrieved": [
-      "audience",
       "example_city",
+      "audience",
       "reviews",
       "customers",
       "discount"
@@ -896,7 +1402,12 @@
     "missing": [
       "orders"
     ],
-    "chars": 704
+    "chars": 704,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 0.5,
+    "complete": 0
   },
   {
     "id": "T15",
@@ -926,20 +1437,48 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.13636363636363635,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T16",
     "mode": "linked",
     "retrieved": [
-      "categories",
       "assortment",
       "products",
+      "categories",
       "suppliers",
       "example_city"
     ],
     "missing": [],
-    "chars": 635
+    "chars": 635,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 0.5,
+    "complete": 1
+  },
+  {
+    "id": "T16",
+    "mode": "hybrid",
+    "retrieved": [
+      "assortment",
+      "categories",
+      "suppliers",
+      "products",
+      "example_city"
+    ],
+    "missing": [],
+    "chars": 635,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T16",
@@ -952,14 +1491,19 @@
       "basket"
     ],
     "missing": [],
-    "chars": 702
+    "chars": 799,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T16",
     "mode": "bm25",
     "retrieved": [
-      "categories",
       "suppliers",
+      "categories",
       "assortment",
       "example_city",
       "rating"
@@ -967,7 +1511,12 @@
     "missing": [
       "products"
     ],
-    "chars": 594
+    "chars": 594,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T16",
@@ -997,7 +1546,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.13636363636363635,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T17",
@@ -1007,10 +1561,33 @@
       "reviews",
       "products",
       "categories",
-      "items"
+      "discount"
     ],
     "missing": [],
-    "chars": 854
+    "chars": 759,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T17",
+    "mode": "hybrid",
+    "retrieved": [
+      "rating",
+      "reviews",
+      "categories",
+      "products",
+      "discount"
+    ],
+    "missing": [],
+    "chars": 759,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T17",
@@ -1020,12 +1597,17 @@
       "reviews",
       "items",
       "categories",
-      "basket"
+      "example_city"
     ],
     "missing": [
       "products"
     ],
-    "chars": 805
+    "chars": 738,
+    "hit": 1,
+    "recall": 0.75,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T17",
@@ -1038,7 +1620,12 @@
       "products"
     ],
     "missing": [],
-    "chars": 759
+    "chars": 759,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T17",
@@ -1068,7 +1655,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.18181818181818182,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T18",
@@ -1078,10 +1670,35 @@
       "orders",
       "items",
       "coupons",
-      "balance"
+      "audience"
     ],
     "missing": [],
-    "chars": 878
+    "chars": 834,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.8,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T18",
+    "mode": "hybrid",
+    "retrieved": [
+      "discount",
+      "coupons",
+      "items",
+      "audience",
+      "basket"
+    ],
+    "missing": [
+      "orders"
+    ],
+    "chars": 885,
+    "hit": 1,
+    "recall": 0.75,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T18",
@@ -1096,7 +1713,12 @@
     "missing": [
       "orders"
     ],
-    "chars": 701
+    "chars": 701,
+    "hit": 1,
+    "recall": 0.75,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T18",
@@ -1111,7 +1733,12 @@
     "missing": [
       "orders"
     ],
-    "chars": 854
+    "chars": 970,
+    "hit": 1,
+    "recall": 0.75,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T18",
@@ -1141,7 +1768,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.18181818181818182,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T19",
@@ -1151,10 +1783,33 @@
       "late",
       "shipments",
       "products",
-      "basket"
+      "suppliers"
     ],
     "missing": [],
-    "chars": 861
+    "chars": 854,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T19",
+    "mode": "hybrid",
+    "retrieved": [
+      "warehouses",
+      "late",
+      "products",
+      "shipments",
+      "suppliers"
+    ],
+    "missing": [],
+    "chars": 854,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T19",
@@ -1169,7 +1824,12 @@
     "missing": [
       "shipments"
     ],
-    "chars": 670
+    "chars": 670,
+    "hit": 1,
+    "recall": 0.5,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T19",
@@ -1177,12 +1837,17 @@
     "retrieved": [
       "late",
       "warehouses",
-      "basket",
       "shipments",
-      "items"
+      "items",
+      "categories"
     ],
     "missing": [],
-    "chars": 895
+    "chars": 887,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.4,
+    "rr": 0.5,
+    "complete": 1
   },
   {
     "id": "T19",
@@ -1212,7 +1877,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.09090909090909091,
+    "rr": 0.1,
+    "complete": 1
   },
   {
     "id": "T20",
@@ -1225,7 +1895,30 @@
       "orders"
     ],
     "missing": [],
-    "chars": 1142
+    "chars": 1354,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T20",
+    "mode": "hybrid",
+    "retrieved": [
+      "balance",
+      "share",
+      "payments",
+      "returns",
+      "late"
+    ],
+    "missing": [],
+    "chars": 1320,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T20",
@@ -1238,7 +1931,12 @@
       "late"
     ],
     "missing": [],
-    "chars": 1108
+    "chars": 1320,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.6,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T20",
@@ -1253,7 +1951,12 @@
     "missing": [
       "payments"
     ],
-    "chars": 1095
+    "chars": 1307,
+    "hit": 1,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "rr": 1.0,
+    "complete": 0
   },
   {
     "id": "T20",
@@ -1283,7 +1986,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.13636363636363635,
+    "rr": 0.125,
+    "complete": 1
   },
   {
     "id": "T21",
@@ -1296,7 +2004,30 @@
       "warehouses"
     ],
     "missing": [],
-    "chars": 791
+    "chars": 791,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.25,
+    "complete": 1
+  },
+  {
+    "id": "T21",
+    "mode": "hybrid",
+    "retrieved": [
+      "example_city",
+      "late",
+      "example_cash",
+      "returns",
+      "shipments"
+    ],
+    "missing": [],
+    "chars": 825,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.2,
+    "complete": 1
   },
   {
     "id": "T21",
@@ -1309,7 +2040,12 @@
       "orders"
     ],
     "missing": [],
-    "chars": 766
+    "chars": 766,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 0.3333333333333333,
+    "complete": 1
   },
   {
     "id": "T21",
@@ -1317,14 +2053,18 @@
     "retrieved": [
       "late",
       "example_city",
-      "orders",
-      "customers",
-      "products"
+      "returns",
+      "share"
     ],
     "missing": [
       "shipments"
     ],
-    "chars": 764
+    "chars": 838,
+    "hit": 0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "rr": 0,
+    "complete": 0
   },
   {
     "id": "T21",
@@ -1354,7 +2094,12 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 0.09090909090909091,
+    "complete": 1
   },
   {
     "id": "T22",
@@ -1362,12 +2107,35 @@
     "retrieved": [
       "products",
       "reviews",
-      "shipments",
-      "share",
-      "orders"
+      "categories",
+      "assortment",
+      "suppliers"
     ],
     "missing": [],
-    "chars": 1107
+    "chars": 739,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
+  },
+  {
+    "id": "T22",
+    "mode": "hybrid",
+    "retrieved": [
+      "products",
+      "reviews",
+      "categories",
+      "assortment",
+      "example_city"
+    ],
+    "missing": [],
+    "chars": 679,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T22",
@@ -1380,20 +2148,27 @@
       "items"
     ],
     "missing": [],
-    "chars": 725
+    "chars": 725,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T22",
     "mode": "bm25",
     "retrieved": [
       "products",
-      "reviews",
-      "shipments",
-      "share",
-      "orders"
+      "reviews"
     ],
     "missing": [],
-    "chars": 1107
+    "chars": 360,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2,
+    "rr": 1.0,
+    "complete": 1
   },
   {
     "id": "T22",
@@ -1423,6 +2198,11 @@
       "example_cash"
     ],
     "missing": [],
-    "chars": 3737
+    "chars": 4046,
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.045454545454545456,
+    "rr": 0.3333333333333333,
+    "complete": 1
   }
 ]

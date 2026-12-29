@@ -10,7 +10,7 @@ from requests import HTTPError
 
 from execution import run
 from generation import solve
-from retrieval import MODES, ROOT, Search
+from retrieval import MODES, ROOT, TOP_K, Search
 
 E = ROOT / "eval"
 
@@ -126,7 +126,7 @@ def summary(rows):
                 "n": len(xs),
                 "correct": sum(r["correct"] for r in pos),
                 "answerable": len(pos),
-                "hit": sum(r["hit"] for r in pos) if m != "full" else None,
+                "complete": sum(r["complete"] for r in pos) if m != "full" else None,
                 "refusals": sum(r["correct"] for r in neg),
                 "missing": len(neg),
                 "median_sec": round(statistics.median(r["seconds"] for r in xs), 3),
@@ -136,25 +136,72 @@ def summary(rows):
     return out
 
 
-def retrieval_report(questions, search):
+def metrics(ids, required, k):
+    ranks = [i for i, doc in enumerate(ids[:k], 1) if doc in required]
+    return {
+        "hit": int(bool(ranks)),
+        "recall": len(ranks) / len(required),
+        "precision": len(ranks) / k,
+        "rr": 1 / ranks[0] if ranks else 0,
+        "complete": int(len(ranks) == len(required)),
+    }
+
+
+def retrieval_report(questions, search, k=TOP_K):
     results = []
     for q in questions:
         if q["id"].startswith("D") or q["expected"] is None:
             continue
         for mode in MODES:
-            docs = search.get(q["q"], mode)
+            if mode == "full" and k != TOP_K:
+                continue
+            docs = search.get(q["q"], mode, k)
             ids = [d["source_id"] for d in docs]
-            missing = sorted(set(q["required"]) - set(ids))
+            required = set(q["required"])
             results.append(
                 {
                     "id": q["id"],
                     "mode": mode,
                     "retrieved": ids,
-                    "missing": missing,
+                    "missing": sorted(required - set(ids)),
                     "chars": sum(len(d["text"]) for d in docs),
+                    **metrics(ids, required, len(ids) if mode == "full" else k),
                 }
             )
     return results
+
+
+def retrieval_summary(rows, k):
+    summary = []
+    for mode in MODES:
+        items = [r for r in rows if r["mode"] == mode]
+        if not items:
+            continue
+        values = {
+            name: round(statistics.mean(r[name] for r in items), 4)
+            for name in ("hit", "recall", "precision", "rr", "complete", "chars")
+        }
+        summary.append(
+            {
+                "mode": mode,
+                "k": k if mode != "full" else len(items[0]["retrieved"]),
+                "n": len(items),
+                **values,
+            }
+        )
+    return summary
+
+
+def prepare_index(out, questions, search):
+    save(out / "gold.json", questions)
+    save(out / "freeze.json", hashes())
+    results = []
+    for k in (3, TOP_K, 10, 20):
+        rows = retrieval_report(questions, search, k)
+        if k == TOP_K:
+            save(out / "retrieval.json", rows)
+        results.extend(retrieval_summary(rows, k))
+    save(out / "retrieval_summary.json", results)
 
 
 def measure(task):
@@ -167,11 +214,16 @@ def measure(task):
             if error.response.status_code != 429:
                 raise
             delay = float(error.response.headers.get("Retry-After", 60))
-            if delay > 90:
+            if (
+                delay > 90
+                or error.response.headers.get("x-ratelimit-remaining-requests") == "0"
+            ):
                 raise
             time.sleep(delay + 2)
     r.update(id=q["id"], category=q["category"], correct=correct(r, q))
-    r["hit"] = set(q["required"]) <= set(r["retrieved"])
+    r["complete"] = (
+        set(q["required"]) <= set(r["retrieved"]) if q["expected"] is not None else None
+    )
     return r
 
 
@@ -189,9 +241,18 @@ def evaluate(questions, search, out, gap, modes):
                 if (q["id"], mode) not in done:
                     tasks.append((q, mode, search))
         for task in tasks:
-            r = measure(task)
+            try:
+                r = measure(task)
+            except HTTPError as error:
+                if error.response.status_code != 429:
+                    raise
+                print(
+                    f"Лимит Groq. Результаты сохранены. Продолжение: python benchmark.py run --resume {out.name}"
+                )
+                return
             rows.append(r)
             save(path, rows)
+            save(out / (split + "_summary.json"), summary(rows))
             print(
                 r["id"],
                 r["mode"],
@@ -201,7 +262,6 @@ def evaluate(questions, search, out, gap, modes):
                 flush=True,
             )
             time.sleep(gap)
-        save(out / (split + "_summary.json"), summary(rows))
 
 
 def main():
@@ -209,7 +269,10 @@ def main():
     parser.add_argument(
         "task", choices=["prepare", "run", "report"], nargs="?", default="run"
     )
-    parser.add_argument("--resume")
+    parser.add_argument(
+        "--resume",
+        help="Каталог прогона или eval для продолжения опубликованной проверки в новом каталоге",
+    )
     parser.add_argument(
         "--modes", nargs="+", choices=list(MODES), default=["linked", "dense", "bm25"]
     )
@@ -222,18 +285,35 @@ def main():
     search = Search()
     search.warm()
     if args.task == "prepare":
-        save(E / "gold.json", questions)
-        save(E / "freeze.json", hashes())
-        save(E / "retrieval.json", retrieval_report(questions, search))
+        out = ROOT / ".cache" / "evaluation"
+        out.mkdir(exist_ok=True, parents=True)
+        prepare_index(out, questions, search)
+        print(out)
         return
-    name = args.resume or datetime.now().strftime("%Y%m%d-%H%M%S")
+    published = args.resume == "eval"
+    name = (
+        datetime.now().strftime("%Y%m%d-%H%M%S")
+        if published or not args.resume
+        else args.resume
+    )
     datetime.strptime(name, "%Y%m%d-%H%M%S")
     out = ROOT / "runs" / name
-    if args.resume:
+    if args.resume and not published:
         assert read(out / "freeze.json") == hashes()
     else:
+        if published:
+            assert read(E / "freeze.json") == hashes()
         out.mkdir(parents=True)
-        save(out / "freeze.json", hashes())
+        prepare_index(out, questions, search)
+        if published:
+            for file in (
+                "dev.json",
+                "test.json",
+                "dev_summary.json",
+                "test_summary.json",
+                "recording.json",
+            ):
+                save(out / file, read(E / file))
     print(out, flush=True)
     evaluate(questions, search, out, args.gap, args.modes)
 

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "D1",
+    "mode": "linked",
+    "k": 5,
+    "expanded": false,
+    "status": "ok",
+    "expected": [
+      [
+        2628
+      ]
+    ],
+    "actual": [
+      [
+        2628
+      ]
+    ],
+    "correct": true
+  },
+  {
+    "id": "D1",
+    "mode": "dense",
+    "k": 5,
+    "expanded": false,
+    "status": "ok",
+    "expected": [
+      [
+        2628
+      ]
+    ],
+    "actual": [
+      [
+        2628
+      ]
+    ],
+    "correct": true
+  },
+  {
+    "id": "D1",
+    "mode": "bm25",
+    "k": 5,
+    "expanded": false,
+    "status": "blocked",
+    "expected": [
+      [
+        2628
+      ]
+    ],
+    "actual": null,
+    "correct": false
+  },
+  {
+    "id": "T08",
+    "mode": "bm25",
+    "k": 5,
+    "expanded": false,
+    "status": "blocked",
+    "expected": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "actual": null,
+    "correct": false
+  },
+  {
+    "id": "T08",
+    "mode": "linked",
+    "k": 5,
+    "expanded": false,
+    "status": "ok",
+    "expected": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "actual": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "correct": false
+  },
+  {
+    "id": "T08",
+    "mode": "dense",
+    "k": 5,
+    "expanded": false,
+    "status": "blocked",
+    "expected": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "actual": null,
+    "correct": false
+  },
+  {
+    "id": "T08",
+    "mode": "linked",
+    "k": 10,
+    "expanded": false,
+    "status": "ok",
+    "expected": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "actual": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "correct": false
+  },
+  {
+    "id": "T08",
+    "mode": "linked",
+    "k": 10,
+    "expanded": true,
+    "status": "ok",
+    "expected": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "actual": [
+      [
+        "Альбом 25"
+      ],
+      [
+        "Блокнот 25"
+      ],
+      [
+        "Органайзер 25"
+      ],
+      [
+        "Пенал 25"
+      ]
+    ],
+    "correct": true
+  }
+]

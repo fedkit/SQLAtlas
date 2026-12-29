@@ -1,0 +1,662 @@
+[
+  {
+    "id": "T01",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T01",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T01",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T02",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T02",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T02",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T03",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T03",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T03",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T04",
+    "mode": "dense",
+    "original": true,
+    "missing_order": true,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T04",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": true,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T04",
+    "mode": "linked",
+    "original": true,
+    "missing_order": true,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T05",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T05",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T05",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T06",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T06",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T06",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T07",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T07",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T07",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T08",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T08",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "rows",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T08",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T09",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T09",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T09",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T10",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T10",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T10",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T11",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T11",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T11",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T12",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T12",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T12",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T15",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "rows",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T15",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T15",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T16",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T16",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T16",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T17",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T17",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T17",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T18",
+    "mode": "linked",
+    "original": true,
+    "missing_order": true,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T18",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T18",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T19",
+    "mode": "dense",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T19",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "rows",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T19",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "rows",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T20",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T20",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T20",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T21",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T21",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T21",
+    "mode": "bm25",
+    "original": false,
+    "missing_order": false,
+    "databases": {
+      "fixture": "blocked",
+      "seed7": "blocked",
+      "seed123": "blocked"
+    }
+  },
+  {
+    "id": "T22",
+    "mode": "dense",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T22",
+    "mode": "bm25",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  },
+  {
+    "id": "T22",
+    "mode": "linked",
+    "original": true,
+    "missing_order": false,
+    "databases": {
+      "fixture": "ok",
+      "seed7": "ok",
+      "seed123": "ok"
+    }
+  }
+]

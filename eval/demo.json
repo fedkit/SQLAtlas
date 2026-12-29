@@ -1,0 +1,45 @@
+{
+  "question": "Покажи 5 самых популярных товаров за ноябрь 2026 по количеству заказанных штук.",
+  "mode": "linked",
+  "model": "qwen/qwen3.8-27b",
+  "retrieved": [
+    "basket",
+    "orders",
+    "items",
+    "products",
+    "reviews"
+  ],
+  "sql": "SELECT p.name, SUM(oi.qty) AS total_qty\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.created_at >= '2026-11-01 00:00:00'\n  AND o.created_at < '2026-12-01 00:00:00'\nGROUP BY oi.product_id, p.name\nORDER BY total_qty DESC\nLIMIT 5",
+  "tokens": 713,
+  "columns": [
+    "name",
+    "total_qty"
+  ],
+  "rows": [
+    [
+      "Блокнот 12",
+      90
+    ],
+    [
+      "Чай 14",
+      82
+    ],
+    [
+      "Торшер 16",
+      82
+    ],
+    [
+      "Термос 05",
+      80
+    ],
+    [
+      "Термос 19",
+      80
+    ]
+  ],
+  "truncated": false,
+  "status": "ok",
+  "error": "",
+  "seconds": 0.501,
+  "id": "demo"
+}

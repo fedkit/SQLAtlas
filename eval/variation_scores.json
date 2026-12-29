@@ -1,0 +1,3190 @@
+{
+  "scores": [
+    {
+      "mode": "linked",
+      "k": 3,
+      "n": 40,
+      "hit": 0.925,
+      "recall": 0.7354,
+      "precision": 0.5667,
+      "rr": 0.7792,
+      "complete": 0.425,
+      "chars": 606.825
+    },
+    {
+      "mode": "hybrid",
+      "k": 3,
+      "n": 40,
+      "hit": 0.8,
+      "recall": 0.5042,
+      "precision": 0.4,
+      "rr": 0.7208,
+      "complete": 0.225,
+      "chars": 630.75
+    },
+    {
+      "mode": "dense",
+      "k": 3,
+      "n": 40,
+      "hit": 0.975,
+      "recall": 0.7021,
+      "precision": 0.4667,
+      "rr": 0.7583,
+      "complete": 0.45,
+      "chars": 556.45
+    },
+    {
+      "mode": "bm25",
+      "k": 3,
+      "n": 40,
+      "hit": 0.75,
+      "recall": 0.4146,
+      "precision": 0.325,
+      "rr": 0.6417,
+      "complete": 0.175,
+      "chars": 575.425
+    },
+    {
+      "mode": "linked",
+      "k": 5,
+      "n": 40,
+      "hit": 1,
+      "recall": 0.95,
+      "precision": 0.44,
+      "rr": 0.7954,
+      "complete": 0.9,
+      "chars": 1002.175
+    },
+    {
+      "mode": "hybrid",
+      "k": 5,
+      "n": 40,
+      "hit": 0.925,
+      "recall": 0.7417,
+      "precision": 0.33,
+      "rr": 0.7483,
+      "complete": 0.5,
+      "chars": 998.9
+    },
+    {
+      "mode": "dense",
+      "k": 5,
+      "n": 40,
+      "hit": 1,
+      "recall": 0.8583,
+      "precision": 0.375,
+      "rr": 0.7646,
+      "complete": 0.65,
+      "chars": 929.325
+    },
+    {
+      "mode": "bm25",
+      "k": 5,
+      "n": 40,
+      "hit": 0.75,
+      "recall": 0.5062,
+      "precision": 0.255,
+      "rr": 0.6417,
+      "complete": 0.25,
+      "chars": 865.975
+    },
+    {
+      "mode": "linked",
+      "k": 10,
+      "n": 40,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.235,
+      "rr": 0.7954,
+      "complete": 1,
+      "chars": 1916.775
+    },
+    {
+      "mode": "hybrid",
+      "k": 10,
+      "n": 40,
+      "hit": 1,
+      "recall": 0.9667,
+      "precision": 0.2225,
+      "rr": 0.7586,
+      "complete": 0.875,
+      "chars": 1878.225
+    },
+    {
+      "mode": "dense",
+      "k": 10,
+      "n": 40,
+      "hit": 1,
+      "recall": 0.9729,
+      "precision": 0.2275,
+      "rr": 0.7646,
+      "complete": 0.925,
+      "chars": 1848.725
+    },
+    {
+      "mode": "bm25",
+      "k": 10,
+      "n": 40,
+      "hit": 0.775,
+      "recall": 0.5604,
+      "precision": 0.14,
+      "rr": 0.6452,
+      "complete": 0.325,
+      "chars": 1235.075
+    },
+    {
+      "mode": "linked",
+      "k": 20,
+      "n": 40,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.1175,
+      "rr": 0.7829,
+      "complete": 1,
+      "chars": 3662.875
+    },
+    {
+      "mode": "hybrid",
+      "k": 20,
+      "n": 40,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.1175,
+      "rr": 0.7413,
+      "complete": 1,
+      "chars": 3661.275
+    },
+    {
+      "mode": "dense",
+      "k": 20,
+      "n": 40,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.1175,
+      "rr": 0.7646,
+      "complete": 1,
+      "chars": 3654.55
+    },
+    {
+      "mode": "bm25",
+      "k": 20,
+      "n": 40,
+      "hit": 0.775,
+      "recall": 0.5604,
+      "precision": 0.07,
+      "rr": 0.6452,
+      "complete": 0.325,
+      "chars": 1263.25
+    }
+  ],
+  "top": [
+    {
+      "id": "T01.1",
+      "mode": "linked",
+      "retrieved": [
+        "categories",
+        "items",
+        "basket",
+        "orders",
+        "products"
+      ],
+      "missing": [],
+      "chars": 952,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "categories",
+        "items",
+        "basket",
+        "products",
+        "assortment"
+      ],
+      "missing": [],
+      "chars": 889,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.1",
+      "mode": "dense",
+      "retrieved": [
+        "categories",
+        "products",
+        "assortment",
+        "items",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 838,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.1",
+      "mode": "bm25",
+      "retrieved": [
+        "categories",
+        "items",
+        "rating",
+        "late",
+        "returns"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 856,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T01.2",
+      "mode": "linked",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "suppliers",
+        "rating"
+      ],
+      "missing": [],
+      "chars": 710,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "rating",
+        "products",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 650,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.2",
+      "mode": "dense",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "example_city",
+        "example_cash"
+      ],
+      "missing": [],
+      "chars": 644,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T01.2",
+      "mode": "bm25",
+      "retrieved": [
+        "categories",
+        "rating"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 274,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T02.1",
+      "mode": "linked",
+      "retrieved": [
+        "basket",
+        "orders",
+        "items",
+        "products",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1229,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T02.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "basket",
+        "share",
+        "shipments",
+        "payments",
+        "audience"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1286,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T02.1",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "reviews",
+        "example_cash",
+        "basket"
+      ],
+      "missing": [],
+      "chars": 800,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T02.1",
+      "mode": "bm25",
+      "retrieved": [
+        "audience",
+        "discount",
+        "share",
+        "basket",
+        "shipments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1178,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T02.2",
+      "mode": "linked",
+      "retrieved": [
+        "audience",
+        "customers",
+        "orders",
+        "basket",
+        "items"
+      ],
+      "missing": [],
+      "chars": 972,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T02.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "audience",
+        "basket",
+        "share",
+        "orders",
+        "reviews"
+      ],
+      "missing": [],
+      "chars": 1156,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "complete": 1
+    },
+    {
+      "id": "T02.2",
+      "mode": "dense",
+      "retrieved": [
+        "orders",
+        "reviews",
+        "basket",
+        "example_city",
+        "items"
+      ],
+      "missing": [],
+      "chars": 881,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T02.2",
+      "mode": "bm25",
+      "retrieved": [
+        "audience",
+        "discount",
+        "share",
+        "basket",
+        "shipments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1178,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T03.1",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1354,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "complete": 1
+    },
+    {
+      "id": "T03.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "balance",
+        "reviews",
+        "payments",
+        "returns"
+      ],
+      "missing": [],
+      "chars": 1345,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "complete": 1
+    },
+    {
+      "id": "T03.1",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "returns",
+        "balance",
+        "payments",
+        "reviews"
+      ],
+      "missing": [],
+      "chars": 1345,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T03.1",
+      "mode": "bm25",
+      "retrieved": [
+        "balance",
+        "reviews",
+        "share",
+        "payments",
+        "audience"
+      ],
+      "missing": [
+        "returns"
+      ],
+      "chars": 1291,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T03.2",
+      "mode": "linked",
+      "retrieved": [
+        "balance",
+        "payments",
+        "returns",
+        "share",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 1354,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T03.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "balance",
+        "share",
+        "discount",
+        "example_cash",
+        "audience"
+      ],
+      "missing": [
+        "returns"
+      ],
+      "chars": 1148,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T03.2",
+      "mode": "dense",
+      "retrieved": [
+        "example_cash",
+        "example_city",
+        "share",
+        "returns",
+        "reviews"
+      ],
+      "missing": [],
+      "chars": 1002,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "complete": 1
+    },
+    {
+      "id": "T03.2",
+      "mode": "bm25",
+      "retrieved": [
+        "balance",
+        "audience",
+        "discount",
+        "share",
+        "basket"
+      ],
+      "missing": [
+        "returns"
+      ],
+      "chars": 1243,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T04.1",
+      "mode": "linked",
+      "retrieved": [
+        "audience",
+        "customers",
+        "orders",
+        "basket",
+        "items"
+      ],
+      "missing": [],
+      "chars": 972,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T04.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "audience",
+        "basket",
+        "share",
+        "example_city",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 1052,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "complete": 1
+    },
+    {
+      "id": "T04.1",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "warehouses",
+        "example_cash",
+        "basket"
+      ],
+      "missing": [],
+      "chars": 761,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T04.1",
+      "mode": "bm25",
+      "retrieved": [
+        "audience",
+        "discount",
+        "share",
+        "basket",
+        "shipments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1178,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T04.2",
+      "mode": "linked",
+      "retrieved": [
+        "orders",
+        "example_city",
+        "warehouses",
+        "suppliers",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 677,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T04.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "orders",
+        "example_city",
+        "warehouses",
+        "suppliers",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 677,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T04.2",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "example_cash",
+        "assortment",
+        "warehouses"
+      ],
+      "missing": [],
+      "chars": 647,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T04.2",
+      "mode": "bm25",
+      "retrieved": [
+        "orders",
+        "example_city",
+        "items",
+        "balance",
+        "late"
+      ],
+      "missing": [],
+      "chars": 941,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T05.1",
+      "mode": "linked",
+      "retrieved": [
+        "balance",
+        "payments",
+        "returns",
+        "example_cash",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1310,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T05.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "balance",
+        "example_cash",
+        "payments",
+        "share",
+        "late"
+      ],
+      "missing": [],
+      "chars": 1246,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T05.1",
+      "mode": "dense",
+      "retrieved": [
+        "example_cash",
+        "payments",
+        "share",
+        "balance",
+        "late"
+      ],
+      "missing": [],
+      "chars": 1246,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T05.1",
+      "mode": "bm25",
+      "retrieved": [
+        "balance"
+      ],
+      "missing": [
+        "payments"
+      ],
+      "chars": 319,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T05.2",
+      "mode": "linked",
+      "retrieved": [
+        "payments",
+        "balance",
+        "returns",
+        "example_cash",
+        "discount"
+      ],
+      "missing": [],
+      "chars": 1029,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T05.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "payments",
+        "balance",
+        "example_cash",
+        "discount",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 886,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T05.2",
+      "mode": "dense",
+      "retrieved": [
+        "example_cash",
+        "discount",
+        "payments",
+        "example_city",
+        "share"
+      ],
+      "missing": [],
+      "chars": 973,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T05.2",
+      "mode": "bm25",
+      "retrieved": [
+        "payments",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 552,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T06.1",
+      "mode": "linked",
+      "retrieved": [
+        "products",
+        "reviews",
+        "example_city",
+        "orders",
+        "items"
+      ],
+      "missing": [],
+      "chars": 833,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "complete": 1
+    },
+    {
+      "id": "T06.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "products",
+        "reviews",
+        "example_city",
+        "orders",
+        "items"
+      ],
+      "missing": [],
+      "chars": 833,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "complete": 1
+    },
+    {
+      "id": "T06.1",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "items",
+        "shipments",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1133,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T06.1",
+      "mode": "bm25",
+      "retrieved": [
+        "products",
+        "reviews"
+      ],
+      "missing": [
+        "items"
+      ],
+      "chars": 360,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T06.2",
+      "mode": "linked",
+      "retrieved": [
+        "items",
+        "basket",
+        "orders",
+        "products",
+        "reviews"
+      ],
+      "missing": [],
+      "chars": 997,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T06.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "items",
+        "basket",
+        "reviews",
+        "orders",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 881,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T06.2",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "example_cash",
+        "items",
+        "basket",
+        "products"
+      ],
+      "missing": [],
+      "chars": 849,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T06.2",
+      "mode": "bm25",
+      "retrieved": [
+        "items",
+        "basket",
+        "coupons",
+        "orders",
+        "reviews"
+      ],
+      "missing": [],
+      "chars": 958,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T07.1",
+      "mode": "linked",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "items",
+        "products",
+        "assortment"
+      ],
+      "missing": [],
+      "chars": 779,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T07.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "items",
+        "products",
+        "assortment"
+      ],
+      "missing": [],
+      "chars": 779,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T07.1",
+      "mode": "dense",
+      "retrieved": [
+        "orders",
+        "products",
+        "assortment",
+        "suppliers",
+        "warehouses"
+      ],
+      "missing": [
+        "items"
+      ],
+      "chars": 754,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T07.1",
+      "mode": "bm25",
+      "retrieved": [
+        "items",
+        "example_city",
+        "basket"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 524,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T07.2",
+      "mode": "linked",
+      "retrieved": [
+        "items",
+        "reviews",
+        "orders",
+        "products",
+        "coupons"
+      ],
+      "missing": [],
+      "chars": 910,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T07.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "items",
+        "reviews",
+        "orders",
+        "products",
+        "coupons"
+      ],
+      "missing": [],
+      "chars": 910,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T07.2",
+      "mode": "dense",
+      "retrieved": [
+        "items",
+        "products",
+        "assortment",
+        "basket",
+        "categories"
+      ],
+      "missing": [],
+      "chars": 889,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T07.2",
+      "mode": "bm25",
+      "retrieved": [
+        "items",
+        "coupons",
+        "orders",
+        "reviews"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 724,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T08.1",
+      "mode": "linked",
+      "retrieved": [
+        "items",
+        "late",
+        "shipments",
+        "warehouses",
+        "share"
+      ],
+      "missing": [
+        "orders",
+        "products"
+      ],
+      "chars": 1164,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T08.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "items",
+        "late",
+        "share",
+        "payments",
+        "returns"
+      ],
+      "missing": [
+        "orders",
+        "products"
+      ],
+      "chars": 1221,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T08.1",
+      "mode": "dense",
+      "retrieved": [
+        "late",
+        "orders",
+        "products",
+        "items",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1144,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T08.1",
+      "mode": "bm25",
+      "retrieved": [
+        "returns",
+        "items",
+        "share",
+        "rating",
+        "basket"
+      ],
+      "missing": [
+        "orders",
+        "products"
+      ],
+      "chars": 1218,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T08.2",
+      "mode": "linked",
+      "retrieved": [
+        "orders",
+        "reviews",
+        "items",
+        "assortment",
+        "products"
+      ],
+      "missing": [],
+      "chars": 883,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T08.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "orders",
+        "reviews",
+        "items",
+        "assortment",
+        "coupons"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 844,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T08.2",
+      "mode": "dense",
+      "retrieved": [
+        "orders",
+        "assortment",
+        "coupons",
+        "example_city",
+        "products"
+      ],
+      "missing": [
+        "items"
+      ],
+      "chars": 706,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T08.2",
+      "mode": "bm25",
+      "retrieved": [
+        "reviews",
+        "items"
+      ],
+      "missing": [
+        "orders",
+        "products"
+      ],
+      "chars": 394,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T09.1",
+      "mode": "linked",
+      "retrieved": [
+        "payments",
+        "example_cash",
+        "share",
+        "orders",
+        "returns"
+      ],
+      "missing": [],
+      "chars": 1174,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T09.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "payments",
+        "example_cash",
+        "share",
+        "audience",
+        "balance"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1256,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T09.1",
+      "mode": "dense",
+      "retrieved": [
+        "payments",
+        "example_cash",
+        "orders",
+        "share",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 1031,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T09.1",
+      "mode": "bm25",
+      "retrieved": [
+        "example_cash",
+        "payments",
+        "share",
+        "returns",
+        "audience"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1150,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T09.2",
+      "mode": "linked",
+      "retrieved": [
+        "payments",
+        "orders",
+        "discount",
+        "items",
+        "coupons"
+      ],
+      "missing": [],
+      "chars": 908,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T09.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "payments",
+        "orders",
+        "discount",
+        "audience",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1019,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T09.2",
+      "mode": "dense",
+      "retrieved": [
+        "orders",
+        "payments",
+        "example_cash",
+        "items",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 845,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T09.2",
+      "mode": "bm25",
+      "retrieved": [
+        "discount",
+        "balance",
+        "payments",
+        "share",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 1266,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T10.1",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1354,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T10.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "returns",
+        "balance",
+        "reviews",
+        "payments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1345,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T10.1",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "returns",
+        "balance",
+        "example_cash",
+        "reviews"
+      ],
+      "missing": [
+        "orders",
+        "payments"
+      ],
+      "chars": 1251,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T10.1",
+      "mode": "bm25",
+      "retrieved": [
+        "share",
+        "returns",
+        "balance",
+        "reviews",
+        "orders"
+      ],
+      "missing": [
+        "payments"
+      ],
+      "chars": 1295,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T10.2",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 1194,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T10.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "payments",
+        "audience",
+        "example_city",
+        "balance"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1187,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T10.2",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "example_cash",
+        "returns",
+        "audience",
+        "payments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1150,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T10.2",
+      "mode": "bm25",
+      "retrieved": [
+        "example_city",
+        "payments",
+        "balance",
+        "share",
+        "audience"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1187,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T11.1",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 1194,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T11.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "payments",
+        "audience",
+        "returns",
+        "discount"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1136,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T11.1",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "returns",
+        "example_cash",
+        "balance",
+        "example_city"
+      ],
+      "missing": [
+        "orders",
+        "payments"
+      ],
+      "chars": 1147,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T11.1",
+      "mode": "bm25",
+      "retrieved": [
+        "share",
+        "payments",
+        "discount",
+        "coupons",
+        "audience"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1070,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T11.2",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1354,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T11.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "balance",
+        "example_city",
+        "payments",
+        "audience"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1187,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T11.2",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "example_cash",
+        "balance",
+        "returns",
+        "payments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1310,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T11.2",
+      "mode": "bm25",
+      "retrieved": [
+        "share",
+        "example_city",
+        "discount",
+        "late",
+        "balance"
+      ],
+      "missing": [
+        "orders",
+        "payments",
+        "returns"
+      ],
+      "chars": 1069,
+      "hit": 1,
+      "recall": 0.25,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.1",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "shipments"
+      ],
+      "missing": [],
+      "chars": 1289,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T12.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "shipments",
+        "returns",
+        "coupons",
+        "payments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1253,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.1",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "shipments",
+        "coupons",
+        "orders",
+        "returns"
+      ],
+      "missing": [
+        "payments"
+      ],
+      "chars": 1203,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.1",
+      "mode": "bm25",
+      "retrieved": [
+        "share",
+        "payments",
+        "returns",
+        "example_city",
+        "shipments"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1176,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.2",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1354,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T12.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "balance",
+        "coupons",
+        "shipments",
+        "payments"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1359,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.2",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "example_cash",
+        "balance",
+        "shipments",
+        "coupons"
+      ],
+      "missing": [
+        "orders",
+        "payments",
+        "returns"
+      ],
+      "chars": 1265,
+      "hit": 1,
+      "recall": 0.25,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T12.2",
+      "mode": "bm25",
+      "retrieved": [
+        "share",
+        "discount",
+        "balance",
+        "coupons",
+        "payments"
+      ],
+      "missing": [
+        "orders",
+        "returns"
+      ],
+      "chars": 1230,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.1",
+      "mode": "linked",
+      "retrieved": [
+        "audience",
+        "customers",
+        "orders",
+        "share",
+        "payments"
+      ],
+      "missing": [],
+      "chars": 1157,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T15.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "audience",
+        "share",
+        "basket",
+        "discount",
+        "example_city"
+      ],
+      "missing": [
+        "customers",
+        "orders"
+      ],
+      "chars": 994,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.1",
+      "mode": "dense",
+      "retrieved": [
+        "audience",
+        "example_city",
+        "share",
+        "items",
+        "customers"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 1031,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.1",
+      "mode": "bm25",
+      "retrieved": [
+        "audience",
+        "discount",
+        "share",
+        "basket",
+        "shipments"
+      ],
+      "missing": [
+        "customers",
+        "orders"
+      ],
+      "chars": 1178,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.2",
+      "mode": "linked",
+      "retrieved": [
+        "audience",
+        "customers",
+        "orders",
+        "basket",
+        "items"
+      ],
+      "missing": [],
+      "chars": 972,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T15.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "audience",
+        "basket",
+        "orders",
+        "items",
+        "reviews"
+      ],
+      "missing": [
+        "customers"
+      ],
+      "chars": 970,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.2",
+      "mode": "dense",
+      "retrieved": [
+        "audience",
+        "basket",
+        "example_city",
+        "assortment",
+        "products"
+      ],
+      "missing": [
+        "customers",
+        "orders"
+      ],
+      "chars": 769,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T15.2",
+      "mode": "bm25",
+      "retrieved": [
+        "audience",
+        "share",
+        "reviews",
+        "orders",
+        "items"
+      ],
+      "missing": [
+        "customers"
+      ],
+      "chars": 1142,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T16.1",
+      "mode": "linked",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "suppliers",
+        "items"
+      ],
+      "missing": [],
+      "chars": 785,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T16.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "suppliers",
+        "items"
+      ],
+      "missing": [],
+      "chars": 785,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T16.1",
+      "mode": "dense",
+      "retrieved": [
+        "assortment",
+        "categories",
+        "products",
+        "suppliers",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 635,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T16.1",
+      "mode": "bm25",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "rating",
+        "suppliers",
+        "products"
+      ],
+      "missing": [],
+      "chars": 710,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T16.2",
+      "mode": "linked",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "suppliers",
+        "basket"
+      ],
+      "missing": [],
+      "chars": 799,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T16.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "categories",
+        "assortment",
+        "products",
+        "basket",
+        "items"
+      ],
+      "missing": [
+        "suppliers"
+      ],
+      "chars": 889,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T16.2",
+      "mode": "dense",
+      "retrieved": [
+        "assortment",
+        "categories",
+        "products",
+        "basket",
+        "example_city"
+      ],
+      "missing": [
+        "suppliers"
+      ],
+      "chars": 739,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T16.2",
+      "mode": "bm25",
+      "retrieved": [
+        "categories",
+        "rating",
+        "assortment",
+        "items",
+        "basket"
+      ],
+      "missing": [
+        "products",
+        "suppliers"
+      ],
+      "chars": 848,
+      "hit": 1,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T17.1",
+      "mode": "linked",
+      "retrieved": [
+        "assortment",
+        "products",
+        "categories",
+        "suppliers",
+        "items"
+      ],
+      "missing": [
+        "rating",
+        "reviews"
+      ],
+      "chars": 785,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T17.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "assortment",
+        "items",
+        "rating",
+        "share",
+        "example_cash"
+      ],
+      "missing": [
+        "categories",
+        "products",
+        "reviews"
+      ],
+      "chars": 1030,
+      "hit": 1,
+      "recall": 0.25,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 0
+    },
+    {
+      "id": "T17.1",
+      "mode": "dense",
+      "retrieved": [
+        "rating",
+        "assortment",
+        "example_cash",
+        "categories",
+        "reviews"
+      ],
+      "missing": [
+        "products"
+      ],
+      "chars": 707,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T17.1",
+      "mode": "bm25",
+      "retrieved": [
+        "assortment",
+        "items",
+        "share"
+      ],
+      "missing": [
+        "categories",
+        "products",
+        "rating",
+        "reviews"
+      ],
+      "chars": 746,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T17.2",
+      "mode": "linked",
+      "retrieved": [
+        "rating",
+        "reviews",
+        "products",
+        "categories",
+        "basket"
+      ],
+      "missing": [],
+      "chars": 868,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T17.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "rating",
+        "categories",
+        "basket",
+        "items",
+        "assortment"
+      ],
+      "missing": [
+        "products",
+        "reviews"
+      ],
+      "chars": 848,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T17.2",
+      "mode": "dense",
+      "retrieved": [
+        "rating",
+        "assortment",
+        "products",
+        "reviews",
+        "categories"
+      ],
+      "missing": [],
+      "chars": 754,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T17.2",
+      "mode": "bm25",
+      "retrieved": [
+        "rating",
+        "categories",
+        "discount",
+        "customers",
+        "basket"
+      ],
+      "missing": [
+        "products",
+        "reviews"
+      ],
+      "chars": 809,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.4,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T18.1",
+      "mode": "linked",
+      "retrieved": [
+        "discount",
+        "orders",
+        "items",
+        "coupons",
+        "example_cash"
+      ],
+      "missing": [],
+      "chars": 814,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T18.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "discount",
+        "coupons",
+        "example_cash",
+        "items",
+        "returns"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 844,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T18.1",
+      "mode": "dense",
+      "retrieved": [
+        "discount",
+        "coupons",
+        "items",
+        "example_cash",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 814,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T18.1",
+      "mode": "bm25",
+      "retrieved": [
+        "discount",
+        "example_cash",
+        "coupons",
+        "returns",
+        "items"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 844,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T18.2",
+      "mode": "linked",
+      "retrieved": [
+        "discount",
+        "orders",
+        "items",
+        "coupons",
+        "customers"
+      ],
+      "missing": [],
+      "chars": 851,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T18.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "discount",
+        "items",
+        "coupons",
+        "customers",
+        "basket"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 902,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T18.2",
+      "mode": "dense",
+      "retrieved": [
+        "discount",
+        "items",
+        "example_cash",
+        "coupons",
+        "audience"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 790,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T18.2",
+      "mode": "bm25",
+      "retrieved": [
+        "discount",
+        "customers",
+        "basket",
+        "coupons",
+        "items"
+      ],
+      "missing": [
+        "orders"
+      ],
+      "chars": 902,
+      "hit": 1,
+      "recall": 0.75,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T19.1",
+      "mode": "linked",
+      "retrieved": [
+        "late",
+        "shipments",
+        "warehouses",
+        "example_city",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 791,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T19.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "late",
+        "warehouses",
+        "shipments",
+        "example_city",
+        "products"
+      ],
+      "missing": [],
+      "chars": 794,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T19.1",
+      "mode": "dense",
+      "retrieved": [
+        "late",
+        "warehouses",
+        "example_city",
+        "shipments",
+        "products"
+      ],
+      "missing": [],
+      "chars": 794,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T19.1",
+      "mode": "bm25",
+      "retrieved": [
+        "late",
+        "warehouses",
+        "shipments"
+      ],
+      "missing": [],
+      "chars": 538,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T19.2",
+      "mode": "linked",
+      "retrieved": [
+        "warehouses",
+        "example_city",
+        "orders",
+        "example_cash",
+        "payments"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 760,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T19.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "warehouses",
+        "example_city",
+        "example_cash",
+        "late",
+        "products"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 679,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T19.2",
+      "mode": "dense",
+      "retrieved": [
+        "warehouses",
+        "example_city",
+        "example_cash",
+        "late",
+        "products"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 679,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 0
+    },
+    {
+      "id": "T19.2",
+      "mode": "bm25",
+      "retrieved": [
+        "example_city",
+        "warehouses"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 205,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 0
+    },
+    {
+      "id": "T20.1",
+      "mode": "linked",
+      "retrieved": [
+        "share",
+        "orders",
+        "payments",
+        "returns",
+        "late"
+      ],
+      "missing": [
+        "balance"
+      ],
+      "chars": 1184,
+      "hit": 1,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 0.3333333333333333,
+      "complete": 0
+    },
+    {
+      "id": "T20.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "share",
+        "late",
+        "balance",
+        "payments",
+        "returns"
+      ],
+      "missing": [],
+      "chars": 1320,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T20.1",
+      "mode": "dense",
+      "retrieved": [
+        "share",
+        "balance",
+        "payments",
+        "returns",
+        "late"
+      ],
+      "missing": [],
+      "chars": 1320,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T20.1",
+      "mode": "bm25",
+      "retrieved": [
+        "late",
+        "share",
+        "returns",
+        "payments",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 1320,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T20.2",
+      "mode": "linked",
+      "retrieved": [
+        "payments",
+        "returns",
+        "balance",
+        "discount",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 1073,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T20.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "payments",
+        "returns",
+        "balance",
+        "discount",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1296,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T20.2",
+      "mode": "dense",
+      "retrieved": [
+        "payments",
+        "returns",
+        "example_cash",
+        "balance",
+        "share"
+      ],
+      "missing": [],
+      "chars": 1310,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T20.2",
+      "mode": "bm25",
+      "retrieved": [
+        "balance",
+        "returns",
+        "payments",
+        "discount",
+        "coupons"
+      ],
+      "missing": [],
+      "chars": 1037,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T21.1",
+      "mode": "linked",
+      "retrieved": [
+        "late",
+        "shipments",
+        "warehouses",
+        "example_city",
+        "orders"
+      ],
+      "missing": [],
+      "chars": 791,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T21.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "late",
+        "example_city",
+        "example_cash",
+        "shipments",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 771,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "complete": 1
+    },
+    {
+      "id": "T21.1",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "example_cash",
+        "shipments",
+        "late",
+        "audience"
+      ],
+      "missing": [],
+      "chars": 771,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "complete": 1
+    },
+    {
+      "id": "T21.1",
+      "mode": "bm25",
+      "retrieved": [
+        "late"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 149,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T21.2",
+      "mode": "linked",
+      "retrieved": [
+        "example_city",
+        "orders",
+        "suppliers",
+        "late",
+        "shipments"
+      ],
+      "missing": [],
+      "chars": 786,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "complete": 1
+    },
+    {
+      "id": "T21.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "example_city",
+        "suppliers",
+        "late",
+        "orders",
+        "categories"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 661,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T21.2",
+      "mode": "dense",
+      "retrieved": [
+        "example_city",
+        "shipments",
+        "suppliers",
+        "basket",
+        "assortment"
+      ],
+      "missing": [],
+      "chars": 808,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "complete": 1
+    },
+    {
+      "id": "T21.2",
+      "mode": "bm25",
+      "retrieved": [
+        "example_city",
+        "late",
+        "items",
+        "coupons",
+        "orders"
+      ],
+      "missing": [
+        "shipments"
+      ],
+      "chars": 769,
+      "hit": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0,
+      "complete": 0
+    },
+    {
+      "id": "T22.1",
+      "mode": "linked",
+      "retrieved": [
+        "products",
+        "balance",
+        "payments",
+        "returns",
+        "example_cash"
+      ],
+      "missing": [],
+      "chars": 1090,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.1",
+      "mode": "hybrid",
+      "retrieved": [
+        "products",
+        "balance",
+        "example_cash",
+        "assortment",
+        "items"
+      ],
+      "missing": [],
+      "chars": 984,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.1",
+      "mode": "dense",
+      "retrieved": [
+        "products",
+        "example_cash",
+        "assortment",
+        "items",
+        "categories"
+      ],
+      "missing": [],
+      "chars": 794,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.1",
+      "mode": "bm25",
+      "retrieved": [
+        "products",
+        "balance"
+      ],
+      "missing": [],
+      "chars": 505,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.2",
+      "mode": "linked",
+      "retrieved": [
+        "products",
+        "assortment",
+        "categories",
+        "suppliers",
+        "example_city"
+      ],
+      "missing": [],
+      "chars": 635,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.2",
+      "mode": "hybrid",
+      "retrieved": [
+        "products",
+        "assortment",
+        "example_city",
+        "example_cash",
+        "categories"
+      ],
+      "missing": [],
+      "chars": 644,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.2",
+      "mode": "dense",
+      "retrieved": [
+        "products",
+        "assortment",
+        "example_city",
+        "example_cash",
+        "categories"
+      ],
+      "missing": [],
+      "chars": 644,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    },
+    {
+      "id": "T22.2",
+      "mode": "bm25",
+      "retrieved": [
+        "products",
+        "assortment"
+      ],
+      "missing": [],
+      "chars": 306,
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "complete": 1
+    }
+  ]
+}

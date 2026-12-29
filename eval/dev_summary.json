@@ -4,32 +4,32 @@
     "n": 4,
     "correct": 4,
     "answerable": 4,
-    "hit": 4,
+    "complete": 4,
     "refusals": 0,
     "missing": 0,
-    "median_sec": 0.5,
-    "tokens": 2461
+    "median_sec": 0.956,
+    "tokens": 2899
   },
   {
     "mode": "dense",
     "n": 4,
-    "correct": 3,
+    "correct": 2,
     "answerable": 4,
-    "hit": 2,
+    "complete": 2,
     "refusals": 0,
     "missing": 0,
-    "median_sec": 0.362,
-    "tokens": 2311
+    "median_sec": 0.416,
+    "tokens": 2807
   },
   {
     "mode": "bm25",
     "n": 4,
-    "correct": 2,
+    "correct": 1,
     "answerable": 4,
-    "hit": 1,
+    "complete": 1,
     "refusals": 0,
     "missing": 0,
-    "median_sec": 0.372,
-    "tokens": 2753
+    "median_sec": 0.542,
+    "tokens": 3274
   }
 ]

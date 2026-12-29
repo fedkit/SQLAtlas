@@ -549,7 +549,7 @@
       "customers"
     ],
     "ordered": true,
-    "sql": "SELECT segment,count(*) FROM customers JOIN orders USING(customer_id) WHERE created_at LIKE '2026-11-%' GROUP BY segment ORDER BY 1",
+    "sql": "SELECT segment,count(o.order_id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id AND o.created_at LIKE '2026-11-%' GROUP BY segment ORDER BY 1",
     "expected": [
       [
         "Новый",
@@ -738,7 +738,7 @@
       "warehouses"
     ],
     "ordered": true,
-    "sql": "SELECT name,count(*) FROM shipments JOIN warehouses USING(warehouse_id) WHERE delivered_at LIKE '2026-11-%' AND delivered_at>promised_at GROUP BY name ORDER BY 1",
+    "sql": "SELECT w.name,count(s.shipment_id) FROM warehouses w LEFT JOIN shipments s ON w.warehouse_id=s.warehouse_id AND s.delivered_at LIKE '2026-11-%' AND s.delivered_at>s.promised_at GROUP BY w.name ORDER BY 1",
     "expected": [
       [
         "Склад Казань",
@@ -785,7 +785,7 @@
       "returns"
     ],
     "ordered": false,
-    "sql": "WITH p AS (SELECT sum(amount_rub) a FROM payments WHERE order_id=102 AND status='success' AND paid_at<'2026-12-01'), r AS (SELECT sum(amount_rub) b FROM returns WHERE order_id=102 AND status='completed' AND completed_at<'2026-12-01') SELECT a,b,a-b FROM p,r",
+    "sql": "WITH p AS (SELECT coalesce(sum(amount_rub),0) a FROM payments WHERE order_id=102 AND status='success' AND paid_at<'2026-12-01'), r AS (SELECT coalesce(sum(amount_rub),0) b FROM returns WHERE order_id=102 AND status='completed' AND completed_at<'2026-12-01') SELECT a,b,a-b FROM p,r",
     "expected": [
       [
         1300,

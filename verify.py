@@ -2,11 +2,27 @@ import sqlite3
 import tempfile
 from contextlib import closing
 from pathlib import Path
+from unittest import TestCase
+from unittest.mock import patch
+from xml.etree import ElementTree
 
-from benchmark import E, correct, equal, hashes, prepare, read, summary
+import answers
+from benchmark import (
+    E,
+    correct,
+    equal,
+    hashes,
+    metrics,
+    prepare,
+    read,
+    retrieval_summary,
+    summary,
+)
+from boundary import evaluate_boundary
 from data.build import build
 from execution import DB, TABLES, run
-from retrieval import cards
+from generation import solve, table_names
+from retrieval import BM25, TOP_K, cards, rrf
 
 
 def check_data(db):
@@ -51,12 +67,146 @@ def check_data(db):
     return [[len(returned), len(paid), round(100 * len(returned) / len(paid), 2)]]
 
 
+def verify_lecture():
+    corpus = [
+        "error TS-999 fix reset token now",
+        "error error error check logs first",
+        "authentication failed after rotating access credentials",
+        "read deployment notes before applying updates",
+        "set timeout for payment gateway requests",
+        "export daily reports to local storage",
+    ]
+    bm = BM25(corpus)
+    assert bm.postings["error"] == [(0, 1), (1, 3)]
+    assert bm.postings["ts-999"] == [(0, 1)]
+    a, b = bm.scores("error TS-999")[:2]
+    assert round(a, 3) == 1.887 and round(b, 3) == 0.98
+    assert bm.scores("error").argmax() == 1
+    assert (
+        BM25(corpus, k1=0).scores("error")[0] == BM25(corpus, k1=0).scores("error")[1]
+    )
+    assert rrf([3, 7, 1, 9, 2], [7, 2, 5, 1, 8]) == [7, 2, 1, 3, 5, 9, 8]
+    assert metrics(["a", "b", "c"], {"b", "c", "d", "e"}, 3) == {
+        "hit": 1,
+        "recall": 0.5,
+        "precision": 2 / 3,
+        "rr": 0.5,
+        "complete": 0,
+    }
+    assert metrics([], {"a"}, 5)["hit"] == 0
+    assert (
+        run("SELECT count(*) FROM orders", allowed_tables={"payments"})["status"]
+        == "blocked"
+    )
+    assert (
+        run("SELECT order_id FROM orders", allowed_tables={"orders"})["status"] == "ok"
+    )
+    for question in (" ", "x" * 851):
+        with TestCase().assertRaises(ValueError):
+            solve(question, "linked", None)
+
+
+def verify_schema(db):
+    tree = ElementTree.parse(DB.with_name("SQLAtlas.drawio"))
+    schema, details = tree.findall("diagram")
+    cells = {c.get("id"): c for c in schema.iter("mxCell")}
+    fields = set()
+    edges = set()
+    labels = {c.get("value") for c in details.iter("mxCell")}
+    for table in TABLES:
+        assert cells[table].get("style").startswith("group")
+        columns = db.execute(f"PRAGMA table_info({table})").fetchall()
+        fk = db.execute(f"PRAGMA foreign_key_list({table})").fetchall()
+        unique = []
+        for _, index, _, kind, _ in db.execute(f"PRAGMA index_list({table})"):
+            if kind == "u":
+                unique.append([r[2] for r in db.execute(f"PRAGMA index_info({index})")])
+            if kind == "c":
+                assert index in labels
+        nullable = {r[1] for r in columns if not r[3] and not r[5]}
+        for _, name, dtype, _, _, pk in columns:
+            key = f"{table}.{name}"
+            fields.add(key)
+            assert cells[key].get("value") == name
+            y = cells[key].find("mxGeometry").get("y")
+            row = [
+                c.get("value")
+                for c in cells.values()
+                if c.get("parent") == table
+                and c.get("value")
+                and c.find("mxGeometry").get("y") == y
+            ]
+            tags = []
+            if pk:
+                tags.append("PK")
+            if any(r[3] == name for r in fk):
+                tags.append("FK")
+            if any(name in group for group in unique):
+                tags.append("UQ")
+            assert row == ([" ".join(tags)] if tags else []) + [
+                name,
+                dtype + (" ?" if name in nullable else ""),
+            ], key
+        for parent in {r[2] for r in fk}:
+            edges.add((parent, table))
+            columns_fk = [r[3] for r in fk if r[2] == parent]
+            style = cells[f"rel_{parent}_{table}"].get("style")
+            start = "ERzeroToOne" if nullable.intersection(columns_fk) else "ERmandOne"
+            end = "ERzeroToOne" if columns_fk in unique else "ERzeroToMany"
+            assert f"startArrow={start};endArrow={end};" in style
+            names = ", ".join(columns_fk)
+            assert (
+                table + "." + (names if len(columns_fk) == 1 else f"({names})")
+                in labels
+            )
+    assert {
+        (c.get("source"), c.get("target")) for c in cells.values() if c.get("edge")
+    } == edges
+    assert {key for key in cells if "." in key} == fields
+    print("Схема", len(TABLES), len(fields), len(edges))
+
+
+def verify_answers():
+    with tempfile.TemporaryDirectory() as folder:
+        cache = Path(folder) / "answers.db"
+        data = Path(folder) / "data.db"
+        data.write_bytes(b"first")
+        with (
+            patch.object(answers, "CACHE", cache),
+            patch.object(answers, "DB", data),
+            patch.object(answers, "solve") as solve,
+        ):
+            for status in ("ok", "empty", "insufficient", "clarify"):
+                solve.return_value = {"status": status, "sql": "", "rows": []}
+                if status == "ok":
+                    solve.return_value.update(
+                        sql="SELECT city FROM orders LIMIT 2", rows=[["Тула"], ["Омск"]]
+                    )
+                first = answers.answer(status, "linked", None)
+                second = answers.answer(f" {status} ", "linked", None)
+                assert first == second == solve.return_value
+                solve.assert_called_once_with(status, "linked", None)
+                solve.reset_mock()
+            answers.answer("ok", "dense", None)
+            data.write_bytes(b"second")
+            answers.answer("ok", "linked", None)
+            assert solve.call_count == 2
+            solve.reset_mock()
+            solve.return_value = {"status": "timeout"}
+            answers.answer("retry", "linked", None)
+            answers.answer("retry", "linked", None)
+            assert solve.call_count == 2
+
+
 def verify():
+    verify_lecture()
+    verify_answers()
     assert hashes() == read(E / "freeze.json")
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "test.db"
         build(path)
         with closing(sqlite3.connect(path)) as twin, closing(sqlite3.connect(DB)) as db:
+            verify_schema(db)
             metric = check_data(db)
             for table in sorted(TABLES):
                 sql = f"SELECT * FROM {table} ORDER BY rowid"
@@ -64,18 +214,39 @@ def verify():
                     a == b
                     for a, b in zip(db.execute(sql), twin.execute(sql), strict=True)
                 )
-            twin.execute(
-                "INSERT INTO orders VALUES (999,1,'2026-12-01 00:00:00','Москва','Сайт',NULL)"
+            records = (
+                read(E / "dev.json")
+                + read(E / "test.json")
+                + [read(E / "extended.json"), read(E / "expanded.json")]
             )
-            twin.execute("INSERT INTO order_items VALUES (999,400,1,100,0)")
-            twin.execute("PRAGMA query_only=ON")
-            for r in read(E / "dev.json") + read(E / "test.json"):
-                if r["id"] not in ("D1", "T08") or not r["correct"]:
-                    continue
-                actual = [list(row) for row in twin.execute(r["sql"])]
-                print(r["id"], r["mode"], "после добавления заказа 1 декабря", actual)
-                if r["mode"] == "linked":
-                    assert actual == r["rows"]
+            gold = {q["id"]: q for q in read(E / "gold.json")}
+            changes = evaluate_boundary(twin, records, gold)
+            assert changes == read(E / "boundary.json")
+            assert any(
+                row["correct"]
+                for row in changes
+                if row["id"] == "D1" and row["mode"] == "linked"
+            )
+            assert all(
+                row["correct"]
+                for row in changes
+                if row["id"] == "D1" and row["actual"] is not None
+            )
+            assert {
+                (r["k"], r["expanded"]): r["correct"]
+                for r in changes
+                if r["id"] == "T08" and r["mode"] == "linked"
+            } == {(5, False): False, (10, False): False, (10, True): True}
+            for row in changes:
+                if row["actual"] is not None and not row["correct"]:
+                    print(
+                        "Расхождение на 1 декабря",
+                        row["id"],
+                        row["mode"],
+                        "K",
+                        row["k"],
+                        row["actual"],
+                    )
         build(path, orders=250, seed=7)
         with closing(sqlite3.connect(path)) as small:
             assert small.execute("SELECT count(*) FROM orders").fetchone() == (250,)
@@ -102,12 +273,25 @@ def verify():
     assert metric == mapping["D4"]["expected"]
     assert mapping["T12"]["expected"] == [[0, 0, None]]
     assert mapping["T20"]["expected"] == [[1300, 800, 500]]
-    ids = {d["source_id"] for d in cards()}
-    for row in read(E / "retrieval.json"):
-        assert set(row["retrieved"]) <= ids
-        assert set(row["missing"]) == set(mapping[row["id"]]["required"]) - set(
-            row["retrieved"]
-        )
+    docs = {d["source_id"]: d for d in cards()}
+    rows = read(E / "retrieval.json")
+    stats = read(E / "retrieval_summary.json")
+    assert retrieval_summary(rows, TOP_K) == [
+        x for x in stats if x["k"] in (TOP_K, len(docs))
+    ]
+    ranks = {(r["id"], r["mode"]): r["retrieved"] for r in rows}
+    for row in rows:
+        ids = row["retrieved"]
+        required = set(mapping[row["id"]]["required"])
+        assert set(ids) <= docs.keys()
+        assert set(row["missing"]) == required - set(ids)
+        k = len(docs) if row["mode"] == "full" else TOP_K
+        for key, value in metrics(ids, required, k).items():
+            assert row[key] == value
+    recording = read(E / "recording.json")
+    for path, digest in hashes().items():
+        if path not in {"eval/questions.json", "benchmark.py"}:
+            assert recording[path] == digest
     for split in ["dev", "test"]:
         records = read(E / (split + ".json"))
         expected = {
@@ -121,12 +305,19 @@ def verify():
         for r in records:
             q = mapping[r["id"]]
             assert r["question"] == q["q"]
-            assert len(r["retrieved"]) == len(set(r["retrieved"])) == 5
-            assert set(r["retrieved"]) <= ids
-            assert r["hit"] == (set(q["required"]) <= set(r["retrieved"]))
-            if r["status"] in ("ok", "empty"):
-                output = run(r["sql"])
-                assert output["rows"] == r["rows"] and output["columns"] == r["columns"]
+            ids = r["retrieved"]
+            assert len(ids) == len(set(ids)) <= TOP_K
+            assert set(ids) <= docs.keys()
+            if q["expected"] is not None:
+                assert r["complete"] == (set(q["required"]) <= set(ids))
+                if split == "test":
+                    assert ids == ranks[r["id"], r["mode"]]
+            if r["sql"]:
+                output = run(
+                    r["sql"], allowed_tables=table_names([docs[key] for key in ids])
+                )
+                for field in ("status", "rows", "columns", "truncated"):
+                    assert output[field] == r[field], (r["id"], r["mode"], field)
             assert correct(r, q) == r["correct"]
         assert summary(records) == read(E / (split + "_summary.json"))
         print(split, len(records))

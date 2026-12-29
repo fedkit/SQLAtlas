@@ -1,0 +1,44 @@
+{
+  "question": "Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.",
+  "mode": "linked",
+  "model": "qwen/qwen3.8-27b",
+  "retrieved": [
+    "items",
+    "assortment",
+    "products",
+    "categories",
+    "suppliers",
+    "basket",
+    "orders",
+    "audience",
+    "customers",
+    "shipments"
+  ],
+  "sql": "SELECT p.name\nFROM products p\nLEFT JOIN order_items oi ON oi.product_id = p.product_id\nWHERE oi.product_id IS NULL\nORDER BY p.name;",
+  "tokens": 872,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "Альбом 25"
+    ],
+    [
+      "Блокнот 25"
+    ],
+    [
+      "Органайзер 25"
+    ],
+    [
+      "Пенал 25"
+    ]
+  ],
+  "truncated": false,
+  "status": "ok",
+  "error": "",
+  "seconds": 33.984,
+  "id": "T08",
+  "category": "join",
+  "correct": true,
+  "complete": true
+}

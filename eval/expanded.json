@@ -1,0 +1,44 @@
+{
+  "question": "Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту. Учитывай только позиции заказов, созданных строго до 1 декабря 2026 года по московскому времени.",
+  "mode": "linked",
+  "model": "qwen/qwen3.8-27b",
+  "retrieved": [
+    "basket",
+    "orders",
+    "items",
+    "products",
+    "late",
+    "shipments",
+    "warehouses",
+    "audience",
+    "customers",
+    "reviews"
+  ],
+  "sql": "SELECT p.name\nFROM products p\nLEFT JOIN order_items oi ON oi.product_id = p.product_id\nLEFT JOIN orders o ON o.order_id = oi.order_id AND o.created_at < '2026-12-01 00:00:00'\nWHERE o.order_id IS NULL\nORDER BY p.name",
+  "tokens": 957,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "Альбом 25"
+    ],
+    [
+      "Блокнот 25"
+    ],
+    [
+      "Органайзер 25"
+    ],
+    [
+      "Пенал 25"
+    ]
+  ],
+  "truncated": false,
+  "status": "ok",
+  "error": "",
+  "seconds": 8.821,
+  "id": "T08",
+  "category": "join",
+  "correct": true,
+  "complete": true
+}

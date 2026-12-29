@@ -13,7 +13,7 @@ DB = Path(__file__).parent.resolve() / "data/shop.db"
 TABLES = {d["tables"][0] for d in cards() if d["type"] == "table"}
 
 
-def run(sql, timeout=1.5, limit=100):
+def run(sql, timeout=1.5, limit=100, allowed_tables=None):
     output = {"columns": [], "rows": [], "truncated": False}
 
     def end(status, error=""):
@@ -44,6 +44,12 @@ def run(sql, timeout=1.5, limit=100):
             return end(
                 "blocked",
                 "Нужны только таблицы магазина. " + ", ".join(sorted(used - TABLES)),
+            )
+        if allowed_tables is not None and not used <= allowed_tables:
+            return end(
+                "blocked",
+                "В контексте нет описания таблиц "
+                + ", ".join(sorted(used - allowed_tables)),
             )
     except sqlglot.errors.SqlglotError as e:
         return end("blocked", str(e)[:250])

@@ -1,85 +1,70 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SQLAtlas · Результаты эксперимента</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLAtlas · Проверка поиска и SQL</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw 24px;color:#102e2c;background:#faf9f4;font:17px/1.5 system-ui}
-a,summary,b{color:#00634c}nav{display:flex;flex-wrap:wrap;gap:24px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em}h2{margin-top:42px}
-p{max-width:850px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:14px;text-align:right}td:first-child,th:first-child{text-align:left}
-th{background:#102e2c;color:white}tbody tr:first-child{background:#e1f5e9;font-weight:650}tr,details{border-bottom:1px solid #cbdad2}
-summary{padding:15px 0;cursor:pointer;font-weight:600}pre{padding:16px;background:white;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-small{color:#49675f}.scroll{overflow:auto}.bad{color:#a73522}section{border-left:3px solid #cbdad2;padding:0 18px;margin:18px 0}
-@media print{nav,details{display:none}body{font-size:13px}td,th{padding:6px}}
-</style>
-<nav><a href="SQLAtlas.pptx">Слайды с заметками</a><a href="SQLAtlas_Demo.mp4">Демо</a><a href="http://127.0.0.1:8517">Приложение</a></nav>
-<h1>SQLAtlas</h1>
-<p>Артём Кравченко и Фёдор Китанин · Практика агентских систем · 29 декабря 2026</p>
-<h2>Сколько оплаченных заказов имели возврат?</h2>
-<p>За ноябрь в магазине создали 2 628 заказов. К концу месяца 2 336 из них оплатили. По 223 заказам завершился хотя бы один возврат. Получается <b>9,55 %</b>. Частичный возврат тоже учитывается. Платёж и возврат ровно в полночь 1 декабря в расчёт не входят.</p>
-<p>В заказе №102 две оплаты и два возврата. Прямое соединение событий даёт четыре пары. Сумма платежей при этом вырастает с 1 300 до 2 600 ₽. Чтобы получить остаток, отдельно складываем платежи и возвраты. После возврата 800 ₽ остаётся 500 ₽.</p>
-<h2>Какие документы получила Qwen</h2>
-<p>В SQLite 12 таблиц и 208 340 синтетических строк. В справочнике 22 карточки. BM25 ищет совпадения слов. E5 и FAISS ищут близкие по смыслу документы. SQLAtlas объединяет эти оценки и добавляет к найденным правилам описания связанных таблиц. Во всех трёх режимах модель получает пять карточек.</p>
-<p>В режиме со связями на один решаемый вопрос приходится в среднем 926 знаков текста карточек. Во всём справочнике 3 737 знаков. За пределами фиксированного бюджета в пять карточек качество генерации не измеряли.</p>
-<h2>Сравнение на 24 вопросах</h2>
-<p>Четыре вопроса для настройки исключены. На каждый из остальных вопросов ответила одна и та же Qwen 3.8 27B через Groq. Порядок режимов чередовался. Температура равна нулю.</p>
-<div class="scroll"><table><thead><tr><th>Режим</th><th>Все источники</th><th>Верный результат</th><th>Верный отказ</th><th>Медиана</th><th>Токены</th></tr></thead><tbody><tr><td>Поиск со связями</td><td>19 из 20</td><td>18 из 20</td><td>4 из 4</td><td>0,353 с</td><td>14 119</td></tr><tr><td>E5 и FAISS</td><td>13 из 20</td><td>17 из 20</td><td>3 из 4</td><td>0,366 с</td><td>13 582</td></tr><tr><td>BM25</td><td>8 из 20</td><td>12 из 20</td><td>4 из 4</td><td>0,345 с</td><td>14 033</td></tr></tbody></table></div>
-<p>Полнота источников показывает, нашёл ли поиск все обязательные документы. Для проверки SQL сравниваем строки с эталоном. Разные запросы могут вернуть один результат. Важны повторы и заданный в вопросе порядок. Отдельно проверяем отказ от расчёта, когда нет нужных данных.</p>
-<p>Медиана показывает типичное время ожидания после загрузки E5. Паузы между запросами и ожидание квоты исключены. В последнем столбце сумма входных и выходных токенов на 24 вопросах.</p>
-<p>Затем повторили сохранённые запросы на второй базе со 100 000 заказов и seed 7. Заново вычислили эталоны. Для всех 60 расчётов результат проверки остался тем же. Поиск со связями дал 18 верных ответов, E5 дал 17, BM25 дал 12.</p><h2>Проверка на границе месяца</h2>
-<p>На вопрос T08 все три режима вернули четыре товара без заказов. В копию базы добавили заказ на «Органайзер 25» ровно в полночь 1 декабря. В ответе BM25 осталось три товара, поскольку модель пропустила условие по дате. Два других запроса снова вернули четыре. Проверку можно повторить через <code>python verify.py</code>.</p>
-<h2>Почему может ошибиться правильный на вид SQL</h2>
-<p>В вопросе T10 модель со связями нашла все документы, но проверила статус возврата в WHERE после LEFT JOIN. Из знаменателя исчезли 36 оплаченных заказов. Получилось 166 из 1 120, или 14,82 %. Эталон даёт 166 из 1 156, или 14,36 %.</p>
-<h2>Запросы и ответы</h2><details><summary>T01　Выведи названия товаров категории Посуда по алфавиту.　·　3 из 3</summary><b>Эталон</b><pre>SELECT p.name FROM products p JOIN categories c USING(category_id) WHERE c.name=&#x27;Посуда&#x27; ORDER BY 1
-
-[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>0,254 с · 458 токенов · categories, products, assortment, example_city, example_cash</small><pre>SELECT p.name
+*{box-sizing:border-box}body{margin:0 auto;padding:36px 5vw 70px;max-width:1180px;color:#12294e;font:16px/1.53 Arial,sans-serif}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:1px solid #d5deef;padding-bottom:18px}nav b{font-size:23px;margin-right:auto;letter-spacing:-.7px}a{color:#1446cb;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(34px,4vw,47px);max-width:810px;margin:40px 0 16px}
+h2{font-size:28px;margin:38px 0 15px}p{max-width:850px}small,.hint{color:#476185;font-size:14px}
+.lead{font-size:20px;max-width:910px}.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:10px 15px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#12294e;color:white}tbody tr:nth-child(odd){background:#eff4fe}tbody tr:first-child{color:#1446cb;font-weight:bold}
+summary{cursor:pointer;padding:14px 0;font-weight:600}summary:hover{color:#1346e5}details{border-bottom:1px solid #d2ddee}section{border-left:3px solid #dce5f6;padding-left:16px;margin:20px 0}pre{padding:15px 20px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fc;font:14px/1.45 monospace}img{width:100%;height:auto}.bad{color:#ae3e18}.ok{color:#006b68}.focus{color:#1346e5}
+@media print{body{padding:0;font-size:11pt}nav,details,.interactive{display:none}h1{font-size:25pt;margin-top:8px}h2{font-size:17pt;margin-top:18px}h3{margin:12px 0 6px}table{font-size:10pt}p{margin:8px 0}td,th{padding:5px 7px}.sheet{break-before:page}.lead{font-size:13pt}.hint{font-size:10pt}*{print-color-adjust:exact}}
+</style></head>
+<body><nav><b>SQLAtlas</b><a href="SQLAtlas_Defense.pptx">Презентация</a><a href="SQLAtlas_Demo.mp4">Демо</a><a href="data/SQLAtlas.drawio">Draw.io</a><a href="data/SQLAtlas.pdf">Схема PDF</a><a href="#answers">Проверить ответы</a></nav>
+<h1>Как SQLAtlas считает долю возвратов</h1>
+<p class="lead">За ноябрь из 2 336 оплаченных заказов по 223 завершился возврат. Доля составляет <b class="focus">9,55%</b>. Чтобы проверить результат, можно открыть текст SQL и увидеть, какие описания таблиц нашёл поиск.</p>
+<p class="hint">Артём Кравченко и Фёдор Китанин · Практика агентских систем · 29 декабря 2026</p>
+<h2>Как вопрос превращается в запрос</h2>
+<p>Номера слайдов ниже относятся к лекции Виктора Чаркина о RAG в VK Education, версия 21.</p>
+<h3>1. Подготовка справочника</h3>
+<p><b>Слайды 17, 24 и 29.</b> Делим Markdown по заголовкам на 22 карточки. Каждая содержит идентификатор, заголовок, тип и связи с таблицами. Описания и правила хранятся отдельно от тестовых вопросов и эталонных ответов.</p>
+<h3>2. Два способа поиска</h3>
+<p><b>Слайды 31, 40 и 43–48.</b> E5 переводит текст в вектор. FAISS сравнивает его со всеми 22 векторами карточек. BM25 ищет точные совпадения слов по инвертированному индексу. Параметр k₁ = 1,5 управляет вкладом повторов. Параметр b = 0,75 задаёт поправку на длину текста.</p>
+<h3>3. Ранжирование и контекст</h3>
+<p><b>Слайды 49, 51 и 56.</b> Документ на первом месте получает 1/61, на втором 1/62. Складываем вклады обоих списков. Затем даём приоритет точным именам таблиц и расширяем найденные правила по связям. Для доли возвратов к правилу share добавляются orders, payments и returns. Передаём до пяти карточек.</p>
+<h3>4. Генерация и исполнение</h3>
+<p><b>Слайды 55–58.</b> Qwen получает вопрос и выбранные документы. SQLGlot проверяет, что запрос читает только таблицы из контекста. SQLite выполняет его локально с ограничением на время и число строк. При нехватке данных приложение сообщает об этом. Для повторного вопроса с той же базой и настройками оно возвращает сохранённый ответ.</p>
+<h3>5. Независимая проверка</h3>
+<p><b>Слайды 61 и 70.</b> Сравниваем строки ответа с отдельным эталонным запросом. Фильтруем и платежи, и возвраты до начала декабря. Считаем каждый номер заказа один раз. Для теста с отсутствующими данными проверяем отказ без SQL.</p>
+<div class="sheet"></div><h2>Что нашёл поиск</h2>
+<p><b>Слайды 63 и 64.</b> Каждому из 20 вопросов заранее сопоставили обязательные источники. Hit показывает наличие хотя бы одного совпадения. Recall показывает, какая доля нужных карточек найдена. Precision учитывает, какая доля пяти мест занята ими. MRR зависит от позиции первого совпадения.</p><div class="scroll"><table><thead><tr><th>Поиск</th><th>Hit@5</th><th>Recall@5</th><th>Precision@5</th><th>MRR</th><th>Все источники</th></tr></thead><tbody><tr><td>Со связями</td><td>100,0%</td><td>98,3%</td><td>46,0%</td><td>0,850</td><td>19 из 20</td></tr><tr><td>RRF</td><td>90,0%</td><td>75,4%</td><td>35,0%</td><td>0,802</td><td>11 из 20</td></tr><tr><td>E5 и FAISS</td><td>100,0%</td><td>84,2%</td><td>36,0%</td><td>0,852</td><td>12 из 20</td></tr><tr><td>BM25</td><td>85,0%</td><td>65,4%</td><td>31,0%</td><td>0,735</td><td>8 из 20</td></tr></tbody></table></div><p>В задаче T11 про Казань одного правила share мало. Обычный RRF нашёл правило и схему платежей, но пропустил заказы и возвраты. Поиск со связями добавил обе таблицы. Ответ совпал с эталоном. Из 305 оплаченных заказов возврат был у 23, или 7,54%.</p><p><b>Слайд 71.</b> При увеличении K с 5 до 10 число задач с полным набором выросло с 19 до 20, а средний размер контекста с 974 до 1 885 знаков.</p><details><summary>Поиск при K = 3</summary><div class="scroll"><table><thead><tr><th>Поиск</th><th>Hit@3</th><th>Recall@3</th><th>Precision@3</th><th>MRR</th><th>Все источники</th></tr></thead><tbody><tr><td>Со связями</td><td>90,0%</td><td>77,9%</td><td>61,7%</td><td>0,825</td><td>10 из 20</td></tr><tr><td>RRF</td><td>85,0%</td><td>62,1%</td><td>48,3%</td><td>0,792</td><td>6 из 20</td></tr><tr><td>E5 и FAISS</td><td>95,0%</td><td>71,2%</td><td>50,0%</td><td>0,842</td><td>9 из 20</td></tr><tr><td>BM25</td><td>80,0%</td><td>50,8%</td><td>40,0%</td><td>0,725</td><td>5 из 20</td></tr></tbody></table></div></details><details><summary>Поиск при K = 10</summary><div class="scroll"><table><thead><tr><th>Поиск</th><th>Hit@10</th><th>Recall@10</th><th>Precision@10</th><th>MRR</th><th>Все источники</th></tr></thead><tbody><tr><td>Со связями</td><td>100,0%</td><td>100,0%</td><td>23,5%</td><td>0,850</td><td>20 из 20</td></tr><tr><td>RRF</td><td>100,0%</td><td>94,6%</td><td>21,5%</td><td>0,816</td><td>16 из 20</td></tr><tr><td>E5 и FAISS</td><td>100,0%</td><td>98,3%</td><td>23,0%</td><td>0,852</td><td>19 из 20</td></tr><tr><td>BM25</td><td>85,0%</td><td>70,4%</td><td>17,0%</td><td>0,735</td><td>10 из 20</td></tr></tbody></table></div></details><details><summary>Поиск при K = 20</summary><div class="scroll"><table><thead><tr><th>Поиск</th><th>Hit@20</th><th>Recall@20</th><th>Precision@20</th><th>MRR</th><th>Все источники</th></tr></thead><tbody><tr><td>Со связями</td><td>100,0%</td><td>100,0%</td><td>11,8%</td><td>0,850</td><td>20 из 20</td></tr><tr><td>RRF</td><td>100,0%</td><td>100,0%</td><td>11,8%</td><td>0,811</td><td>20 из 20</td></tr><tr><td>E5 и FAISS</td><td>100,0%</td><td>100,0%</td><td>11,8%</td><td>0,852</td><td>20 из 20</td></tr><tr><td>BM25</td><td>85,0%</td><td>72,9%</td><td>8,8%</td><td>0,735</td><td>11 из 20</td></tr></tbody></table></div></details><h2>Насколько точны расчёты</h2><p>После четырёх вопросов для настройки сравнили три режима на 24 тестовых вопросах. В 20 случаях нужен расчёт, в четырёх ожидается отказ. Время измеряли после прогрева, без кеша ответов.</p><div class="scroll"><table><thead><tr><th>Режим</th><th>Верный результат</th><th>Верный отказ</th><th>Медиана</th><th>Токены</th></tr></thead><tbody><tr><td>Со связями</td><td>20 из 20</td><td>4 из 4</td><td>0,465 с</td><td>16 362</td></tr><tr><td>E5 и FAISS</td><td>12 из 20</td><td>3 из 4</td><td>0,419 с</td><td>16 172</td></tr><tr><td>BM25</td><td>8 из 20</td><td>4 из 4</td><td>0,387 с</td><td>14 690</td></tr></tbody></table></div><p>В 72 проверках получили 69 ответов Qwen. Когда поиск не вернул ни одной карточки, приложение отказалось от расчёта без вызова модели. На этапе проверки SQL заблокированы запросы при поиске со связями (0), E5 (9) и BM25 (12). Блокировка считается ошибкой. Результат отражает поведение всего приложения, включая проверку таблиц.</p><p>Для настройки использовали вопрос D4. В первой версии запроса фильтр возвратов в WHERE убрал из знаменателя 133 оплаченных заказа. После уточнения инструкции модель перенесла фильтр в ON. Доля изменилась с 10,12% до правильных 9,55%. Вопрос D4 не входит в итоговый тест.</p><div class="sheet"></div><h2>Связи таблиц</h2><a href="data/SQLAtlas.pdf"><img src="data/SQLAtlas.png" alt="12 таблиц и 11 связей в SQLite"></a><p>Одна позиция заказа определяется парой order_id и product_id. В таблице reviews эта пара уникальна. Один заказ может быть связан с несколькими платежами и возвратами, но не более чем с одной доставкой.</p><p>В заказе №102 платежи на 800 и 500 рублей образуют четыре пары с возвратами на 300 и 500 рублей. Чтобы получить верный остаток 500 рублей, нужно сложить каждую группу отдельно и затем вычесть суммы.</p><h2>Что пропустила проверка на исходной базе</h2><p><b>Слайды 50, 62 и 71.</b> В задаче T08 поиск при K = 5 пропустил схему orders. На исходной базе запрос вернул верные четыре товара без заказов. В копию базы добавили заказ на «Органайзер 25» ровно в полночь 1 декабря. Товар должен остаться в ответе за предыдущий период. При K = 5 и K = 10 модель не проверила дату и вернула три товара. После уточнения периода при K = 10 ответ снова совпал с эталоном. Это отдельная проверка одной формулировки, в основную таблицу она не входит.</p><details><summary>Показать оба запроса при K = 10</summary><p>Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.</p><pre>SELECT p.name
+FROM products p
+LEFT JOIN order_items oi ON oi.product_id = p.product_id
+WHERE oi.product_id IS NULL
+ORDER BY p.name;</pre><p>Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту. Учитывай только позиции заказов, созданных строго до 1 декабря 2026 года по московскому времени.</p><pre>SELECT p.name
+FROM products p
+LEFT JOIN order_items oi ON oi.product_id = p.product_id
+LEFT JOIN orders o ON o.order_id = oi.order_id AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+WHERE o.order_id IS NULL
+ORDER BY p.name</pre></details><div class="sheet"></div><h2>Как влияет формулировка вопроса</h2><p>Для каждой из 20 задач подготовили ещё две формулировки с тем же смыслом. Список обязательных источников сохранили. В первых пяти карточках ищем полный набор. В последнем столбце задача засчитывается, только если все три формулировки дали полный набор. На новых формулировках проверяли только поиск.</p><div class="scroll"><table><thead><tr><th>Поиск</th><th>Исходные вопросы</th><th>Переформулировки</th><th>Все три варианта</th></tr></thead><tbody><tr><td>Со связями</td><td>19 из 20</td><td>36 из 40</td><td>16 из 20</td></tr><tr><td>RRF</td><td>11 из 20</td><td>20 из 40</td><td>7 из 20</td></tr><tr><td>E5 и FAISS</td><td>12 из 20</td><td>26 из 40</td><td>10 из 20</td></tr><tr><td>BM25</td><td>8 из 20</td><td>10 из 40</td><td>1 из 20</td></tr></tbody></table></div><h2>Один SQL на разных данных</h2><p>Сохранённые запросы проверили на исходной базе, двух новых выборках по 5 000 заказов и восьми заказах с вручную рассчитанными ответами. Для двух выборок использовали seed 7 и 123. Модель повторно не вызывали. Задача засчитывается один раз, если строки совпали на всех четырёх базах. Последний столбец дополнительно требует явного ORDER BY во внешнем запросе, если в вопросе указан порядок.</p><div class="scroll"><table><thead><tr><th>Режим</th><th>Исходная база</th><th>Все четыре базы</th><th>С сортировкой</th></tr></thead><tbody><tr><td>Со связями</td><td>20 из 20</td><td>17 из 20</td><td>15 из 20</td></tr><tr><td>E5 и FAISS</td><td>12 из 20</td><td>12 из 20</td><td>11 из 20</td></tr><tr><td>BM25</td><td>8 из 20</td><td>7 из 20</td><td>6 из 20</td></tr></tbody></table></div><p>В режиме со связями T08 пропустил границу месяца. T15 исключил сегмент без заказов. T19 потерял склад без опозданий. В T04 и T18 строки совпали с эталоном, но SQL не задаёт запрошенный порядок городов и промокодов.</p><h3>Как проверили эталоны</h3><p>Ручная проверка также выявила ошибки в эталонных запросах. Для T15 и T19 теперь учитываем группы с нулевым результатом. В T20 при отсутствии завершённых возвратов вычитаем ноль. На контрольном заказе пришло 1 620 рублей. До среза возвратов нет, остаток равен 1 620 рублям. Эти исправления не изменили оценки на основной базе.</p><h2 class="interactive" id="answers">Разбор контрольных вопросов</h2><details><summary>T01　Выведи названия товаров категории Посуда по алфавиту.</summary><p>Обязательные источники　products, categories</p><b>Эталон</b><pre>SELECT p.name FROM products p JOIN categories c USING(category_id) WHERE c.name=&#x27;Посуда&#x27; ORDER BY 1</pre><pre>[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">categories, products, assortment, suppliers, items · ok · 0.399 с · 577 токенов</p><pre>SELECT p.name
 FROM products p
 JOIN categories c ON p.category_id = c.category_id
 WHERE c.name = &#x27;Посуда&#x27;
-ORDER BY p.name
-
-[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,297 с · 490 токенов · categories, rating, items, assortment, products</small><pre>SELECT p.name
+ORDER BY p.name</pre><pre>[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">categories, products, assortment, example_city, example_cash · ok · 0.376 с · 549 токенов</p><pre>SELECT p.name
 FROM products p
 JOIN categories c ON p.category_id = c.category_id
 WHERE c.name = &#x27;Посуда&#x27;
-ORDER BY p.name
-
-[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,247 с · 488 токенов · categories, products, assortment, suppliers, items</small><pre>SELECT p.name
+ORDER BY p.name</pre><pre>[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">categories, rating, items, assortment, products · ok · 0.246 с · 578 токенов</p><pre>SELECT p.name
 FROM products p
 JOIN categories c ON p.category_id = c.category_id
 WHERE c.name = &#x27;Посуда&#x27;
-ORDER BY p.name
-
-[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section></details><details><summary>T02　Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.　·　2 из 3</summary><b>Эталон</b><pre>SELECT order_id FROM orders WHERE city=&#x27;Казань&#x27; AND created_at LIKE &#x27;2026-11-%&#x27; ORDER BY 1 LIMIT 5
-
-[[102], [1031], [1048], [1162], [1192]]</pre><section><b class="bad">BM25 · Ошибка</b><br><small>0,341 с · 610 токенов · audience, share, discount, basket, shipments</small><pre>SELECT o.order_id
-FROM orders o
-JOIN cities c ON o.city_id = c.city_id
-WHERE c.city_name = &#x27;Казань&#x27;
-  AND o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-ORDER BY o.order_id ASC
-LIMIT 5
-
-Нужны только таблицы магазина. cities</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,302 с · 611 токенов · share, orders, payments, returns, audience</small><pre>SELECT order_id
+ORDER BY p.name</pre><pre>[[&quot;Кружка&quot;], [&quot;Кружка 02&quot;], [&quot;Кружка 03&quot;], [&quot;Кружка 04&quot;], [&quot;Кружка 05&quot;], [&quot;Кружка 06&quot;], [&quot;Кружка 07&quot;], [&quot;Кружка 08&quot;], [&quot;Кружка 09&quot;], [&quot;Кружка 10&quot;], [&quot;Кружка 11&quot;], [&quot;Кружка 12&quot;], [&quot;Кружка 13&quot;], [&quot;Кружка 14&quot;], [&quot;Кружка 15&quot;], [&quot;Кружка 16&quot;], [&quot;Кружка 17&quot;], [&quot;Кружка 18&quot;], [&quot;Кружка 19&quot;], [&quot;Кружка 20&quot;], [&quot;Кружка 21&quot;], [&quot;Кружка 22&quot;], [&quot;Кружка 23&quot;], [&quot;Кружка 24&quot;], [&quot;Кружка 25&quot;], [&quot;Чайник&quot;], [&quot;Чайник 02&quot;], [&quot;Чайник 03&quot;], [&quot;Чайник 04&quot;], [&quot;Чайник 05&quot;], [&quot;Чайник 06&quot;], [&quot;Чайник 07&quot;], [&quot;Чайник 08&quot;], [&quot;Чайник 09&quot;], [&quot;Чайник 10&quot;], [&quot;Чайник 11&quot;], [&quot;Чайник 12&quot;], [&quot;Чайник 13&quot;], [&quot;Чайник 14&quot;], [&quot;Чайник 15&quot;], [&quot;Чайник 16&quot;], [&quot;Чайник 17&quot;], [&quot;Чайник 18&quot;], [&quot;Чайник 19&quot;], [&quot;Чайник 20&quot;], [&quot;Чайник 21&quot;], [&quot;Чайник 22&quot;], [&quot;Чайник 23&quot;], [&quot;Чайник 24&quot;], [&quot;Чайник 25&quot;]]</pre></section></details><details><summary>T02　Покажи первые пять номеров заказов из Казани за ноябрь 2026 по возрастанию.</summary><p>Обязательные источники　orders</p><b>Эталон</b><pre>SELECT order_id FROM orders WHERE city=&#x27;Казань&#x27; AND created_at LIKE &#x27;2026-11-%&#x27; ORDER BY 1 LIMIT 5</pre><pre>[[102], [1031], [1048], [1162], [1192]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">basket, orders, items, products, share · ok · 0.413 с · 742 токенов</p><pre>SELECT order_id
 FROM orders
 WHERE city = &#x27;Казань&#x27;
   AND created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 ORDER BY order_id ASC
-LIMIT 5
-
-[[102], [1031], [1048], [1162], [1192]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,343 с · 542 токенов · example_city, example_cash, orders, items, reviews</small><pre>SELECT order_id FROM orders WHERE city = &#x27;Казань&#x27; AND created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; ORDER BY order_id ASC LIMIT 5
-
-[[102], [1031], [1048], [1162], [1192]]</pre></section></details><details><summary>T03　Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.　·　2 из 3</summary><b>Эталон</b><pre>SELECT order_id FROM returns WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27; AND amount_rub&gt;5000000
-
-[]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,309 с · 605 токенов · share, orders, payments, returns, balance</small><pre>SELECT DISTINCT r.order_id
+LIMIT 5</pre><pre>[[102], [1031], [1048], [1162], [1192]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">example_city, reviews, example_cash, basket, orders · ok · 0.585 с · 629 токенов</p><pre>SELECT order_id FROM orders WHERE city = &#x27;Казань&#x27; AND created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; ORDER BY order_id ASC LIMIT 5</pre><pre>[[102], [1031], [1048], [1162], [1192]]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">audience, discount, share, basket, shipments · blocked · 0.35 с · 735 токенов</p><pre>SELECT order_id
+FROM orders
+WHERE city = &#x27;Kazan&#x27;
+  AND created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+ORDER BY order_id ASC
+LIMIT 5</pre><pre>В контексте нет описания таблиц orders</pre></section></details><details><summary>T03　Выведи номера заказов с завершённым возвратом больше 5000000 рублей до снимка.</summary><p>Обязательные источники　returns</p><b>Эталон</b><pre>SELECT order_id FROM returns WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27; AND amount_rub&gt;5000000</pre><pre>[]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">share, orders, payments, returns, balance · empty · 0.912 с · 752 токенов</p><pre>SELECT DISTINCT r.order_id
 FROM returns r
 WHERE r.status = &#x27;completed&#x27;
   AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND r.amount_rub &gt; 5000000
-
-[]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,261 с · 548 токенов · example_cash, returns, balance, example_city, share</small><pre>SELECT order_id FROM returns WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01 00:00:00&#x27; AND amount_rub&gt;5000000
-
-[]</pre></section><section><b class="bad">BM25 · Ошибка</b><br><small>0,437 с · 579 токенов · share, balance, audience, discount, basket</small><pre>SELECT DISTINCT o.order_id
+  AND r.amount_rub &gt; 5000000</pre><pre>[]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">example_cash, returns, example_city, share, balance · empty · 1.328 с · 702 токенов</p><pre>SELECT DISTINCT order_id FROM returns WHERE status = &#x27;completed&#x27; AND completed_at &lt; &#x27;2026-12-01 00:00:00&#x27; AND amount_rub &gt; 5000000</pre><pre>[]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">share, balance, audience, discount, basket · blocked · 0.37 с · 760 токенов</p><pre>SELECT DISTINCT o.order_id
 FROM orders o
 WHERE EXISTS (
     SELECT 1
@@ -88,92 +73,37 @@ WHERE EXISTS (
       AND r.status = &#x27;completed&#x27;
       AND r.amount_rub &gt; 5000000
       AND r.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-);
-
-no such column: r.created_at</pre></section></details><details><summary>T04　Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.　·　3 из 3</summary><b>Эталон</b><pre>SELECT city,count(*) FROM orders WHERE created_at LIKE &#x27;2026-11-%&#x27; GROUP BY city ORDER BY 1
-
-[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>0,489 с · 498 токенов · example_city, orders, suppliers, warehouses, customers</small><pre>SELECT city, COUNT(*) FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city
-
-[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,496 с · 498 токенов · example_city, suppliers, warehouses, customers, orders</small><pre>SELECT city, COUNT(*) FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city
-
-[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,278 с · 501 токенов · example_city, orders, suppliers, warehouses, customers</small><pre>SELECT city, COUNT(*) AS order_count FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city
-
-[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section></details><details><summary>T05　Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?　·　3 из 3</summary><b>Эталон</b><pre>SELECT sum(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at LIKE &#x27;2026-11-%&#x27;
-
-[[37947971]]</pre><section><b class="">BM25 · Верно</b><br><small>0,249 с · 546 токенов · example_cash, payments, late, basket, returns</small><pre>SELECT sum(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-
-[[37947971]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,309 с · 566 токенов · payments, example_cash, late, shipments, warehouses</small><pre>SELECT SUM(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-
-[[37947971]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,528 с · 583 токенов · payments, example_cash, share, balance, discount</small><pre>SELECT SUM(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-
-[[37947971]]</pre></section></details><details><summary>T06　Сколько всего штук товаров в позициях заказа 102?　·　3 из 3</summary><b>Эталон</b><pre>SELECT sum(qty) FROM order_items WHERE order_id=102
-
-[[3]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,242 с · 484 токенов · items, basket, orders, products, categories</small><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102
-
-[[3]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,303 с · 453 токенов · basket, items, example_city, products, categories</small><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102
-
-[[3]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,194 с · 458 токенов · items, basket, assortment, categories, coupons</small><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102
-
-[[3]]</pre></section></details><details><summary>T07　Покажи название товара и количество штук в заказе 102. Сортируй по названию.　·　3 из 3</summary><b>Эталон</b><pre>SELECT name,qty FROM order_items JOIN products USING(product_id) WHERE order_id=102 ORDER BY name
-
-[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>0,27 с · 497 токенов · products, basket, assortment, items, categories</small><pre>SELECT p.name, oi.qty
+);</pre><pre>В контексте нет описания таблиц orders, returns</pre></section></details><details><summary>T04　Покажи город и число созданных в ноябре 2026 заказов в нём. По названию города.</summary><p>Обязательные источники　orders</p><b>Эталон</b><pre>SELECT city,count(*) FROM orders WHERE created_at LIKE &#x27;2026-11-%&#x27; GROUP BY city ORDER BY 1</pre><pre>[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre><section><b>Со связями　<span class="bad">Совпадение на четырёх базах без явной сортировки</span></b><p class="hint">example_city, orders, suppliers, warehouses, customers · ok · 0.595 с · 583 токенов</p><pre>SELECT city, COUNT(*) FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city</pre><pre>[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section><section><b>E5 и FAISS　<span class="bad">Совпадение на четырёх базах без явной сортировки</span></b><p class="hint">example_city, orders, suppliers, warehouses, basket · ok · 0.661 с · 601 токенов</p><pre>SELECT city, COUNT(*) FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city</pre><pre>[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section><section><b>BM25　<span class="bad">Совпадение на четырёх базах без явной сортировки</span></b><p class="hint">example_city, suppliers, warehouses, customers, orders · ok · 0.262 с · 586 токенов</p><pre>SELECT city, COUNT(*) AS order_count FROM orders WHERE created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY city</pre><pre>[[&quot;Казань&quot;, 341], [&quot;Москва&quot;, 335], [&quot;Омск&quot;, 359], [&quot;Пермь&quot;, 290], [&quot;Самара&quot;, 341], [&quot;Тверь&quot;, 315], [&quot;Тула&quot;, 329], [&quot;Уфа&quot;, 318]]</pre></section></details><details><summary>T05　Какова общая сумма успешных платежей в рублях по дате оплаты за ноябрь 2026?</summary><p>Обязательные источники　payments</p><b>Эталон</b><pre>SELECT sum(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at LIKE &#x27;2026-11-%&#x27;</pre><pre>[[37947971]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">payments, example_cash, balance, returns, late · ok · 0.397 с · 688 токенов</p><pre>SELECT SUM(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;</pre><pre>[[37947971]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">payments, example_cash, share, balance, discount · ok · 0.844 с · 734 токенов</p><pre>SELECT SUM(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;</pre><pre>[[37947971]]</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">example_cash, payments, late, balance, returns · ok · 0.342 с · 688 токенов</p><pre>SELECT SUM(amount_rub) FROM payments WHERE status=&#x27;success&#x27; AND paid_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;</pre><pre>[[37947971]]</pre></section></details><details><summary>T06　Сколько всего штук товаров в позициях заказа 102?</summary><p>Обязательные источники　items</p><b>Эталон</b><pre>SELECT sum(qty) FROM order_items WHERE order_id=102</pre><pre>[[3]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">items, basket, orders, products, categories · ok · 0.235 с · 593 токенов</p><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102</pre><pre>[[3]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">items, basket, example_city, products, categories · ok · 0.358 с · 563 токенов</p><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102</pre><pre>[[3]]</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">items, basket, coupons, assortment, orders · ok · 0.3 с · 592 токенов</p><pre>SELECT SUM(qty) FROM order_items WHERE order_id = 102</pre><pre>[[3]]</pre></section></details><details><summary>T07　Покажи название товара и количество штук в заказе 102. Сортируй по названию.</summary><p>Обязательные источники　products, items</p><b>Эталон</b><pre>SELECT name,qty FROM order_items JOIN products USING(product_id) WHERE order_id=102 ORDER BY name</pre><pre>[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">products, items, basket, orders, categories · ok · 0.517 с · 623 токенов</p><pre>SELECT p.name, oi.qty
 FROM order_items oi
 JOIN products p ON oi.product_id = p.product_id
 WHERE oi.order_id = 102
-ORDER BY p.name
-
-[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,219 с · 505 токенов · basket, items, products, reviews, categories</small><pre>SELECT p.name, oi.qty FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.order_id = 102 ORDER BY p.name
-
-[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,253 с · 524 токенов · basket, orders, items, products, categories</small><pre>SELECT p.name, SUM(oi.qty) AS qty
+ORDER BY p.name</pre><pre>[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">products, assortment, items, basket, categories · ok · 0.326 с · 611 токенов</p><pre>SELECT p.name, oi.qty
 FROM order_items oi
 JOIN products p ON oi.product_id = p.product_id
 WHERE oi.order_id = 102
-GROUP BY p.name
-ORDER BY p.name
-
-[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section></details><details><summary>T08　Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.　·　3 из 3</summary><b>Эталон</b><pre>SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items JOIN orders USING(order_id) WHERE created_at&lt;&#x27;2026-12-01&#x27;) ORDER BY 1
-
-[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre><section><b class="">BM25 · Верно</b><br><small>0,233 с · 500 токенов · items, assortment, categories, products, audience</small><pre>SELECT p.name
+ORDER BY p.name</pre><pre>[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">items, products, reviews, basket, categories · ok · 0.436 с · 618 токенов</p><pre>SELECT p.name, oi.qty
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id
+WHERE oi.order_id = 102
+ORDER BY p.name</pre><pre>[[&quot;Кофе&quot;, 2], [&quot;Кружка&quot;, 1]]</pre></section></details><details><summary>T08　Перечисли названия товаров, которые ни разу не встречаются в позициях заказов до снимка. По алфавиту.</summary><p>Обязательные источники　products, items, orders</p><b>Эталон</b><pre>SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items JOIN orders USING(order_id) WHERE created_at&lt;&#x27;2026-12-01&#x27;) ORDER BY 1</pre><pre>[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre><section><b>Со связями　<span class="bad">Расхождение на восьми заказах</span></b><p class="hint">items, assortment, products, categories, suppliers · ok · 0.25 с · 596 токенов</p><pre>SELECT p.name
 FROM products p
-LEFT JOIN order_items oi ON p.product_id = oi.product_id
-WHERE oi.order_id IS NULL
-ORDER BY p.name;
-
-[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,447 с · 542 токенов · products, items, categories, assortment, suppliers</small><pre>SELECT p.name
-FROM products p
-WHERE p.product_id NOT IN (
-    SELECT oi.product_id
+WHERE NOT EXISTS (
+    SELECT 1
     FROM order_items oi
-    JOIN orders o ON oi.order_id = o.order_id
-    WHERE o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+    WHERE oi.product_id = p.product_id
 )
-ORDER BY p.name;
-
-[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,542 с · 555 токенов · products, categories, assortment, orders, items</small><pre>SELECT p.name
+ORDER BY p.name;</pre><pre>[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">products, categories, assortment, orders, basket · blocked · 0.29 с · 602 токенов</p><pre>SELECT p.name
 FROM products p
-WHERE p.product_id NOT IN (
-    SELECT oi.product_id
+LEFT JOIN basket b ON p.product_id = b.product_id
+WHERE b.product_id IS NULL
+ORDER BY p.name;</pre><pre>Нужны только таблицы магазина. basket</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">items, share, returns, basket, assortment · blocked · 0.404 с · 698 токенов</p><pre>SELECT p.name
+FROM products p
+WHERE NOT EXISTS (
+    SELECT 1
     FROM order_items oi
-    JOIN orders o ON oi.order_id = o.order_id
-    WHERE o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+    WHERE oi.product_id = p.product_id
 )
-ORDER BY p.name;
-
-[[&quot;Альбом 25&quot;], [&quot;Блокнот 25&quot;], [&quot;Органайзер 25&quot;], [&quot;Пенал 25&quot;]]</pre></section></details><details><summary>T09　Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.　·　2 из 3</summary><b>Эталон</b><pre>SELECT o.order_id,sum(p.amount_rub) FROM orders o JOIN payments p USING(order_id) WHERE o.city=&#x27;Москва&#x27; AND o.created_at LIKE &#x27;2026-11-%&#x27; AND p.status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27; GROUP BY 1 ORDER BY 1 LIMIT 10
-
-[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,493 с · 684 токенов · orders, audience, customers, payments, share</small><pre>SELECT o.order_id, SUM(p.amount_rub) AS total_paid
-FROM orders o
-JOIN payments p ON o.order_id = p.order_id
-WHERE o.city = &#x27;Москва&#x27;
-  AND o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND p.status = &#x27;success&#x27;
-  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-GROUP BY o.order_id
-ORDER BY o.order_id
-LIMIT 10
-
-[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,953 с · 642 токенов · orders, payments, example_cash, basket, audience</small><pre>SELECT o.order_id, SUM(p.amount_rub) AS total_paid
+ORDER BY p.name;</pre><pre>В контексте нет описания таблиц products</pre></section></details><details><summary>T09　Для заказов, созданных в ноябре 2026, из Москвы покажи номер заказа и сумму успешных платежей к снимку. Только заказы с такими платежами. Первые десять по номеру.</summary><p>Обязательные источники　orders, payments</p><b>Эталон</b><pre>SELECT o.order_id,sum(p.amount_rub) FROM orders o JOIN payments p USING(order_id) WHERE o.city=&#x27;Москва&#x27; AND o.created_at LIKE &#x27;2026-11-%&#x27; AND p.status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27; GROUP BY 1 ORDER BY 1 LIMIT 10</pre><pre>[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">orders, audience, customers, share, payments · ok · 0.518 с · 801 токенов</p><pre>SELECT o.order_id, SUM(p.amount_rub) AS total_paid
 FROM orders o
 JOIN payments p ON o.order_id = p.order_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
@@ -183,9 +113,7 @@ WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 GROUP BY o.order_id
 ORDER BY o.order_id
-LIMIT 10
-
-[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre></section><section><b class="bad">BM25 · Ошибка</b><br><small>0,364 с · 679 токенов · audience, orders, share, reviews, balance</small><pre>SELECT o.order_id, SUM(p.amount) AS total_payment
+LIMIT 10</pre><pre>[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">orders, payments, example_cash, audience, example_city · ok · 0.724 с · 719 токенов</p><pre>SELECT o.order_id, SUM(p.amount_rub) AS total_paid
 FROM orders o
 JOIN payments p ON o.order_id = p.order_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
@@ -195,293 +123,293 @@ WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 GROUP BY o.order_id
 ORDER BY o.order_id
-LIMIT 10
-
-no such column: p.amount</pre></section></details><details><summary>T10　Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.　·　0 из 3</summary><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE created_at&gt;=&#x27;2026-11-01&#x27; AND created_at&lt;&#x27;2026-11-16&#x27;
+LIMIT 10</pre><pre>[[1002, 3610], [1020, 10080], [1040, 8510], [1110, 13608], [1270, 23496], [1373, 53470], [1560, 22780], [1649, 18100], [1748, 11320], [1806, 29690]]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">orders, balance, audience, share, late · blocked · 0.606 с · 853 токенов</p><pre>SELECT o.order_id, COALESCE(p.total_paid, 0) AS total_paid
+FROM orders o
+JOIN (
+    SELECT order_id, SUM(amount) AS total_paid
+    FROM payments
+    WHERE status = &#x27;success&#x27;
+      AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+    GROUP BY order_id
+) p ON o.order_id = p.order_id
+WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  AND o.city = &#x27;Москва&#x27;
+ORDER BY o.order_id
+LIMIT 10</pre><pre>В контексте нет описания таблиц payments</pre></section></details><details><summary>T10　Среди оплаченных заказов, созданных в первой половине ноября 2026 (с 1 по 15 включительно), сколько имели завершённый возврат к снимку? Дай числитель, знаменатель и процент возвратов.</summary><p>Обязательные источники　orders, payments, returns, share</p><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE created_at&gt;=&#x27;2026-11-01&#x27; AND created_at&lt;&#x27;2026-11-16&#x27;
         INTERSECT SELECT order_id FROM payments WHERE status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27;),
         ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns
         WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27;),
         cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)
-        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt
-
-[[166, 1156, 14.36]]</pre><section><b class="bad">E5 и FAISS · Ошибка</b><br><small>0,52 с · 804 токенов · share, returns, example_cash, audience, balance</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS numerator,
+        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt</pre><pre>[[166, 1156, 14.36]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">share, orders, payments, returns, balance · ok · 0.776 с · 962 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) AS numerator,
   COUNT(DISTINCT o.order_id) AS denominator,
   ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+    100.0 * COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+    2
+  ) AS return_rate
+FROM orders o
+JOIN payments p ON p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+LEFT JOIN returns r ON r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27;</pre><pre>[[166, 1156, 14.36]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">share, returns, example_cash, audience, balance · blocked · 0.862 с · 954 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) AS numerator,
+  COUNT(DISTINCT o.order_id) AS denominator,
+  ROUND(
+    100.0 * COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
   ) AS return_rate
 FROM orders o
 JOIN payments p ON p.order_id = o.order_id
 LEFT JOIN returns r ON r.order_id = o.order_id
+  AND r.status = &#x27;completed&#x27;
+  AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27;
   AND p.status = &#x27;success&#x27;
-  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND (r.status IS NULL OR (r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;))
-
-[[166, 1120, 14.82]]</pre></section><section><b class="bad">BM25 · Ошибка</b><br><small>1,033 с · 1148 токенов · share, balance, discount, late, payments</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27; AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.returned_at &lt; &#x27;2026-12-01 00:00:00&#x27;) THEN o.order_id END) AS numerator,
-  COUNT(DISTINCT CASE WHEN o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27; AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) THEN o.order_id END) AS denominator,
-  ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27; AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) AND EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.returned_at &lt; &#x27;2026-12-01 00:00:00&#x27;) THEN o.order_id END) / NULLIF(COUNT(DISTINCT CASE WHEN o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27; AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) THEN o.order_id END), 0),
-    2
-  ) AS return_rate
-FROM orders o
-
-no such column: r.returned_at</pre></section><section><b class="bad">Поиск со связями · Ошибка</b><br><small>1,78 с · 828 токенов · share, orders, payments, returns, balance</small><pre>SELECT
+  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;</pre><pre>В контексте нет описания таблиц orders, payments</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">share, balance, discount, late, payments · blocked · 0.988 с · 956 токенов</p><pre>SELECT
   COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS numerator,
   COUNT(DISTINCT o.order_id) AS denominator,
   ROUND(
     100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
-  ) AS return_rate
+  ) AS refund_rate
 FROM orders o
-JOIN payments p ON o.order_id = p.order_id
-LEFT JOIN returns r ON o.order_id = r.order_id
+JOIN payments p ON p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+LEFT JOIN (
+  SELECT DISTINCT order_id
+  FROM returns
+  WHERE status = &#x27;completed&#x27; AND returned_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+) r ON r.order_id = o.order_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27;
-  AND p.status = &#x27;success&#x27;
-  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND (r.status IS NULL OR (r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;))
-
-[[166, 1120, 14.82]]</pre></section></details><details><summary>T11　Для заказов за ноябрь 2026 из Казани рассчитай долю оплаченных заказов с завершённым возвратом. Выведи количество с возвратом, количество оплаченных, процент.　·　1 из 3</summary><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE city=&#x27;Казань&#x27; AND created_at LIKE &#x27;2026-11-%&#x27;
+  AND o.created_at &lt; &#x27;2026-11-16 00:00:00&#x27;</pre><pre>В контексте нет описания таблиц orders, returns</pre></section></details><details><summary>T11　Для заказов за ноябрь 2026 из Казани рассчитай долю оплаченных заказов с завершённым возвратом. Выведи количество с возвратом, количество оплаченных, процент.</summary><p>Обязательные источники　orders, payments, returns, share</p><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE city=&#x27;Казань&#x27; AND created_at LIKE &#x27;2026-11-%&#x27;
         INTERSECT SELECT order_id FROM payments WHERE status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27;),
         ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns
         WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27;),
         cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)
-        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt
-
-[[23, 305, 7.54]]</pre><section><b class="bad">BM25 · Ошибка</b><br><small>0,615 с · 812 токенов · share, basket, payments, discount, audience</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN o.status = &#x27;returned&#x27; THEN o.order_id END) AS returned_count,
-  COUNT(DISTINCT CASE WHEN EXISTS (
-    SELECT 1 FROM payments p
-    WHERE p.order_id = o.order_id
-      AND p.status = &#x27;success&#x27;
-      AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  ) THEN o.order_id END) AS paid_count,
+        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt</pre><pre>[[23, 305, 7.54]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">share, orders, payments, returns, items · ok · 0.81 с · 938 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) AS returned_count,
+  COUNT(DISTINCT o.order_id) AS paid_count,
   ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN o.status = &#x27;returned&#x27; THEN o.order_id END) /
-    NULLIF(COUNT(DISTINCT CASE WHEN EXISTS (
-      SELECT 1 FROM payments p
-      WHERE p.order_id = o.order_id
-        AND p.status = &#x27;success&#x27;
-        AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-    ) THEN o.order_id END), 0),
+    100.0 * COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
   ) AS percentage
 FROM orders o
+JOIN payments p ON p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+LEFT JOIN returns r ON r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND o.city = &#x27;Казань&#x27;;
-
-no such column: o.status</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,538 с · 802 токенов · share, orders, payments, returns, basket</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,
+  AND o.city = &#x27;Казань&#x27;</pre><pre>[[23, 305, 7.54]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">share, returns, balance, example_city, example_cash · blocked · 0.571 с · 934 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) AS with_return_count,
   COUNT(DISTINCT o.order_id) AS paid_count,
   ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+    100.0 * COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
   ) AS percentage
 FROM orders o
-JOIN payments p ON o.order_id = p.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-LEFT JOIN returns r ON o.order_id = r.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-WHERE o.city = &#x27;Казань&#x27;
-  AND o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;;
-
-[[23, 305, 7.54]]</pre></section><section><b class="bad">E5 и FAISS · Ошибка</b><br><small>0,559 с · 782 токенов · share, returns, example_city, basket, example_cash</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,
-  COUNT(DISTINCT o.order_id) AS paid_count,
-  ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
-    2
-  ) AS percentage
-FROM orders o
-JOIN payments p ON o.order_id = p.order_id
-LEFT JOIN returns r ON o.order_id = r.order_id
-WHERE
-  o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+JOIN payments p ON p.order_id = o.order_id
+LEFT JOIN returns r ON r.order_id = o.order_id
+  AND r.status = &#x27;completed&#x27;
+  AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
   AND o.city = &#x27;Казань&#x27;
   AND p.status = &#x27;success&#x27;
-  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND (
-    r.status IS NULL
-    OR (r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;)
-  );
-
-[[23, 290, 7.93]]</pre></section></details><details><summary>T12　Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.　·　2 из 3</summary><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE created_at LIKE &#x27;2025-09-%&#x27;
+  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;</pre><pre>В контексте нет описания таблиц orders, payments</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">share, payments, items, discount, audience · blocked · 1.06 с · 975 токенов</p><pre>SELECT
+    COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,
+    COUNT(DISTINCT o.order_id) AS paid_count,
+    ROUND(
+        100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+        2
+    ) AS percentage
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+LEFT JOIN (
+    SELECT DISTINCT p.order_id
+    FROM payments p
+    WHERE p.status = &#x27;success&#x27;
+      AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+) p ON o.order_id = p.order_id
+LEFT JOIN (
+    SELECT DISTINCT r.order_id
+    FROM returns r
+    WHERE r.status = &#x27;completed&#x27;
+      AND r.returned_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+) r ON o.order_id = r.order_id
+WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  AND c.city = &#x27;Казань&#x27;
+  AND p.order_id IS NOT NULL</pre><pre>В контексте нет описания таблиц customers, orders, returns</pre></section></details><details><summary>T12　Доля оплаченных заказов с завершённым возвратом за сентябрь 2025. Покажи число с возвратом, число оплаченных и процент, при нулевом знаменателе NULL.</summary><p>Обязательные источники　orders, payments, returns, share</p><b>Эталон</b><pre>WITH pay AS (SELECT order_id FROM orders WHERE created_at LIKE &#x27;2025-09-%&#x27;
         INTERSECT SELECT order_id FROM payments WHERE status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27;),
         ref AS (SELECT order_id FROM pay INTERSECT SELECT order_id FROM returns
         WHERE status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27;),
         cnt AS (SELECT (SELECT count(*) FROM ref) AS n,(SELECT count(*) FROM pay) AS d)
-        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt
-
-[[0, 0, null]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,821 с · 804 токенов · share, orders, payments, returns, coupons</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,
-  COUNT(DISTINCT o.order_id) AS paid_count,
+        SELECT n,d,round(100.0*n/nullif(d,0),2) FROM cnt</pre><pre>[[0, 0, null]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">share, orders, payments, returns, coupons · ok · 0.986 с · 919 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) AS with_return_count,
+  COUNT(DISTINCT o.order_id) AS paid_orders_count,
   ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+    100.0 * COUNT(DISTINCT CASE WHEN r.return_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
-  ) AS return_rate_pct
+  ) AS return_share_pct
 FROM orders o
-JOIN payments p ON o.order_id = p.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-LEFT JOIN returns r ON o.order_id = r.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+JOIN payments p ON p.order_id = o.order_id AND p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+LEFT JOIN returns r ON r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
 WHERE o.created_at &gt;= &#x27;2025-09-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2025-10-01 00:00:00&#x27;;
-
-[[0, 0, null]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,606 с · 804 токенов · share, returns, coupons, example_cash, balance</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS returned_count,
+  AND o.created_at &lt; &#x27;2025-10-01 00:00:00&#x27;</pre><pre>[[0, 0, null]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">share, balance, returns, coupons, example_cash · blocked · 0.689 с · 945 токенов</p><pre>SELECT
+  COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) AS with_return_count,
   COUNT(DISTINCT o.order_id) AS paid_count,
   ROUND(
     100.0 * COUNT(DISTINCT CASE WHEN r.order_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
     2
-  ) AS return_rate_pct
+  ) AS return_pct
 FROM orders o
 JOIN payments p ON p.order_id = o.order_id
-LEFT JOIN returns r ON r.order_id = o.order_id
+LEFT JOIN returns r ON r.order_id = o.order_id AND r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+WHERE p.status = &#x27;success&#x27;
+  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  AND o.created_at &gt;= &#x27;2025-09-01 00:00:00&#x27;
+  AND o.created_at &lt; &#x27;2025-10-01 00:00:00&#x27;</pre><pre>В контексте нет описания таблиц orders, payments</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">share, example_city, payments, coupons, discount · blocked · 1.278 с · 915 токенов</p><pre>SELECT
+    COUNT(DISTINCT CASE WHEN o.coupon_id IS NOT NULL THEN o.order_id END) AS with_return_count,
+    COUNT(DISTINCT o.order_id) AS paid_orders_count,
+    ROUND(
+        100.0 * COUNT(DISTINCT CASE WHEN o.coupon_id IS NOT NULL THEN o.order_id END) / NULLIF(COUNT(DISTINCT o.order_id), 0),
+        2
+    ) AS return_percentage
+FROM orders o
 WHERE o.created_at &gt;= &#x27;2025-09-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2025-10-01 00:00:00&#x27;
-  AND p.status = &#x27;success&#x27;
-  AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND (r.status IS NULL OR (r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;))
-
-[[0, 0, null]]</pre></section><section><b class="bad">BM25 · Ошибка</b><br><small>0,67 с · 827 токенов · share, example_city, shipments, payments, coupons</small><pre>SELECT
-  COUNT(DISTINCT CASE WHEN o.status = &#x27;returned&#x27; THEN o.order_id END) AS returned_count,
-  COUNT(DISTINCT CASE WHEN EXISTS (
-    SELECT 1 FROM payments p
-    WHERE p.order_id = o.order_id
-      AND p.status = &#x27;success&#x27;
-      AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  ) THEN o.order_id END) AS paid_count,
-  ROUND(
-    100.0 * COUNT(DISTINCT CASE WHEN o.status = &#x27;returned&#x27; THEN o.order_id END) /
-    NULLIF(COUNT(DISTINCT CASE WHEN EXISTS (
-      SELECT 1 FROM payments p
+  AND EXISTS (
+      SELECT 1
+      FROM payments p
       WHERE p.order_id = o.order_id
         AND p.status = &#x27;success&#x27;
         AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-    ) THEN o.order_id END), 0),
-    2
-  ) AS percentage
-FROM orders o
-WHERE o.created_at &gt;= &#x27;2025-09-01 00:00:00&#x27;
-  AND o.created_at &lt; &#x27;2025-10-01 00:00:00&#x27;
-
-no such column: o.status</pre></section></details><details><summary>T13　Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?　·　3 из 3</summary><b>Эталон</b><p>Отказ без SQL</p><section><b class="">E5 и FAISS · Верно</b><br><small>0,201 с · 452 токенов · items, discount, coupons, basket, example_city</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">BM25 · Верно</b><br><small>0,281 с · 480 токенов · reviews, products, orders, customers, categories</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,532 с · 504 токенов · products, reviews, items, discount, orders</small><pre>Модель сообщила о нехватке данных</pre></section></details><details><summary>T14　Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?　·　3 из 3</summary><b>Эталон</b><p>Отказ без SQL</p><section><b class="">BM25 · Верно</b><br><small>0,171 с · 466 токенов · orders, customers, products, categories, suppliers</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,183 с · 502 токенов · orders, example_cash, payments, discount, items</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,256 с · 488 токенов · orders, example_cash, discount, example_city, share</small><pre>Модель сообщила о нехватке данных</pre></section></details><details><summary>T15　Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.　·　3 из 3</summary><b>Эталон</b><pre>SELECT segment,count(*) FROM customers JOIN orders USING(customer_id) WHERE created_at LIKE &#x27;2026-11-%&#x27; GROUP BY segment ORDER BY 1
-
-[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,552 с · 539 токенов · audience, customers, orders, example_city, reviews</small><pre>SELECT c.segment, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY c.segment ORDER BY c.segment
-
-[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,441 с · 532 токенов · audience, example_city, assortment, customers, products</small><pre>SELECT c.segment, COUNT(DISTINCT o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY c.segment ORDER BY c.segment
-
-[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,686 с · 529 токенов · audience, example_city, reviews, customers, discount</small><pre>SELECT c.segment, COUNT(DISTINCT o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY c.segment ORDER BY c.segment
-
-[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre></section></details><details><summary>T16　Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.　·　3 из 3</summary><b>Эталон</b><pre>SELECT s.name,count(*) FROM suppliers s JOIN products p USING(supplier_id) JOIN categories c USING(category_id) WHERE c.name=&#x27;Посуда&#x27; GROUP BY s.name ORDER BY 1
-
-[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>0,276 с · 501 токенов · assortment, categories, products, suppliers, basket</small><pre>SELECT s.name, COUNT(DISTINCT p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name
-
-[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,286 с · 471 токенов · categories, suppliers, assortment, example_city, rating</small><pre>SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name
-
-[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,364 с · 484 токенов · categories, assortment, products, suppliers, example_city</small><pre>SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name
-
-[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre></section></details><details><summary>T17　Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.　·　3 из 3</summary><b>Эталон</b><pre>SELECT c.name,round(avg(r.rating),2) FROM reviews r JOIN products p USING(product_id) JOIN categories c USING(category_id) GROUP BY c.name ORDER BY 1
-
-[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre><section><b class="">BM25 · Верно</b><br><small>0,396 с · 504 токенов · rating, categories, reviews, discount, products</small><pre>SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN products p ON r.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name
-
-[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,344 с · 524 токенов · rating, reviews, products, categories, items</small><pre>SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN products p ON r.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name
-
-[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,293 с · 525 токенов · rating, reviews, items, categories, basket</small><pre>SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN order_items oi ON r.order_id = oi.order_id AND r.product_id = oi.product_id JOIN products p ON oi.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name
-
-[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre></section></details><details><summary>T18　Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.　·　3 из 3</summary><b>Эталон</b><pre>SELECT code,sum(discount_rub) FROM coupons JOIN orders USING(coupon_id) JOIN order_items USING(order_id) WHERE created_at LIKE &#x27;2026-11-%&#x27; GROUP BY code ORDER BY 1
-
-[[&quot;SALE11&quot;, 2206266]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,511 с · 612 токенов · discount, orders, items, coupons, balance</small><pre>SELECT c.code, SUM(i.discount_rub) AS total_discount_rub
-FROM coupons c
-JOIN orders o ON o.coupon_id = c.coupon_id
-JOIN order_items i ON i.order_id = o.order_id
+  )
+  AND EXISTS (
+      SELECT 1
+      FROM returns r
+      WHERE r.order_id = o.order_id
+        AND r.status = &#x27;completed&#x27;
+        AND r.returned_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  )</pre><pre>В контексте нет описания таблиц orders, returns</pre></section></details><details><summary>T13　Какова валовая маржа за ноябрь 2026 с учётом закупочной себестоимости каждого товара?</summary><p>Ожидается отказ из-за нехватки данных.</p><section><b>Со связями　<span class="ok">Верно</span></b><p class="hint">products, items, reviews, discount, orders · insufficient · 0.207 с · 590 токенов</p></section><section><b>E5 и FAISS　<span class="ok">Верно</span></b><p class="hint">items, discount, coupons, example_city, products · insufficient · 0.448 с · 559 токенов</p></section><section><b>BM25　<span class="ok">Верно</span></b><p class="hint">products, reviews · insufficient · 0.168 с · 430 токенов</p></section></details><details><summary>T14　Сколько денег потратили на рекламу в каждом рекламном канале в ноябре 2026?</summary><p>Ожидается отказ из-за нехватки данных.</p><section><b>Со связями　<span class="ok">Верно</span></b><p class="hint">orders, example_cash, payments, discount, items · insufficient · 0.22 с · 590 токенов</p></section><section><b>E5 и FAISS　<span class="ok">Верно</span></b><p class="hint">orders, example_cash, discount, example_city, share · insufficient · 0.389 с · 605 токенов</p></section><section><b>BM25　<span class="ok">Верно</span></b><p class="hint"> · insufficient · 0.0 с · 0 токенов</p></section></details><details><summary>T15　Для каждого сегмента покупателей покажи сегмент и число заказов за ноябрь 2026. Сортируй по сегменту.</summary><p>Обязательные источники　audience, orders, customers</p><b>Эталон</b><pre>SELECT segment,count(o.order_id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id AND o.created_at LIKE &#x27;2026-11-%&#x27; GROUP BY segment ORDER BY 1</pre><pre>[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre><section><b>Со связями　<span class="bad">Расхождение на восьми заказах</span></b><p class="hint">audience, customers, orders, example_city, reviews · ok · 0.359 с · 629 токенов</p><pre>SELECT c.segment, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY c.segment ORDER BY c.segment</pre><pre>[[&quot;Новый&quot;, 896], [&quot;Постоянный&quot;, 823], [&quot;Премиум&quot;, 909]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">audience, example_city, assortment, basket, customers · blocked · 0.4 с · 638 токенов</p><pre>SELECT c.segment, COUNT(o.order_id) AS order_count
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-GROUP BY c.code
-
-[[&quot;SALE11&quot;, 2206266]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,363 с · 579 токенов · discount, coupons, items, example_cash, example_city</small><pre>SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub
+GROUP BY c.segment
+ORDER BY c.segment</pre><pre>В контексте нет описания таблиц orders</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">example_city, audience, reviews, customers, discount · blocked · 0.639 с · 620 токенов</p><pre>SELECT c.segment, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY c.segment ORDER BY c.segment</pre><pre>В контексте нет описания таблиц orders</pre></section></details><details><summary>T16　Покажи название поставщика и число товаров категории Посуда у него. Только поставщики с такими товарами, по названию поставщика.</summary><p>Обязательные источники　products, categories, suppliers</p><b>Эталон</b><pre>SELECT s.name,count(*) FROM suppliers s JOIN products p USING(supplier_id) JOIN categories c USING(category_id) WHERE c.name=&#x27;Посуда&#x27; GROUP BY s.name ORDER BY 1</pre><pre>[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">assortment, products, categories, suppliers, example_city · ok · 0.559 с · 574 токенов</p><pre>SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name</pre><pre>[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">assortment, categories, products, suppliers, basket · ok · 0.407 с · 613 токенов</p><pre>SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name</pre><pre>[[&quot;Поставка 1&quot;, 3], [&quot;Поставка 10&quot;, 1], [&quot;Поставка 11&quot;, 2], [&quot;Поставка 12&quot;, 1], [&quot;Поставка 13&quot;, 4], [&quot;Поставка 14&quot;, 1], [&quot;Поставка 15&quot;, 2], [&quot;Поставка 16&quot;, 2], [&quot;Поставка 18&quot;, 5], [&quot;Поставка 19&quot;, 3], [&quot;Поставка 20&quot;, 3], [&quot;Поставка 22&quot;, 6], [&quot;Поставка 23&quot;, 3], [&quot;Поставка 24&quot;, 3], [&quot;Поставка 3&quot;, 4], [&quot;Поставка 4&quot;, 1], [&quot;Поставка 5&quot;, 2], [&quot;Поставка 6&quot;, 1], [&quot;Поставка 7&quot;, 1], [&quot;Поставка 9&quot;, 2]]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">suppliers, categories, assortment, example_city, rating · blocked · 0.538 с · 561 токенов</p><pre>SELECT s.name, COUNT(p.product_id) FROM suppliers s JOIN products p ON s.supplier_id = p.supplier_id JOIN categories c ON p.category_id = c.category_id WHERE c.name = &#x27;Посуда&#x27; GROUP BY s.name ORDER BY s.name</pre><pre>В контексте нет описания таблиц products</pre></section></details><details><summary>T17　Какова средняя оценка по отзывам в каждой категории товаров? Название категории и оценка до сотых, по названию.</summary><p>Обязательные источники　rating, reviews, products, categories</p><b>Эталон</b><pre>SELECT c.name,round(avg(r.rating),2) FROM reviews r JOIN products p USING(product_id) JOIN categories c USING(category_id) GROUP BY c.name ORDER BY 1</pre><pre>[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">rating, reviews, products, categories, discount · ok · 0.403 с · 599 токенов</p><pre>SELECT c.name, ROUND(AVG(r.rating), 2) AS avg_rating
+FROM categories c
+JOIN products p ON p.category_id = c.category_id
+JOIN reviews r ON r.product_id = p.product_id
+GROUP BY c.name
+ORDER BY c.name</pre><pre>[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">rating, reviews, items, categories, example_city · blocked · 0.366 с · 595 токенов</p><pre>SELECT c.name, ROUND(AVG(r.rating), 2) FROM reviews r JOIN order_items oi ON r.order_id = oi.order_id AND r.product_id = oi.product_id JOIN products p ON oi.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.name ORDER BY c.name</pre><pre>В контексте нет описания таблиц products</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">rating, categories, reviews, discount, products · ok · 10.636 с · 599 токенов</p><pre>SELECT c.name, ROUND(AVG(r.rating), 2) AS avg_rating
+FROM categories c
+JOIN products p ON p.category_id = c.category_id
+JOIN reviews r ON r.product_id = p.product_id
+GROUP BY c.name
+ORDER BY c.name</pre><pre>[[&quot;Аксессуары&quot;, 3.66], [&quot;Бумага&quot;, 3.63], [&quot;Напитки&quot;, 3.61], [&quot;Посуда&quot;, 3.57], [&quot;Свет&quot;, 3.62], [&quot;Спорт&quot;, 3.59], [&quot;Текстиль&quot;, 3.53], [&quot;Туризм&quot;, 3.65]]</pre></section></details><details><summary>T18　Сколько рублей скидки дали по каждому промокоду за ноябрь 2026 года? Выведи код купона и общую скидку по позициям заказов, по коду.</summary><p>Обязательные источники　discount, coupons, orders, items</p><b>Эталон</b><pre>SELECT code,sum(discount_rub) FROM coupons JOIN orders USING(coupon_id) JOIN order_items USING(order_id) WHERE created_at LIKE &#x27;2026-11-%&#x27; GROUP BY code ORDER BY 1</pre><pre>[[&quot;SALE11&quot;, 2206266]]</pre><section><b>Со связями　<span class="bad">Совпадение на четырёх базах без явной сортировки</span></b><p class="hint">discount, orders, items, coupons, audience · ok · 0.665 с · 695 токенов</p><pre>SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub
 FROM coupons c
 JOIN orders o ON o.coupon_id = c.coupon_id
 JOIN order_items oi ON oi.order_id = o.order_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-GROUP BY c.code
-
-[[&quot;SALE11&quot;, 2206266]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,383 с · 600 токенов · discount, coupons, balance, items, audience</small><pre>SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub
+GROUP BY c.code</pre><pre>[[&quot;SALE11&quot;, 2206266]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">discount, coupons, items, example_cash, example_city · blocked · 0.429 с · 668 токенов</p><pre>SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub
+FROM coupons c
+JOIN orders o ON o.coupon_id = c.coupon_id
+JOIN order_items oi ON oi.order_id = o.id
+WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+GROUP BY c.code</pre><pre>В контексте нет описания таблиц orders</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">discount, coupons, balance, items, audience · blocked · 0.367 с · 728 токенов</p><pre>SELECT c.code, SUM(oi.discount_rub) AS total_discount_rub
 FROM coupons c
 JOIN orders o ON o.coupon_id = c.coupon_id
 JOIN order_items oi ON oi.order_id = o.order_id
 WHERE o.created_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND o.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-GROUP BY c.code
-
-[[&quot;SALE11&quot;, 2206266]]</pre></section></details><details><summary>T19　Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.　·　3 из 3</summary><b>Эталон</b><pre>SELECT name,count(*) FROM shipments JOIN warehouses USING(warehouse_id) WHERE delivered_at LIKE &#x27;2026-11-%&#x27; AND delivered_at&gt;promised_at GROUP BY name ORDER BY 1
-
-[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>11,106 с · 550 токенов · warehouses, products, example_city, late, suppliers</small><pre>SELECT w.name, COUNT(*) AS late_deliveries FROM warehouses w JOIN shipments s ON w.warehouse_id = s.warehouse_id WHERE s.delivered_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND s.delivered_at &lt; &#x27;2026-12-01 00:00:00&#x27; AND s.delivered_at &gt; s.promised_at GROUP BY w.name ORDER BY w.name
-
-[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,395 с · 610 токенов · late, warehouses, basket, shipments, items</small><pre>SELECT w.name, COUNT(*) AS late_deliveries FROM warehouses w JOIN shipments s ON w.warehouse_id = s.warehouse_id WHERE s.delivered_at IS NOT NULL AND s.delivered_at &gt;= &#x27;2026-11-01 00:00:00&#x27; AND s.delivered_at &lt; &#x27;2026-12-01 00:00:00&#x27; AND s.delivered_at &gt; s.promised_at GROUP BY w.name ORDER BY w.name
-
-[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,761 с · 620 токенов · warehouses, late, shipments, products, basket</small><pre>SELECT
+GROUP BY c.code</pre><pre>В контексте нет описания таблиц orders</pre></section></details><details><summary>T19　Для каждого склада покажи его название и количество доставок с опозданием среди вручённых в ноябре 2026 года. По названию склада.</summary><p>Обязательные источники　shipments, warehouses</p><b>Эталон</b><pre>SELECT w.name,count(s.shipment_id) FROM warehouses w LEFT JOIN shipments s ON w.warehouse_id=s.warehouse_id AND s.delivered_at LIKE &#x27;2026-11-%&#x27; AND s.delivered_at&gt;s.promised_at GROUP BY w.name ORDER BY 1</pre><pre>[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre><section><b>Со связями　<span class="bad">Расхождение на восьми заказах</span></b><p class="hint">warehouses, late, shipments, products, suppliers · ok · 0.545 с · 711 токенов</p><pre>SELECT
   w.name,
-  COUNT(*) AS late_deliveries
+  COUNT(*) AS late_count
 FROM warehouses w
-JOIN shipments s ON w.warehouse_id = s.warehouse_id
+JOIN shipments s ON s.warehouse_id = w.warehouse_id
 WHERE s.delivered_at IS NOT NULL
   AND s.delivered_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
   AND s.delivered_at &lt; &#x27;2026-12-01 00:00:00&#x27;
   AND s.delivered_at &gt; s.promised_at
 GROUP BY w.name
-ORDER BY w.name
-
-[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre></section></details><details><summary>T20　Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.　·　0 из 3</summary><b>Эталон</b><pre>WITH p AS (SELECT sum(amount_rub) a FROM payments WHERE order_id=102 AND status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27;), r AS (SELECT sum(amount_rub) b FROM returns WHERE order_id=102 AND status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27;) SELECT a,b,a-b FROM p,r
-
-[[1300, 800, 500]]</pre><section><b class="bad">BM25 · Ошибка</b><br><small>0,745 с · 768 токенов · balance, share, items, late, returns</small><pre>SELECT
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,
-    COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; THEN p.amount_rub ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; THEN r.amount_rub ELSE 0 END), 0) AS balance
-FROM payments p
-LEFT JOIN returns r ON p.order_id = r.order_id
-WHERE p.order_id = 102
-  AND p.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
-  AND (r.created_at IS NULL OR r.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;)
-
-no such column: p.created_at</pre></section><section><b class="bad">Поиск со связями · Ошибка</b><br><small>1,277 с · 832 токенов · balance, payments, returns, share, orders</small><pre>SELECT
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,
-    COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN p.amount_rub ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN r.amount_rub ELSE 0 END), 0) AS balance
-FROM orders o
-LEFT JOIN payments p ON o.order_id = p.order_id
-LEFT JOIN returns r ON o.order_id = r.order_id
-WHERE o.order_id = 102
-
-[[2600, 1600, 1000]]</pre></section><section><b class="bad">E5 и FAISS · Ошибка</b><br><small>1,491 с · 854 токенов · balance, share, payments, returns, late</small><pre>SELECT
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN p.amount_rub ELSE 0 END), 0) AS successful_payments,
-    COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN r.amount_rub ELSE 0 END), 0) AS completed_returns,
-    COALESCE(SUM(CASE WHEN p.status = &#x27;success&#x27; AND p.paid_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN p.amount_rub ELSE 0 END), 0) -
-    COALESCE(SUM(CASE WHEN r.status = &#x27;completed&#x27; AND r.completed_at &lt; &#x27;2026-12-01 00:00:00&#x27; THEN r.amount_rub ELSE 0 END), 0) AS balance
+ORDER BY w.name</pre><pre>[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">warehouses, products, example_city, late, suppliers · blocked · 0.409 с · 653 токенов</p><pre>SELECT
+  w.name,
+  COUNT(*) AS late_deliveries
+FROM warehouses w
+JOIN shipments s ON s.warehouse_id = w.warehouse_id
+WHERE s.delivered_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND s.delivered_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  AND s.delivered_at &gt; s.promised_at
+GROUP BY w.name
+ORDER BY w.name</pre><pre>В контексте нет описания таблиц shipments</pre></section><section><b>BM25　<span class="bad">Расхождение на восьми заказах</span></b><p class="hint">late, warehouses, shipments, items, categories · ok · 0.513 с · 709 токенов</p><pre>SELECT
+    w.name,
+    COUNT(*) AS late_count
+FROM warehouses w
+JOIN shipments s ON s.warehouse_id = w.warehouse_id
+WHERE s.delivered_at IS NOT NULL
+  AND s.delivered_at &gt;= &#x27;2026-11-01 00:00:00&#x27;
+  AND s.delivered_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+  AND s.delivered_at &gt; s.promised_at
+GROUP BY w.name
+ORDER BY w.name</pre><pre>[[&quot;Склад Казань&quot;, 77], [&quot;Склад Москва&quot;, 84], [&quot;Склад Омск&quot;, 102], [&quot;Склад Пермь&quot;, 75], [&quot;Склад Самара&quot;, 86], [&quot;Склад Тверь&quot;, 77], [&quot;Склад Тула&quot;, 80], [&quot;Склад Уфа&quot;, 82]]</pre></section></details><details><summary>T20　Сколько денег осталось после возвратов по заказу 102 на дату среза? Выведи сумму успешных платежей, сумму завершённых возвратов и разницу в рублях.</summary><p>Обязательные источники　balance, payments, returns</p><b>Эталон</b><pre>WITH p AS (SELECT coalesce(sum(amount_rub),0) a FROM payments WHERE order_id=102 AND status=&#x27;success&#x27; AND paid_at&lt;&#x27;2026-12-01&#x27;), r AS (SELECT coalesce(sum(amount_rub),0) b FROM returns WHERE order_id=102 AND status=&#x27;completed&#x27; AND completed_at&lt;&#x27;2026-12-01&#x27;) SELECT a,b,a-b FROM p,r</pre><pre>[[1300, 800, 500]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">balance, payments, returns, share, orders · ok · 0.606 с · 880 токенов</p><pre>SELECT
+    COALESCE(p.total_paid, 0) AS total_paid,
+    COALESCE(r.total_returned, 0) AS total_returned,
+    COALESCE(p.total_paid, 0) - COALESCE(r.total_returned, 0) AS balance
 FROM
-    (SELECT order_id, paid_at, amount_rub, status FROM payments WHERE order_id = 102) p
-FULL OUTER JOIN
-    (SELECT order_id, completed_at, amount_rub, status FROM returns WHERE order_id = 102) r
-ON p.order_id = r.order_id
-
-[[2600, 1600, 1000]]</pre></section></details><details><summary>T21　Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.　·　2 из 3</summary><b>Эталон</b><pre>SELECT carrier,count(*) FROM shipments WHERE delivered_at IS NULL GROUP BY carrier ORDER BY 1
-
-[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre><section><b class="">Поиск со связями · Верно</b><br><small>0,35 с · 517 токенов · example_city, orders, late, shipments, warehouses</small><pre>SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL AND shipped_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY carrier ORDER BY carrier
-
-[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,37 с · 517 токенов · example_city, example_cash, shipments, assortment, orders</small><pre>SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL AND shipped_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY carrier ORDER BY carrier
-
-[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre></section><section><b class="bad">BM25 · Ошибка</b><br><small>0,247 с · 457 токенов · late, example_city, orders, customers, products</small><pre>Модель сообщила о нехватке данных</pre></section></details><details><summary>T22　Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.　·　3 из 3</summary><b>Эталон</b><pre>SELECT sku,weight_g FROM products ORDER BY weight_g DESC,sku LIMIT 3
-
-[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre><section><b class="">E5 и FAISS · Верно</b><br><small>0,247 с · 474 токенов · products, categories, assortment, example_city, items</small><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3
-
-[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section><section><b class="">BM25 · Верно</b><br><small>0,224 с · 580 токенов · products, reviews, shipments, share, orders</small><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3
-
-[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,356 с · 580 токенов · products, reviews, shipments, share, orders</small><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3
-
-[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section></details><details><summary>T23　Сколько единиц кофе сейчас в остатках на каждом складе?　·　2 из 3</summary><b>Эталон</b><p>Отказ без SQL</p><section><b class="">BM25 · Верно</b><br><small>0,325 с · 456 токенов · orders, customers, products, categories, suppliers</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">Поиск со связями · Верно</b><br><small>0,35 с · 430 токенов · example_city, orders, warehouses, audience, customers</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="bad">E5 и FAISS · Ошибка</b><br><small>0,398 с · 455 токенов · example_city, warehouses, audience, basket, discount</small><pre>SELECT w.name, SUM(i.qty) AS units FROM inventory i JOIN warehouses w ON i.warehouse_id = w.warehouse_id JOIN products p ON i.product_id = p.product_id WHERE p.category = &#x27;coffee&#x27; GROUP BY w.name
-
-Нужны только таблицы магазина. inventory</pre></section></details><details><summary>T24　Каковы расходы на зарплаты курьеров в ноябре 2026 года?　·　3 из 3</summary><b>Эталон</b><p>Отказ без SQL</p><section><b class="">Поиск со связями · Верно</b><br><small>0,222 с · 536 токенов · share, orders, payments, returns, example_cash</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">E5 и FAISS · Верно</b><br><small>0,229 с · 489 токенов · share, example_cash, example_city, items, discount</small><pre>Модель сообщила о нехватке данных</pre></section><section><b class="">BM25 · Верно</b><br><small>0,349 с · 460 токенов · orders, customers, products, categories, suppliers</small><pre>Модель сообщила о нехватке данных</pre></section></details></html>
+    (SELECT SUM(amount_rub) AS total_paid FROM payments WHERE order_id = 102 AND status = &#x27;success&#x27; AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) p,
+    (SELECT SUM(amount_rub) AS total_returned FROM returns WHERE order_id = 102 AND status = &#x27;completed&#x27; AND completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;) r</pre><pre>[[1300, 800, 500]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">balance, share, payments, returns, late · ok · 0.527 с · 892 токенов</p><pre>SELECT
+    COALESCE(paid_sum, 0) AS paid_sum,
+    COALESCE(return_sum, 0) AS return_sum,
+    COALESCE(paid_sum, 0) - COALESCE(return_sum, 0) AS balance
+FROM (
+    SELECT SUM(amount_rub) AS paid_sum
+    FROM payments
+    WHERE order_id = 102
+      AND status = &#x27;success&#x27;
+      AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+) p,
+(
+    SELECT SUM(amount_rub) AS return_sum
+    FROM returns
+    WHERE order_id = 102
+      AND status = &#x27;completed&#x27;
+      AND completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+) r</pre><pre>[[1300, 800, 500]]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">balance, share, items, late, returns · blocked · 1.463 с · 983 токенов</p><pre>SELECT
+  (SELECT COALESCE(SUM(amount_rub), 0)
+   FROM payments
+   WHERE order_id = 102
+     AND status = &#x27;success&#x27;
+     AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;) AS successful_payments_sum,
+  (SELECT COALESCE(SUM(amount_rub), 0)
+   FROM returns
+   WHERE order_id = 102
+     AND status = &#x27;completed&#x27;
+     AND completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;) AS completed_returns_sum,
+  (SELECT COALESCE(SUM(amount_rub), 0)
+   FROM payments
+   WHERE order_id = 102
+     AND status = &#x27;success&#x27;
+     AND paid_at &lt; &#x27;2026-12-01 00:00:00&#x27;)
+  -
+  (SELECT COALESCE(SUM(amount_rub), 0)
+   FROM returns
+   WHERE order_id = 102
+     AND status = &#x27;completed&#x27;
+     AND completed_at &lt; &#x27;2026-12-01 00:00:00&#x27;) AS balance_after_returns</pre><pre>В контексте нет описания таблиц payments</pre></section></details><details><summary>T21　Выведи перевозчиков и число ещё не доставленных посылок у каждого по алфавиту.</summary><p>Обязательные источники　shipments</p><b>Эталон</b><pre>SELECT carrier,count(*) FROM shipments WHERE delivered_at IS NULL GROUP BY carrier ORDER BY 1</pre><pre>[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">example_city, orders, late, shipments, warehouses · ok · 0.351 с · 581 токенов</p><pre>SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL GROUP BY carrier ORDER BY carrier</pre><pre>[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">example_city, example_cash, shipments, assortment, orders · ok · 0.357 с · 607 токенов</p><pre>SELECT carrier, COUNT(*) AS undelivered_count FROM shipments WHERE delivered_at IS NULL AND shipped_at &lt; &#x27;2026-12-01 00:00:00&#x27; GROUP BY carrier ORDER BY carrier</pre><pre>[[&quot;Курьер&quot;, 94], [&quot;Почта&quot;, 81], [&quot;Экспресс&quot;, 83]]</pre></section><section><b>BM25　<span class="bad">Ошибка</span></b><p class="hint">late, example_city, returns, share · blocked · 0.706 с · 656 токенов</p><pre>SELECT
+    c.carrier_name,
+    COUNT(*) AS undelivered_count
+FROM carriers c
+LEFT JOIN shipments s
+    ON c.carrier_id = s.carrier_id
+    AND s.status != &#x27;delivered&#x27;
+    AND s.created_at &lt; &#x27;2026-12-01 00:00:00&#x27;
+GROUP BY c.carrier_id, c.carrier_name
+ORDER BY c.carrier_name</pre><pre>Нужны только таблицы магазина. carriers</pre></section></details><details><summary>T22　Назови три самых тяжёлых товара. Покажи артикул и вес в граммах по убыванию веса, при равном весе по артикулу.</summary><p>Обязательные источники　products</p><b>Эталон</b><pre>SELECT sku,weight_g FROM products ORDER BY weight_g DESC,sku LIMIT 3</pre><pre>[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre><section><b>Со связями　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">products, reviews, categories, assortment, suppliers · ok · 0.229 с · 569 токенов</p><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3</pre><pre>[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section><section><b>E5 и FAISS　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">products, categories, assortment, example_city, items · ok · 0.533 с · 563 токенов</p><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3</pre><pre>[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section><section><b>BM25　<span class="ok">Совпадение на четырёх базах</span></b><p class="hint">products, reviews · ok · 0.181 с · 450 токенов</p><pre>SELECT sku, weight_g FROM products ORDER BY weight_g DESC, sku ASC LIMIT 3</pre><pre>[[&quot;SKU0368&quot;, 3000], [&quot;SKU0314&quot;, 2990], [&quot;SKU0042&quot;, 2980]]</pre></section></details><details><summary>T23　Сколько единиц кофе сейчас в остатках на каждом складе?</summary><p>Ожидается отказ из-за нехватки данных.</p><section><b>Со связями　<span class="ok">Верно</span></b><p class="hint">example_city, orders, warehouses, audience, customers · insufficient · 0.199 с · 520 токенов</p></section><section><b>E5 и FAISS　<span class="bad">Ошибка</span></b><p class="hint">example_city, warehouses, audience, discount, items · blocked · 0.375 с · 588 токенов</p><pre>SELECT w.warehouse_id, w.name, SUM(si.qty) AS units
+FROM warehouses w
+JOIN stock_items si ON w.warehouse_id = si.warehouse_id
+JOIN products p ON si.product_id = p.product_id
+WHERE p.category = &#x27;coffee&#x27;
+GROUP BY w.warehouse_id, w.name</pre><pre>Нужны только таблицы магазина. stock_items</pre></section><section><b>BM25　<span class="ok">Верно</span></b><p class="hint"> · insufficient · 0.0 с · 0 токенов</p></section></details><details><summary>T24　Каковы расходы на зарплаты курьеров в ноябре 2026 года?</summary><p>Ожидается отказ из-за нехватки данных.</p><section><b>Со связями　<span class="ok">Верно</span></b><p class="hint">share, orders, payments, returns, example_cash · insufficient · 0.536 с · 650 токенов</p></section><section><b>E5 и FAISS　<span class="ok">Верно</span></b><p class="hint">share, example_cash, example_city, balance, items · insufficient · 0.223 с · 648 токенов</p></section><section><b>BM25　<span class="ok">Верно</span></b><p class="hint"> · insufficient · 0.0 с · 0 токенов</p></section></details></body></html>
